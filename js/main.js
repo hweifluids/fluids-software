@@ -5,7 +5,7 @@
   'use strict';
 
   /* ------------------------------------------------------------------------
-     1. Toast, Clipboard & Height-Lock Helpers
+     1. Toast, Clipboard & Constant-Height Helpers
      ------------------------------------------------------------------------ */
   const toastEl = document.getElementById('toast');
   let toastTimer = null;
@@ -68,15 +68,51 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. Navbar Scroll-Spy, Polarity Adaptation, Scroll Progress & Mobile Drawer
+     2. Navbar Software Dropdown, Scroll-Spy, Polarity & Mobile Drawer
      ------------------------------------------------------------------------ */
   const navbar = document.getElementById('navbar');
   const progressBar = document.getElementById('scrollProgress');
-  const navLinks = Array.from(document.querySelectorAll('.nav-links a[data-section]'));
-  const sections = navLinks
-    .map((a) => document.getElementById(a.dataset.section))
+  const navDropdown = document.getElementById('softwareDropdown');
+  const navDropdownTrigger = document.getElementById('softwareDropdownTrigger');
+  const navDropItems = Array.from(document.querySelectorAll('.nav-drop-item[data-section]'));
+  const topNavLinks = Array.from(document.querySelectorAll('.nav-links > a[data-section]'));
+  const softwareIds = new Set(['streamcenter', 'coolbox', 'latticeurbanwind', 'coollbm']);
+  const allTrackedIds = ['streamcenter', 'coolbox', 'latticeurbanwind', 'coollbm', 'compare', 'access'];
+  const trackedSections = allTrackedIds
+    .map((id) => document.getElementById(id))
     .filter(Boolean);
   const lightSections = Array.from(document.querySelectorAll('.chapter-light, .chapter-titanium'));
+
+  function setSoftwareMenu(open) {
+    if (!navDropdown || !navDropdownTrigger) return;
+    navDropdown.classList.toggle('open', open);
+    navDropdownTrigger.setAttribute('aria-expanded', String(open));
+  }
+
+  if (navDropdown && navDropdownTrigger) {
+    let hoverCloseTimer = null;
+
+    navDropdown.addEventListener('mouseenter', () => {
+      clearTimeout(hoverCloseTimer);
+      setSoftwareMenu(true);
+    });
+    navDropdown.addEventListener('mouseleave', () => {
+      hoverCloseTimer = setTimeout(() => setSoftwareMenu(false), 160);
+    });
+    navDropdownTrigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setSoftwareMenu(!navDropdown.classList.contains('open'));
+    });
+    navDropItems.forEach((item) => {
+      item.addEventListener('click', () => setSoftwareMenu(false));
+    });
+    document.addEventListener('click', (e) => {
+      if (!navDropdown.contains(e.target)) setSoftwareMenu(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') setSoftwareMenu(false);
+    });
+  }
 
   function updateScrollUI() {
     const scrollTop = window.scrollY || document.documentElement.scrollTop;
@@ -97,11 +133,16 @@
     }
 
     const probeY = scrollTop + window.innerHeight * 0.28;
-    let activeId = sections[0]?.id || '';
-    for (const sec of sections) {
+    let activeId = '';
+    for (const sec of trackedSections) {
       if (sec.offsetTop <= probeY) activeId = sec.id;
     }
-    navLinks.forEach((a) => a.classList.toggle('active', a.dataset.section === activeId));
+
+    if (navDropdownTrigger) {
+      navDropdownTrigger.classList.toggle('active', softwareIds.has(activeId));
+    }
+    navDropItems.forEach((a) => a.classList.toggle('active', a.dataset.section === activeId));
+    topNavLinks.forEach((a) => a.classList.toggle('active', a.dataset.section === activeId));
   }
 
   window.addEventListener('scroll', updateScrollUI, { passive: true });
@@ -279,7 +320,7 @@
       unstructured: 'CPU (Native Cell)',
       schemes: 'Euler / RK2 / RK4 / RK6(7); Trilinear, Hermite, Tricubic, WENO5',
       summary:
-        'Fixed-horizon material stretching via right Cauchy–Green tensor eigenvalues with rolling-window anchor batching and device-resident GPU advection.',
+        'Fixed-horizon material stretching via Cauchy–Green tensor eigenvalues with device-resident GPU advection.',
       refAuthor: 'Haller 2001',
       refJournal: 'Physica D',
       refUrl: 'https://doi.org/10.1016/S0167-2789(00)00199-8',
@@ -291,9 +332,9 @@
       catLabel: 'Lagrangian LCS',
       structured: 'CPU · CUDA · MPI',
       unstructured: 'CPU (Native Cell)',
-      schemes: '6-axial & 26-neighbor stencils; active-set compaction + warp mapping',
+      schemes: '6-axial & 26-neighbor stencils with active-set compaction',
       summary:
-        'First-passage separation-rate analysis across prescribed physical scales with sub-step event interpolation and explicit boundary validity masks.',
+        'First-passage separation-rate analysis across prescribed physical scales with sub-step event interpolation.',
       refAuthor: 'Aurell et al. 1997',
       refJournal: 'Journal of Physics A',
       refUrl: 'https://doi.org/10.1088/0305-4470/30/1/001',
@@ -305,9 +346,9 @@
       catLabel: 'Modal & ROM',
       structured: 'CPU · CUDA',
       unstructured: 'CPU · CUDA',
-      schemes: 'Diagonal correlation filtering smoothly bridging classical POD and DFT',
+      schemes: 'Diagonal correlation filtering bridging POD and DFT',
       summary:
-        'Extracts temporally coherent mode pairs and shedding frequencies by filtering the snapshot correlation matrix along diagonals.',
+        'Extracts temporally coherent mode pairs and shedding frequencies via filtered snapshot correlations.',
       refAuthor: 'Sieber et al. 2016',
       refJournal: 'Journal of Fluid Mechanics',
       refUrl: 'https://doi.org/10.1017/jfm.2016.103',
@@ -319,9 +360,9 @@
       catLabel: 'Modal & ROM',
       structured: 'CPU · CUDA',
       unstructured: 'CPU',
-      schemes: 'Welch blocks, DPSS multitaper & adaptive sine spectral estimators',
+      schemes: 'Welch blocks, DPSS multitaper & adaptive sine estimators',
       summary:
-        'Diagonalizes the cross-spectral density tensor at every frequency to obtain energy-ranked space–time optimal coherent structures.',
+        'Diagonalizes the cross-spectral density tensor at each frequency for space–time optimal coherent modes.',
       refAuthor: 'Towne et al. 2018',
       refJournal: 'Journal of Fluid Mechanics',
       refUrl: 'https://doi.org/10.1017/jfm.2018.283',
@@ -333,9 +374,9 @@
       catLabel: 'Modal & ROM',
       structured: 'CPU · CUDA',
       unstructured: 'CPU',
-      schemes: 'Weighted POD-projected linear operator with optimal mode amplitudes',
+      schemes: 'Weighted POD-projected linear operator & optimal amplitudes',
       summary:
-        'Approximates the best-fit linear evolution operator, returning discrete Koopman eigenvalues, growth/decay rates, and oscillatory spatial modes.',
+        'Extracts discrete Koopman eigenvalues, growth/decay rates, and oscillatory spatial flow modes.',
       refAuthor: 'Schmid 2010',
       refJournal: 'Journal of Fluid Mechanics',
       refUrl: 'https://doi.org/10.1017/S0022112010001217',
@@ -347,9 +388,9 @@
       catLabel: 'Modal & ROM',
       structured: 'CPU · CUDA',
       unstructured: 'CPU',
-      schemes: 'Unitary FFT modes ranked by spatially weighted spectral energy',
+      schemes: 'Unitary FFT modes ranked by weighted spectral energy',
       summary:
-        'Direct spectral decomposition for tonal harmonics, phase-locked structures, and narrowband wake vortex shedding.',
+        'Direct spectral decomposition for tonal harmonics, phase-locked structures, and narrowband shedding.',
       refAuthor: 'Cooley & Tukey 1965',
       refJournal: 'Mathematics of Computation',
       refUrl: 'https://doi.org/10.1090/S0025-5718-1965-0178586-1',
@@ -361,9 +402,9 @@
       catLabel: 'Modal & ROM',
       structured: 'CPU · CUDA',
       unstructured: 'CPU',
-      schemes: 'Band-limited correlation splitting with orthogonal QR basis fusion',
+      schemes: 'Band-limited correlation splitting with orthogonal QR fusion',
       summary:
-        'Separates overlapping slow wake drift and fast vortex shedding into orthogonal frequency-banded modal subspaces.',
+        'Separates overlapping slow wake drift and fast vortex shedding into orthogonal frequency bands.',
       refAuthor: 'Mendez et al. 2019',
       refJournal: 'Journal of Fluid Mechanics',
       refUrl: 'https://doi.org/10.1017/jfm.2019.212',
@@ -375,9 +416,9 @@
       catLabel: 'Modal & ROM',
       structured: 'CPU · CUDA',
       unstructured: 'CPU',
-      schemes: 'Weighted RBF kernel embedding with feature-to-physical projection',
+      schemes: 'Weighted RBF kernel embedding with physical projection',
       summary:
-        'Captures nonlinear state relationships on curved low-dimensional manifolds while projecting modes back to physical velocity space.',
+        'Captures nonlinear state manifolds while projecting learned modes back to physical velocity space.',
       refAuthor: 'Schölkopf et al. 1998',
       refJournal: 'Neural Computation',
       refUrl: 'https://doi.org/10.1162/089976698300017467',
@@ -389,9 +430,9 @@
       catLabel: 'Modal & ROM',
       structured: 'CPU · CUDA',
       unstructured: 'CPU (Graph Hierarchy)',
-      schemes: 'Multilevel biorthogonal wavelet compression with relative-L2 bounds',
+      schemes: 'Multilevel biorthogonal wavelet compression with L2 bounds',
       summary:
-        'Spatially compressed double-precision POD enforcing guaranteed global relative-L2 reconstruction accuracy in the physical inner product.',
+        'Spatially compressed double-precision POD with guaranteed global reconstruction accuracy.',
       refAuthor: 'Krah et al. 2022',
       refJournal: 'Advances in Computational Mathematics',
       refUrl: 'https://doi.org/10.1007/s10444-021-09922-2',
@@ -405,7 +446,7 @@
       unstructured: 'CPU',
       schemes: 'Navier–Stokes convective triadic covariance (fn = fk + fl)',
       summary:
-        'Quantifies coherent nonlinear triadic energy transfer between donor, catalyst, and recipient frequencies across turbulent scales.',
+        'Quantifies nonlinear triadic energy transfer across donor, catalyst, and recipient frequencies.',
       refAuthor: 'Yeung et al. 2026',
       refJournal: 'Journal of Fluid Mechanics',
       refUrl: 'https://doi.org/10.1017/jfm.2026.11183',
@@ -417,9 +458,9 @@
       catLabel: 'Nonlinear & Budget',
       structured: 'CPU · CUDA',
       unstructured: 'CPU',
-      schemes: 'RANS mean pressure-gradient budget & spatial path integration',
+      schemes: 'RANS mean pressure-gradient budget & path integration',
       summary:
-        'Decomposes mean pressure gradients into mean advection, Reynolds stress transport, and viscous diffusion mechanisms.',
+        'Separates mean pressure gradients into advection, Reynolds stress transport, and viscous diffusion.',
       refAuthor: 'Zhu et al. 2026',
       refJournal: 'Physical Review Fluids',
       refUrl: 'https://doi.org/10.1103/bbyr-wqyv',
@@ -431,9 +472,9 @@
       catLabel: 'Vortex & AI',
       structured: 'CPU (Vectorized)',
       unstructured: 'CPU',
-      schemes: '16 criteria: Q, Δ, λ2, λci, Ω, Objective Ω, Helicity, IVD & more',
+      schemes: '16 criteria: Q, Δ, λ2, λci, Ω, Objective Ω, Helicity & IVD',
       summary:
-        'Computes 16 local velocity-gradient vortex and rotational diagnostics simultaneously while sharing gradient evaluations.',
+        'Computes 16 velocity-gradient vortex and rotational criteria in a single shared-gradient pass.',
       refAuthor: 'Jeong & Hussain 1995',
       refJournal: 'Journal of Fluid Mechanics',
       refUrl: 'https://doi.org/10.1017/S0022112095000462',
@@ -445,9 +486,9 @@
       catLabel: 'Vortex & AI',
       structured: 'CPU',
       unstructured: 'CPU',
-      schemes: 'Shear-free rotation vector, modified ΩR & objective vortex criteria',
+      schemes: 'Shear-free rotation vector, modified ΩR & objective criteria',
       summary:
-        'Isolates pure local rigid-body rotation free of shear contamination, outputting both vortex axis direction and swirl magnitude.',
+        'Isolates local rigid-body rotation free of shear contamination, yielding vortex axis and swirl strength.',
       refAuthor: 'Liu et al. 2018',
       refJournal: 'Physics of Fluids',
       refUrl: 'https://doi.org/10.1063/1.5023001',
@@ -459,9 +500,9 @@
       catLabel: 'Vortex & AI',
       structured: 'CUDA + cuDNN',
       unstructured: '—',
-      schemes: 'POD backbone + 3D neural residual correction + latent Koopman forecast',
+      schemes: 'POD backbone + 3D neural residual + latent Koopman forecast',
       summary:
-        'Hybrid physics-neural reduced-order model combining interpretable POD energy modes with GPU-accelerated nonlinear learning and forecasting.',
+        'Hybrid physics-neural ROM uniting interpretable POD modes with nonlinear GPU residual learning.',
       refAuthor: 'Somasekharan & Pan 2025',
       refJournal: 'Proc. R. Soc. A',
       refUrl: 'https://doi.org/10.1098/rspa.2025.0159',
@@ -536,7 +577,6 @@
   registerHeightLock(() => {
     const savedCat = selectedSolverCat;
     const savedCode = selectedSolverCode;
-    // Lock solver tile grid to full "all" height so category filtering never jumps
     if (scpGrid) {
       scpGrid.style.minHeight = '';
       renderScpSolvers('all');
@@ -545,7 +585,6 @@
       selectedSolverCode = savedCode;
       if (fullH > 0) scpGrid.style.minHeight = `${fullH}px`;
     }
-    // Lock detail card to tallest solver description
     measureMaxHeight(
       scpDetail,
       SCP_SOLVERS,
@@ -555,7 +594,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     6. Animated Bar Chart Renderer with Constant-Height Panel Support
+     6. Animated Bar Chart Renderer (Synchronous Reflow + Constant Height)
      ------------------------------------------------------------------------ */
   function renderBarChart(container, rows, footnoteEl, footnoteText, immediate = false) {
     if (!container) return;
@@ -601,7 +640,7 @@
     });
 
     const keys = Object.keys(configMap);
-    renderBarChart(chartEl, configMap[activeKey].rows, footnoteEl, configMap[activeKey].footnote);
+    renderBarChart(chartEl, configMap[activeKey].rows, footnoteEl, configMap[activeKey].footnote, true);
 
     registerHeightLock(() => {
       if (chartEl) {
@@ -631,7 +670,7 @@
   const SCP_BENCH = {
     gpu3d: {
       footnote:
-        '3D 256³ seed grid (FP64) on 4× NVIDIA GH200 GPUs. Displayed by relative throughput (higher is faster).',
+        '3D 256³ seed grid (FP64) on 4× NVIDIA GH200 96 GB GPUs. Displayed by relative throughput (higher is faster).',
       rows: [
         {
           label: 'StreamCenter+ (Euler)',
@@ -718,7 +757,7 @@
     },
     scaling: {
       footnote:
-        'Billion-seed HPC strong scaling (NVIDIA GH200 cluster): 32-GPU efficiency reaches 86.3% for FTLE and 95.2% for FSLE.',
+        'Billion-seed HPC strong scaling (NVIDIA GH200 96 GB cluster): 32-GPU efficiency reaches 86.3% for FTLE and 95.2% for FSLE.',
       rows: [
         {
           label: '1 GPU (FTLE)',
@@ -782,13 +821,13 @@
   const CB_FAMILIES = {
     FCF: {
       badge: '2 Periodic (F) · 1 Wall-Bounded (C)',
-      title: 'Plane Channel, Couette & Finite Stokes Layer (FCF / CFF / FFC)',
+      title: 'Fourier-Chebyshev-Fourier Channel-Family Flows',
       axes: { x: 'F', y: 'C', z: 'F' },
       method: 'Orr–Sommerfeld / Squire velocity–vorticity formulation — pressure-free advancement',
-      accel: 'GPU-resident multi-GPU wavenumber partitioning with log-conformation stability up to Wi = 1,000',
-      integrators: 'CNAB2, ARK3, SBDF2, SBDF3, IFRK4, ETDRK4 + adaptive CFL stepping',
+      accel: 'GPU-resident multi-GPU wavenumber partitioning with high-Wi log-conformation stability',
+      integrators: 'CNAB2, ARK3, SBDF2, SBDF3, IFRK4, ETDRK4 + dynamic CFL timestepping',
       rheology: 'Newtonian, Carreau, Herschel–Bulkley, Oldroyd-B, LPTT, EPTT & FENE-P',
-      desc: 'Unified plane velocity–vorticity engine supporting arbitrary wall orientations, oscillatory Stokes base flows, rotating frames, and dynamic adaptive spectral grids.',
+      desc: 'Unified channel, Couette, and oscillatory Stokes-layer engine with arbitrary wall orientation, frame rotation, and adaptive grids.',
     },
     FFF: {
       badge: '3 Periodic (F) · Triply Periodic Box',
@@ -796,29 +835,29 @@
       axes: { x: 'F', y: 'F', z: 'F' },
       method: '3D Fourier velocity–vorticity with rotational Lamb-vector convection & 3/2 dealiasing',
       accel: 'Distributed multi-GPU cuFFTMp + NVSHMEM (3.50× 4-GPU speedup on 400³ grid)',
-      integrators: 'CNAB2, ARK3 + adaptive CFL & dynamic spectral grid refinement',
+      integrators: 'CNAB2, ARK3 + dynamic CFL stepping & adaptive spectral grids',
       rheology: 'Newtonian, Carreau, Herschel–Bulkley, Oldroyd-B, LPTT & EPTT',
-      desc: 'Automatically selects between local cuFFT and distributed multi-GPU transforms while preserving machine-precision incompressibility across Newtonian and polymeric flows.',
+      desc: 'Auto-selects local cuFFT or distributed multi-GPU transforms while preserving machine-precision incompressibility.',
     },
     FCC: {
       badge: '1 Periodic (F) · 2 Wall-Bounded (C)',
       title: 'Rectangular Ducts & Periodic Cavities (FCC / CFC / CCF)',
       axes: { x: 'F', y: 'C', z: 'C' },
       method: 'Velocity–vorticity Chebyshev–Lobatto collocation or strong velocity–pressure solver',
-      accel: 'Optional NVIDIA cuDSS direct sparse solver delivering 1.48× faster single-GPU duct solves',
-      integrators: 'CNAB2, SBDF3, ARK3 + fixed and adaptive CFL timestepping',
+      accel: 'Optional NVIDIA cuDSS direct sparse solver (1.48× faster single-GPU duct solves)',
+      integrators: 'CNAB2, SBDF3, ARK3 + fixed and dynamic CFL timestepping',
       rheology: 'Newtonian, Carreau, Herschel–Bulkley, Oldroyd-B, LPTT & EPTT',
-      desc: 'Resolves secondary corner vortices in rectangular ducts up to high Reynolds numbers and captures 3D spanwise transition in non-Newtonian lid-driven cavities.',
+      desc: 'Resolves secondary corner vortices in rectangular ducts and 3D spanwise transition in non-Newtonian cavities.',
     },
     CCC: {
       badge: '0 Periodic · 3 Wall-Bounded (C)',
       title: 'Fully Confined 3D Rectangular Enclosures (CCC)',
       axes: { x: 'C', y: 'C', z: 'C' },
       method: '3D Chebyshev–Lobatto strong collocation with moving-wall & free-slip boundaries',
-      accel: 'CPU & multi-GPU ordered tensor contractions with adaptive mid-run grid refinement',
-      integrators: 'CNAB2, ARK3 + continuous and binary adaptive CFL stepping',
+      accel: 'CPU & multi-GPU ordered tensor contractions with mid-run adaptive grids',
+      integrators: 'CNAB2, ARK3 + continuous and binary dynamic CFL stepping',
       rheology: 'Newtonian, Carreau, Herschel–Bulkley, Oldroyd-B, LPTT & EPTT',
-      desc: 'High-order spectral accuracy inside fully enclosed 3D cavities with flexible analytical boundary motions, initial conditions, and body-force fields.',
+      desc: 'High-order spectral accuracy inside fully enclosed 3D boxes with analytical wall motion and body-force fields.',
     },
   };
 
@@ -874,8 +913,8 @@
     if (cbFamilyInfo) {
       cbFamilyInfo.innerHTML = `
         <div class="bento-eyebrow" style="color: var(--cb-secondary);">${f.badge}</div>
-        <h3 style="margin:0 0 10px; font-family:var(--font-display); font-size:1.38rem; letter-spacing:-0.02em;">${f.title}</h3>
-        <p style="margin:0 0 16px; color:var(--text-dark-muted); font-size:0.92rem;">${f.desc}</p>
+        <h3 style="margin:0 0 10px; font-family:var(--font-display); font-size:1.36rem; letter-spacing:-0.02em;">${f.title}</h3>
+        <p style="margin:0 0 14px; color:var(--text-dark-muted); font-size:0.91rem;">${f.desc}</p>
         <ul class="feature-checklist" style="margin-top:0;">
           <li><span class="check-dot" style="background:rgba(225,29,72,0.12);color:#e11d48;">1</span><span><strong>Discretization:</strong> ${f.method}</span></li>
           <li><span class="check-dot" style="background:rgba(37,99,235,0.12);color:#2563eb;">2</span><span><strong>GPU Acceleration:</strong> ${f.accel}</span></li>
@@ -906,12 +945,12 @@
   });
 
   /* ------------------------------------------------------------------------
-     9. CoolBox Benchmarks (Clean Labels, Zero Truncation / Overflow)
+     9. CoolBox Benchmarks (NVIDIA GH200 96 GB)
      ------------------------------------------------------------------------ */
   const CB_BENCH = {
     sota: {
       footnote:
-        'Steady step rate on a 256³ FP64 grid (Arrhenius HPC, NVIDIA GH200 120 GB). CoolBox leads peer open-source spectral solvers by 12.3×–347×.',
+        'Steady step rate on a 256³ FP64 grid (Arrhenius HPC, NVIDIA GH200 96 GB). CoolBox leads peer spectral solvers by 12.3×–347×.',
       rows: [
         {
           label: 'CoolBox (4× GH200)',
@@ -959,7 +998,7 @@
     },
     grid: {
       footnote:
-        'CoolBox grid-scaling throughput (step/s) on NVIDIA GH200 120 GB from 128³ to 512³. At 192×134×416, DNS exceeds 1,000,000 steps per GPU-hour.',
+        'CoolBox grid-scaling throughput on NVIDIA GH200 96 GB from 128³ to 512³. At 192×134×416, DNS exceeds 1,000,000 steps per GPU-hour.',
       rows: [
         {
           label: '128³ · FP32 (1 GPU)',
@@ -1004,7 +1043,7 @@
     },
     solvers: {
       footnote:
-        'Multi-GPU cuFFTMp + NVSHMEM (Arrhenius GH200, FP64) scales up to 3.50× across 4 GPUs on 400³ periodic grids; cuDSS accelerates direct duct solves by 1.48×.',
+        'Multi-GPU cuFFTMp + NVSHMEM (Arrhenius GH200 96 GB, FP64) scales up to 3.50× on 4 GPUs; cuDSS accelerates direct duct solves by 1.48×.',
       rows: [
         {
           label: 'FFF 257³ cuFFTMp (4 GPU)',
@@ -1057,40 +1096,40 @@
   );
 
   /* ------------------------------------------------------------------------
-     10. LatticeUrbanWind — 3-Mode Workflow Switcher (Human-Readable Stages)
+     10. LatticeUrbanWind — 3-Mode Switcher & GH200 Peer LES Benchmark
      ------------------------------------------------------------------------ */
   const LUW_MODES = {
     nwp: {
       badge: 'Operational Forecasting',
       title: 'NWP / Reanalysis / LiDAR → LBM-LES Downscaling',
-      desc: 'End-to-end atmospheric-to-microscale workflow coupling regional weather forecasts (WRF, CMA NWP), ERA5 reanalysis, or scanning Doppler LiDAR observations directly into meter-scale building-resolving 3D CFD.',
+      desc: 'Couples regional weather forecasts (WRF, CMA NWP), ERA5 reanalysis, or scanning Doppler LiDAR directly into meter-scale building-resolving 3D CFD.',
       chain: ['Weather / LiDAR', 'GIS Terrain & Buildings', 'Flux-Corrected BCs', 'GPU LBM-LES', '3D Wind Fields'],
       highlights: [
-        'Two-layer high-order boundary upsampling with global divergence-free mass flux correction',
-        'Ellipsoidal UTM projection paired with global 3D building footprints and elevation models',
-        'Operational 30-minute cycling supporting national meteorological and major event forecasts',
+        'High-order boundary upsampling with global divergence-free mass flux correction',
+        'Ellipsoidal UTM projection with global 3D building footprints and terrain data',
+        '30-minute operational cycling supporting meteorological agencies and major events',
       ],
     },
     datagen: {
       badge: 'AI & UAM Datasets',
       title: 'Automated Multi-Direction Urban Wind Dataset Generator',
-      desc: 'Batch-generates physically resolved 3D urban wind fields across wind directions and city districts while reusing cached GPU geometry — powering Urban Air Mobility (UAM) risk maps and AI wind surrogates.',
+      desc: 'Batch-generates physically resolved 3D urban wind fields across headings and city districts while reusing cached GPU geometry.',
       chain: ['Multi-City Setup', 'Cached GPU Geometry', 'Multi-Angle Batch LES', 'Wind-Rose Aggregation', '3D Wind Datasets'],
       highlights: [
-        'Powers U3DWind (Aerospace Science and Technology, 2026) — multi-city low-altitude wind benchmark',
-        'Produces wind-rose shear probability maps, vertiport siting metrics, and 3D ML training cubes',
-        'Native C++20 multi-GPU execution across Windows workstations and Linux HPC clusters',
+        'Powers U3DWind (Aerospace Science and Technology, 2026) — multi-city UAM wind benchmark',
+        'Produces wind-rose shear maps, vertiport siting metrics, and 3D ML training cubes',
+        'Native C++20 multi-GPU execution on Windows workstations and Linux HPC clusters',
       ],
     },
     profile: {
       badge: 'Microscale Research',
       title: 'Controlled Inflow Profile & Wind-Tunnel Benchmark Mode',
-      desc: 'Drives high-resolution urban, airport, or pollutant-dispersion studies with prescribed atmospheric boundary-layer profiles, synthetic inflow turbulence, immersed boundaries, and vertical grid nesting.',
+      desc: 'Drives urban, airport, or dispersion studies with prescribed boundary-layer profiles, synthetic inflow turbulence, SurfaceIBM, and vertical grid nesting.',
       chain: ['ABL Inflow Profile', 'Synthetic Turbulence', 'Urban / Terrain Mesh', 'GPU LBM-LES', 'Probes & Dispersion'],
       highlights: [
-        'Verified against high-density urban wind-tunnel benchmarks (AIJ Case E) at meter-scale resolution',
-        'Captures airport runway headwind, crosswind, and turbulence-intensity shear across 100 km domains',
-        'Integrated passive Lagrangian particle transport for urban tracer and pollutant dispersion',
+        'Verified against high-density urban wind-tunnel benchmarks (AIJ Case E) at meter resolution',
+        'Maps airport runway headwind, crosswind, and turbulence shear across 100 km domains',
+        'Integrated passive Lagrangian particle transport for urban pollutant dispersion',
       ],
     },
   };
@@ -1137,13 +1176,61 @@
     );
   });
 
+  // LatticeUrbanWind Peer Urban LES Benchmark (Moved from CoolLBM)
+  const LUW_PEER_LES = {
+    footnote:
+      'Building-resolving urban LES (AIJ Case E, 2.5 m, 1,000 s physical time) on 1× NVIDIA GH200 96 GB (OpenFOAM on 64 AMD EPYC cores). Displayed by relative speed (higher is faster).',
+    rows: [
+      {
+        label: 'LatticeUrbanWind (1× GH200)',
+        pct: 100,
+        valueText: '0.69 h',
+        inside: '14.3× STAR',
+        gradient: 'linear-gradient(90deg, #059669, #10b981, #38bdf8)',
+        valColor: '#6ee7b7',
+      },
+      {
+        label: 'STAR-CCM+ LES (1× GH200)',
+        pct: 22,
+        valueText: '9.90 h',
+        muted: true,
+      },
+      {
+        label: 'FastEddy LES (1× GH200)',
+        pct: 14,
+        valueText: '18.13 h',
+        muted: true,
+      },
+      {
+        label: 'OpenFOAM LES (64 EPYC)',
+        pct: 6,
+        valueText: '266.7 h',
+        muted: true,
+      },
+      {
+        label: 'Neko SEM LES (1× GH200)',
+        pct: 4,
+        valueText: '372.3 h',
+        muted: true,
+      },
+    ],
+  };
+
+  renderBarChart(
+    document.getElementById('luwBenchChart'),
+    LUW_PEER_LES.rows,
+    document.getElementById('luwBenchFootnote'),
+    LUW_PEER_LES.footnote,
+    true
+  );
+
   /* ------------------------------------------------------------------------
-     11. CoolLBM Benchmarks (NVIDIA GH200 Performance & NekRS Accuracy)
+     11. CoolLBM Benchmarks (GH200 96 GB Throughput, Grid Step/s & Accuracy)
      ------------------------------------------------------------------------ */
   const LBM_BENCH = {
     throughput: {
       footnote:
-        'Single NVIDIA GH200 120 GB GPU (CUDA + NVRTC). Compressed FP16C delivers 2.25× throughput and 32% VRAM savings with 0.02% drag difference vs FP32.',
+        'Single NVIDIA GH200 96 GB GPU (CUDA + NVRTC). Compact FP16C delivers 2.25× throughput and 32% VRAM savings with 0.02% drag deviation vs FP32.',
       rows: [
         {
           label: 'FP16C D3Q19 · 129M Cells',
@@ -1189,47 +1276,60 @@
         },
       ],
     },
-    peerles: {
+    steprate: {
       footnote:
-        'Urban building-resolving LES benchmark (AIJ Case E 2.5 m, 1,000 s physical time) on 1× NVIDIA GH200 (OpenFOAM on 64 AMD EPYC cores). Displayed by relative speed (higher is faster).',
+        'Single NVIDIA GH200 96 GB advancement rate (steps per second, FP16C D3Q19) across 128³–640³ grids plus 3-level nested SurfaceIBM (log-scaled bars).',
       rows: [
         {
-          label: 'CoolLBM LES (1× GH200)',
+          label: '128³ Grid (2.1M Cells)',
           pct: 100,
-          valueText: '0.69 h',
-          inside: '14.3× STAR',
+          valueText: '12,000 step/s',
+          inside: '0.08 ms',
           gradient: 'linear-gradient(90deg, #4f46e5, #6366f1, #f59e0b)',
           valColor: '#4338ca',
         },
         {
-          label: 'STAR-CCM+ LES (1× GH200)',
-          pct: 22,
-          valueText: '9.90 h',
-          muted: true,
+          label: '256³ Grid (16.8M Cells)',
+          pct: 79,
+          valueText: '1,900 step/s',
+          inside: '0.53 ms',
+          gradient: 'linear-gradient(90deg, #4f46e5, #6366f1)',
+          valColor: '#4f46e5',
         },
         {
-          label: 'FastEddy LES (1× GH200)',
-          pct: 14,
-          valueText: '18.13 h',
-          muted: true,
+          label: '400³ Grid (64.0M Cells)',
+          pct: 61,
+          valueText: '530 step/s',
+          inside: '1.89 ms',
+          gradient: 'linear-gradient(90deg, #0284c7, #38bdf8)',
         },
         {
-          label: 'OpenFOAM LES (64 EPYC)',
-          pct: 6,
-          valueText: '266.7 h',
-          muted: true,
+          label: '512³ Grid (134M Cells)',
+          pct: 51,
+          valueText: '282 step/s',
+          inside: '3.55 ms',
+          gradient: 'linear-gradient(90deg, #059669, #10b981)',
         },
         {
-          label: 'Neko SEM LES (1× GH200)',
-          pct: 4,
-          valueText: '372.3 h',
-          muted: true,
+          label: '640³ Grid (262M Cells)',
+          pct: 40,
+          valueText: '133 step/s',
+          inside: '7.53 ms',
+          gradient: 'linear-gradient(90deg, #6366f1, #818cf8)',
+        },
+        {
+          label: '3-Lvl Nested IBM (85.5M)',
+          pct: 28,
+          valueText: '58.8 step/s',
+          inside: '17.0 ms',
+          gradient: 'linear-gradient(90deg, #d97706, #f59e0b)',
+          valColor: '#b45309',
         },
       ],
     },
     validation: {
       footnote:
-        '34-run 3D sphere benchmark suite against NekRS spectral-element solver (Hegazy et al., 2027), Johnson & Patel (1999), and Clift–Gauvin. Displayed as agreement precision.',
+        '34-run 3D sphere benchmark suite against NekRS spectral-element solver (Hegazy et al., 2027), Johnson & Patel (1999), and Clift–Gauvin.',
       rows: [
         {
           label: 'Re = 300 Drag (D3Q27)',
@@ -1304,8 +1404,48 @@
   }
 
   /* ------------------------------------------------------------------------
-     13. Interactive Trial & Code-on-Request Builder
+     13. Modern Custom Dropdown (Inquiry Type) & Trial / Code Request Builder
      ------------------------------------------------------------------------ */
+  const intentSelectWrap = document.getElementById('accessIntentSelect');
+  const intentTrigger = document.getElementById('accessIntentTrigger');
+  const intentValueText = document.getElementById('accessIntentValue');
+  const intentHidden = document.getElementById('accessIntent');
+  const intentOptions = Array.from(document.querySelectorAll('#accessIntentMenu .custom-select-option'));
+
+  function setIntentOpen(open) {
+    if (!intentSelectWrap || !intentTrigger) return;
+    intentSelectWrap.classList.toggle('open', open);
+    intentTrigger.setAttribute('aria-expanded', String(open));
+  }
+
+  if (intentSelectWrap && intentTrigger) {
+    intentTrigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setIntentOpen(!intentSelectWrap.classList.contains('open'));
+    });
+
+    intentOptions.forEach((opt) => {
+      opt.addEventListener('click', () => {
+        const val = opt.dataset.value;
+        if (intentHidden) intentHidden.value = val;
+        if (intentValueText) intentValueText.textContent = val;
+        intentOptions.forEach((o) => {
+          const isSel = o === opt;
+          o.classList.toggle('selected', isSel);
+          o.setAttribute('aria-selected', String(isSel));
+        });
+        setIntentOpen(false);
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!intentSelectWrap.contains(e.target)) setIntentOpen(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') setIntentOpen(false);
+    });
+  }
+
   const copyEmailBtn = document.getElementById('copyEmailBtn');
   if (copyEmailBtn) {
     copyEmailBtn.addEventListener('click', () => {
@@ -1316,7 +1456,7 @@
   function buildRequestDraft() {
     const checked = Array.from(document.querySelectorAll('.access-check input:checked')).map((i) => i.value);
     const products = checked.length ? checked.join(', ') : "Huanxia's Fluids Software";
-    const intent = document.getElementById('accessIntent')?.value || 'Trial & Evaluation';
+    const intent = document.getElementById('accessIntent')?.value || 'Software Trial Evaluation';
     const affiliation = (document.getElementById('accessAffiliation')?.value || '').trim();
     const note = (document.getElementById('accessNote')?.value || '').trim();
 

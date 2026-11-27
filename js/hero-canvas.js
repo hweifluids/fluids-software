@@ -1,15 +1,12 @@
 /* ==========================================================================
    Interactive 2D Incompressible Curl-Noise / Vortex-Streamline Hero Canvas
-   Renders smooth divergence-free streamlines perturbed by pointer vortices.
+   Always-live smooth divergence-free streamlines perturbed by pointer vortices.
    ========================================================================== */
 (() => {
   const canvas = document.getElementById('heroCanvas');
   if (!canvas) return;
   const ctx = canvas.getContext('2d', { alpha: true });
-  const toggleBtn = document.getElementById('toggleFlowBtn');
 
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let running = !reducedMotion;
   let inView = true;
   let rafId = null;
 
@@ -75,7 +72,6 @@
     const k1 = 6.28318 * 1.45;
     const k2 = 6.28318 * 2.15;
 
-    // Coupled Taylor-Green + shear wave streamfunction
     const uBase =
       1.15 +
       0.82 * Math.cos(k1 * ny + 0.35 * t) * Math.sin(k1 * nx - 0.22 * t) +
@@ -87,7 +83,6 @@
     let u = uBase;
     let v = vBase;
 
-    // Interactive Lamb-Oseen pointer vortex perturbation
     if (pointer.active) {
       const dx = x - pointer.x;
       const dy = y - pointer.y;
@@ -105,13 +100,12 @@
   }
 
   function step() {
-    if (!running || !inView) {
+    if (!inView) {
       rafId = null;
       return;
     }
 
     time += 0.0065;
-    // Translucent trail fade creates luminous streamline filaments
     ctx.fillStyle = 'rgba(5, 7, 14, 0.068)';
     ctx.fillRect(0, 0, width, height);
 
@@ -138,7 +132,6 @@
         ctx.stroke();
       } else {
         const fresh = createParticle(i, false);
-        // Re-seed slightly upstream on left or randomly across domain
         if (Math.random() < 0.35) {
           fresh.x = Math.random() * width * 0.18;
           fresh.px = fresh.x;
@@ -150,44 +143,6 @@
     pointer.vx *= 0.88;
     pointer.vy *= 0.88;
     rafId = requestAnimationFrame(step);
-  }
-
-  function renderStaticFrame() {
-    ctx.fillStyle = '#05070e';
-    ctx.fillRect(0, 0, width, height);
-    for (let k = 0; k < 28; k++) {
-      time += 0.0065;
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-        p.px = p.x;
-        p.py = p.y;
-        const [u, v] = velocityAt(p.x, p.y, time);
-        p.x += u * p.speed * 1.42;
-        p.y += v * p.speed * 1.42;
-        ctx.strokeStyle = p.color;
-        ctx.lineWidth = p.size;
-        ctx.beginPath();
-        ctx.moveTo(p.px, p.py);
-        ctx.lineTo(p.x, p.y);
-        ctx.stroke();
-      }
-    }
-  }
-
-  function updateToggleLabel() {
-    if (!toggleBtn) return;
-    toggleBtn.textContent = running ? 'Pause Flow Field' : 'Resume Flow Field';
-    toggleBtn.setAttribute('aria-pressed', String(!running));
-  }
-
-  if (toggleBtn) {
-    toggleBtn.addEventListener('click', () => {
-      running = !running;
-      updateToggleLabel();
-      if (running && !rafId) {
-        rafId = requestAnimationFrame(step);
-      }
-    });
   }
 
   const heroSection = canvas.parentElement;
@@ -209,7 +164,7 @@
   const observer = new IntersectionObserver(
     (entries) => {
       inView = entries[0].isIntersecting;
-      if (inView && running && !rafId) {
+      if (inView && !rafId) {
         rafId = requestAnimationFrame(step);
       }
     },
@@ -220,17 +175,9 @@
   let resizeTimer = null;
   window.addEventListener('resize', () => {
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => {
-      resize();
-      if (!running) renderStaticFrame();
-    }, 150);
+    resizeTimer = setTimeout(resize, 150);
   });
 
   resize();
-  updateToggleLabel();
-  if (running) {
-    rafId = requestAnimationFrame(step);
-  } else {
-    renderStaticFrame();
-  }
+  rafId = requestAnimationFrame(step);
 })();
