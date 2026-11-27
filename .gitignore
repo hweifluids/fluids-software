@@ -1,0 +1,9 @@
+# Internal audit document — intentionally kept local only
+INTERNAL_DATA_AUDIT.md
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.tmp

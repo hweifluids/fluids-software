@@ -1,0 +1,1362 @@
+/* ==========================================================================
+   Huanxia's Fluids Software — Interactive Controllers, Benchmarks & UI
+   ========================================================================== */
+(() => {
+  'use strict';
+
+  /* ------------------------------------------------------------------------
+     1. Toast, Clipboard & Height-Lock Helpers
+     ------------------------------------------------------------------------ */
+  const toastEl = document.getElementById('toast');
+  let toastTimer = null;
+
+  function showToast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2800);
+  }
+
+  async function copyText(text, label) {
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast(label || 'Copied to clipboard');
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      showToast(label || 'Copied to clipboard');
+    }
+  }
+
+  const heightLockers = [];
+  function registerHeightLock(fn) {
+    heightLockers.push(fn);
+    fn();
+  }
+
+  function runAllHeightLocks() {
+    heightLockers.forEach((fn) => fn());
+  }
+
+  function measureMaxHeight(el, states, renderState, restoreState) {
+    if (!el) return;
+    el.style.minHeight = '';
+    let maxH = 0;
+    states.forEach((st) => {
+      renderState(st);
+      const h = Math.ceil(el.getBoundingClientRect().height);
+      if (h > maxH) maxH = h;
+    });
+    restoreState();
+    if (maxH > 0) el.style.minHeight = `${maxH}px`;
+  }
+
+  let resizeTimer = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(runAllHeightLocks, 140);
+  });
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(runAllHeightLocks);
+  }
+
+  /* ------------------------------------------------------------------------
+     2. Navbar Scroll-Spy, Polarity Adaptation, Scroll Progress & Mobile Drawer
+     ------------------------------------------------------------------------ */
+  const navbar = document.getElementById('navbar');
+  const progressBar = document.getElementById('scrollProgress');
+  const navLinks = Array.from(document.querySelectorAll('.nav-links a[data-section]'));
+  const sections = navLinks
+    .map((a) => document.getElementById(a.dataset.section))
+    .filter(Boolean);
+  const lightSections = Array.from(document.querySelectorAll('.chapter-light, .chapter-titanium'));
+
+  function updateScrollUI() {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    if (progressBar && docHeight > 0) {
+      progressBar.style.width = `${Math.min(100, (scrollTop / docHeight) * 100)}%`;
+    }
+
+    if (navbar) {
+      const navTopY = scrollTop + 18;
+      const navBotY = scrollTop + 62;
+      const isOnLight = lightSections.some((sec) => {
+        const top = sec.offsetTop;
+        const bottom = top + sec.offsetHeight;
+        return navTopY >= top && navBotY <= bottom;
+      });
+      navbar.classList.toggle('on-light', isOnLight);
+    }
+
+    const probeY = scrollTop + window.innerHeight * 0.28;
+    let activeId = sections[0]?.id || '';
+    for (const sec of sections) {
+      if (sec.offsetTop <= probeY) activeId = sec.id;
+    }
+    navLinks.forEach((a) => a.classList.toggle('active', a.dataset.section === activeId));
+  }
+
+  window.addEventListener('scroll', updateScrollUI, { passive: true });
+  window.addEventListener('resize', updateScrollUI, { passive: true });
+  updateScrollUI();
+
+  const mobileBtn = document.getElementById('mobileMenuBtn');
+  const mobileDrawer = document.getElementById('mobileDrawer');
+  if (mobileBtn && mobileDrawer) {
+    mobileBtn.addEventListener('click', () => {
+      const open = mobileDrawer.classList.toggle('open');
+      mobileBtn.setAttribute('aria-expanded', String(open));
+    });
+    mobileDrawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileDrawer.classList.remove('open');
+        mobileBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     3. Scroll-Reveal Choreography & Animated Metric Counters
+     ------------------------------------------------------------------------ */
+  const revealEls = document.querySelectorAll('[data-reveal]');
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+  );
+  revealEls.forEach((el) => revealObserver.observe(el));
+
+  const counters = document.querySelectorAll('[data-count]');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const counterObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        counterObserver.unobserve(el);
+        const target = parseFloat(el.dataset.count);
+        const decimals = parseInt(el.dataset.decimals || '0', 10);
+        const prefix = el.dataset.prefix || '';
+        const suffix = el.dataset.suffix || '';
+        if (reducedMotion || isNaN(target)) {
+          el.textContent = `${prefix}${target.toLocaleString('en-US', {
+            minimumFractionDigits: decimals,
+            maximumFractionDigits: decimals,
+          })}${suffix}`;
+          return;
+        }
+        const duration = 1150;
+        const start = performance.now();
+        function tick(now) {
+          const p = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - p, 3);
+          const cur = target * eased;
+          el.textContent = `${prefix}${cur.toLocaleString('en-US', {
+            minimumFractionDigits: decimals,
+            maximumFractionDigits: decimals,
+          })}${suffix}`;
+          if (p < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      });
+    },
+    { threshold: 0.35 }
+  );
+  counters.forEach((el) => counterObserver.observe(el));
+
+  /* ------------------------------------------------------------------------
+     4. Visual Abstract Gallery Switchers + Lightbox + Constant Caption Height
+     ------------------------------------------------------------------------ */
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxTitle = document.getElementById('lightboxTitle');
+  const lightboxCaption = document.getElementById('lightboxCaption');
+  const lightboxClose = document.getElementById('lightboxClose');
+
+  function openLightbox(src, title, caption) {
+    if (!lightbox || !lightboxImg) return;
+    lightboxImg.src = src;
+    lightboxImg.alt = title || '';
+    if (lightboxTitle) lightboxTitle.textContent = title || '';
+    if (lightboxCaption) lightboxCaption.textContent = caption || '';
+    lightbox.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    if (!lightbox) return;
+    lightbox.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+  if (lightbox) {
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && lightbox?.classList.contains('open')) closeLightbox();
+  });
+
+  document.querySelectorAll('.gallery-stage').forEach((stage) => {
+    const slides = Array.from(stage.querySelectorAll('.gallery-slide'));
+    const tabs = Array.from(stage.querySelectorAll('.gallery-tab'));
+    const captionBar = stage.querySelector('.gallery-caption-bar');
+    const captionEl = stage.querySelector('.gallery-caption-text');
+    let currentIdx = 0;
+
+    function activate(idx) {
+      currentIdx = idx;
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      tabs.forEach((t, i) => {
+        t.classList.toggle('active', i === idx);
+        t.setAttribute('aria-selected', String(i === idx));
+      });
+      if (captionEl && slides[idx]) {
+        captionEl.innerHTML = slides[idx].dataset.caption || '';
+      }
+    }
+
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => activate(idx));
+    });
+
+    slides.forEach((slide) => {
+      const img = slide.querySelector('img');
+      if (!img) return;
+      img.addEventListener('click', () => {
+        openLightbox(
+          img.src,
+          slide.dataset.title || img.alt,
+          (slide.dataset.caption || '').replace(/<[^>]+>/g, '')
+        );
+      });
+    });
+
+    activate(0);
+    if (captionBar && captionEl) {
+      registerHeightLock(() => {
+        const saved = currentIdx;
+        measureMaxHeight(
+          captionBar,
+          slides,
+          (s) => {
+            captionEl.innerHTML = s.dataset.caption || '';
+          },
+          () => {
+            captionEl.innerHTML = slides[saved]?.dataset.caption || '';
+          }
+        );
+      });
+    }
+  });
+
+  /* ------------------------------------------------------------------------
+     5. StreamCenter+ — Interactive 14-Solver Matrix with Seminal References
+     ------------------------------------------------------------------------ */
+  const SCP_SOLVERS = [
+    {
+      code: 'SCP-FTLE',
+      name: 'Finite-Time Lyapunov Exponent',
+      cat: 'lagrangian',
+      catLabel: 'Lagrangian LCS',
+      structured: 'CPU · CUDA · MPI',
+      unstructured: 'CPU (Native Cell)',
+      schemes: 'Euler / RK2 / RK4 / RK6(7); Trilinear, Hermite, Tricubic, WENO5',
+      summary:
+        'Fixed-horizon material stretching via right Cauchy–Green tensor eigenvalues with rolling-window anchor batching and device-resident GPU advection.',
+      refAuthor: 'Haller 2001',
+      refJournal: 'Physica D',
+      refUrl: 'https://doi.org/10.1016/S0167-2789(00)00199-8',
+    },
+    {
+      code: 'SCP-FSLE',
+      name: 'Finite-Size Lyapunov Exponent',
+      cat: 'lagrangian',
+      catLabel: 'Lagrangian LCS',
+      structured: 'CPU · CUDA · MPI',
+      unstructured: 'CPU (Native Cell)',
+      schemes: '6-axial & 26-neighbor stencils; active-set compaction + warp mapping',
+      summary:
+        'First-passage separation-rate analysis across prescribed physical scales with sub-step event interpolation and explicit boundary validity masks.',
+      refAuthor: 'Aurell et al. 1997',
+      refJournal: 'Journal of Physics A',
+      refUrl: 'https://doi.org/10.1088/0305-4470/30/1/001',
+    },
+    {
+      code: 'SCP-TDSPOD',
+      name: 'Time-Domain Spectral POD',
+      cat: 'modal',
+      catLabel: 'Modal & ROM',
+      structured: 'CPU · CUDA',
+      unstructured: 'CPU · CUDA',
+      schemes: 'Diagonal correlation filtering smoothly bridging classical POD and DFT',
+      summary:
+        'Extracts temporally coherent mode pairs and shedding frequencies by filtering the snapshot correlation matrix along diagonals.',
+      refAuthor: 'Sieber et al. 2016',
+      refJournal: 'Journal of Fluid Mechanics',
+      refUrl: 'https://doi.org/10.1017/jfm.2016.103',
+    },
+    {
+      code: 'SCP-FDSPOD',
+      name: 'Frequency-Domain Spectral POD',
+      cat: 'modal',
+      catLabel: 'Modal & ROM',
+      structured: 'CPU · CUDA',
+      unstructured: 'CPU',
+      schemes: 'Welch blocks, DPSS multitaper & adaptive sine spectral estimators',
+      summary:
+        'Diagonalizes the cross-spectral density tensor at every frequency to obtain energy-ranked space–time optimal coherent structures.',
+      refAuthor: 'Towne et al. 2018',
+      refJournal: 'Journal of Fluid Mechanics',
+      refUrl: 'https://doi.org/10.1017/jfm.2018.283',
+    },
+    {
+      code: 'SCP-DMD',
+      name: 'Dynamic Mode Decomposition',
+      cat: 'modal',
+      catLabel: 'Modal & ROM',
+      structured: 'CPU · CUDA',
+      unstructured: 'CPU',
+      schemes: 'Weighted POD-projected linear operator with optimal mode amplitudes',
+      summary:
+        'Approximates the best-fit linear evolution operator, returning discrete Koopman eigenvalues, growth/decay rates, and oscillatory spatial modes.',
+      refAuthor: 'Schmid 2010',
+      refJournal: 'Journal of Fluid Mechanics',
+      refUrl: 'https://doi.org/10.1017/S0022112010001217',
+    },
+    {
+      code: 'SCP-DFT',
+      name: 'Discrete Fourier Decomposition',
+      cat: 'modal',
+      catLabel: 'Modal & ROM',
+      structured: 'CPU · CUDA',
+      unstructured: 'CPU',
+      schemes: 'Unitary FFT modes ranked by spatially weighted spectral energy',
+      summary:
+        'Direct spectral decomposition for tonal harmonics, phase-locked structures, and narrowband wake vortex shedding.',
+      refAuthor: 'Cooley & Tukey 1965',
+      refJournal: 'Mathematics of Computation',
+      refUrl: 'https://doi.org/10.1090/S0025-5718-1965-0178586-1',
+    },
+    {
+      code: 'SCP-MPOD',
+      name: 'Multiscale POD',
+      cat: 'modal',
+      catLabel: 'Modal & ROM',
+      structured: 'CPU · CUDA',
+      unstructured: 'CPU',
+      schemes: 'Band-limited correlation splitting with orthogonal QR basis fusion',
+      summary:
+        'Separates overlapping slow wake drift and fast vortex shedding into orthogonal frequency-banded modal subspaces.',
+      refAuthor: 'Mendez et al. 2019',
+      refJournal: 'Journal of Fluid Mechanics',
+      refUrl: 'https://doi.org/10.1017/jfm.2019.212',
+    },
+    {
+      code: 'SCP-KPOD',
+      name: 'Kernel POD (Nonlinear Manifold)',
+      cat: 'modal',
+      catLabel: 'Modal & ROM',
+      structured: 'CPU · CUDA',
+      unstructured: 'CPU',
+      schemes: 'Weighted RBF kernel embedding with feature-to-physical projection',
+      summary:
+        'Captures nonlinear state relationships on curved low-dimensional manifolds while projecting modes back to physical velocity space.',
+      refAuthor: 'Schölkopf et al. 1998',
+      refJournal: 'Neural Computation',
+      refUrl: 'https://doi.org/10.1162/089976698300017467',
+    },
+    {
+      code: 'SCP-WaveletPOD',
+      name: 'Wavelet-Adaptive POD',
+      cat: 'modal',
+      catLabel: 'Modal & ROM',
+      structured: 'CPU · CUDA',
+      unstructured: 'CPU (Graph Hierarchy)',
+      schemes: 'Multilevel biorthogonal wavelet compression with relative-L2 bounds',
+      summary:
+        'Spatially compressed double-precision POD enforcing guaranteed global relative-L2 reconstruction accuracy in the physical inner product.',
+      refAuthor: 'Krah et al. 2022',
+      refJournal: 'Advances in Computational Mathematics',
+      refUrl: 'https://doi.org/10.1007/s10444-021-09922-2',
+    },
+    {
+      code: 'SCP-TOD',
+      name: 'Triadic Orthogonal Decomposition',
+      cat: 'nonlinear',
+      catLabel: 'Nonlinear & Budget',
+      structured: 'CPU · CUDA',
+      unstructured: 'CPU',
+      schemes: 'Navier–Stokes convective triadic covariance (fn = fk + fl)',
+      summary:
+        'Quantifies coherent nonlinear triadic energy transfer between donor, catalyst, and recipient frequencies across turbulent scales.',
+      refAuthor: 'Yeung et al. 2026',
+      refJournal: 'Journal of Fluid Mechanics',
+      refUrl: 'https://doi.org/10.1017/jfm.2026.11183',
+    },
+    {
+      code: 'SCP-MD',
+      name: 'Momentum Decomposition',
+      cat: 'nonlinear',
+      catLabel: 'Nonlinear & Budget',
+      structured: 'CPU · CUDA',
+      unstructured: 'CPU',
+      schemes: 'RANS mean pressure-gradient budget & spatial path integration',
+      summary:
+        'Decomposes mean pressure gradients into mean advection, Reynolds stress transport, and viscous diffusion mechanisms.',
+      refAuthor: 'Zhu et al. 2026',
+      refJournal: 'Physical Review Fluids',
+      refUrl: 'https://doi.org/10.1103/bbyr-wqyv',
+    },
+    {
+      code: 'SCP-VORT',
+      name: 'Eulerian Vortex Identification',
+      cat: 'vortex',
+      catLabel: 'Vortex & AI',
+      structured: 'CPU (Vectorized)',
+      unstructured: 'CPU',
+      schemes: '16 criteria: Q, Δ, λ2, λci, Ω, Objective Ω, Helicity, IVD & more',
+      summary:
+        'Computes 16 local velocity-gradient vortex and rotational diagnostics simultaneously while sharing gradient evaluations.',
+      refAuthor: 'Jeong & Hussain 1995',
+      refJournal: 'Journal of Fluid Mechanics',
+      refUrl: 'https://doi.org/10.1017/S0022112095000462',
+    },
+    {
+      code: 'SCP-Liutex',
+      name: 'Liutex Rigid-Body Rotation',
+      cat: 'vortex',
+      catLabel: 'Vortex & AI',
+      structured: 'CPU',
+      unstructured: 'CPU',
+      schemes: 'Shear-free rotation vector, modified ΩR & objective vortex criteria',
+      summary:
+        'Isolates pure local rigid-body rotation free of shear contamination, outputting both vortex axis direction and swirl magnitude.',
+      refAuthor: 'Liu et al. 2018',
+      refJournal: 'Physics of Fluids',
+      refUrl: 'https://doi.org/10.1063/1.5023001',
+    },
+    {
+      code: 'SCP-LWHA',
+      name: 'Learnable Weighted Hybrid Autoencoder',
+      cat: 'vortex',
+      catLabel: 'Vortex & AI',
+      structured: 'CUDA + cuDNN',
+      unstructured: '—',
+      schemes: 'POD backbone + 3D neural residual correction + latent Koopman forecast',
+      summary:
+        'Hybrid physics-neural reduced-order model combining interpretable POD energy modes with GPU-accelerated nonlinear learning and forecasting.',
+      refAuthor: 'Somasekharan & Pan 2025',
+      refJournal: 'Proc. R. Soc. A',
+      refUrl: 'https://doi.org/10.1098/rspa.2025.0159',
+    },
+  ];
+
+  const scpGrid = document.getElementById('scpSolverGrid');
+  const scpDetail = document.getElementById('scpSolverDetail');
+  const scpFilters = document.querySelectorAll('#scpSolverFilters .seg-btn');
+  let selectedSolverCat = 'all';
+  let selectedSolverCode = 'SCP-FTLE';
+
+  function renderScpDetail(solver) {
+    if (!scpDetail || !solver) return;
+    scpDetail.innerHTML = `
+      <div>
+        <div class="chapter-kicker" style="color: var(--scp-secondary); margin-bottom: 6px;">${solver.code} · ${solver.catLabel}</div>
+        <h4>${solver.name}</h4>
+        <p>${solver.summary}</p>
+      </div>
+      <div class="solver-detail-meta">
+        <div class="detail-kv"><span>Structured Backend</span><strong>${solver.structured}</strong></div>
+        <div class="detail-kv"><span>Unstructured Backend</span><strong>${solver.unstructured}</strong></div>
+        <div class="detail-kv"><span>Numerical Method</span><strong>${solver.schemes}</strong></div>
+        <div class="detail-kv"><span>Seminal Reference</span><strong><a class="ref-link" href="${solver.refUrl}" target="_blank" rel="noopener noreferrer">${solver.refAuthor}, <em>${solver.refJournal}</em> ↗</a></strong></div>
+      </div>
+    `;
+  }
+
+  function renderScpSolvers(cat = 'all') {
+    if (!scpGrid) return;
+    selectedSolverCat = cat;
+    const items = cat === 'all' ? SCP_SOLVERS : SCP_SOLVERS.filter((s) => s.cat === cat);
+    if (!items.some((s) => s.code === selectedSolverCode)) {
+      selectedSolverCode = items[0]?.code || 'SCP-FTLE';
+    }
+    scpGrid.innerHTML = items
+      .map(
+        (s) => `
+        <button type="button" class="solver-tile ${s.code === selectedSolverCode ? 'selected' : ''}" data-code="${s.code}">
+          <span class="s-cat">${s.catLabel}</span>
+          <span class="s-code">${s.code}</span>
+          <div class="s-badges">
+            ${s.structured.includes('CUDA') ? '<span class="mini-badge cuda">CUDA</span>' : '<span class="mini-badge">CPU</span>'}
+            ${s.unstructured !== '—' ? '<span class="mini-badge">Unstruct</span>' : '<span class="mini-badge">Struct</span>'}
+          </div>
+        </button>`
+      )
+      .join('');
+
+    scpGrid.querySelectorAll('.solver-tile').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedSolverCode = btn.dataset.code;
+        scpGrid.querySelectorAll('.solver-tile').forEach((b) =>
+          b.classList.toggle('selected', b.dataset.code === selectedSolverCode)
+        );
+        renderScpDetail(SCP_SOLVERS.find((x) => x.code === selectedSolverCode));
+      });
+    });
+    renderScpDetail(SCP_SOLVERS.find((x) => x.code === selectedSolverCode));
+  }
+
+  scpFilters.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      scpFilters.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderScpSolvers(btn.dataset.cat);
+    });
+  });
+  renderScpSolvers('all');
+
+  registerHeightLock(() => {
+    const savedCat = selectedSolverCat;
+    const savedCode = selectedSolverCode;
+    // Lock solver tile grid to full "all" height so category filtering never jumps
+    if (scpGrid) {
+      scpGrid.style.minHeight = '';
+      renderScpSolvers('all');
+      const fullH = Math.ceil(scpGrid.getBoundingClientRect().height);
+      renderScpSolvers(savedCat);
+      selectedSolverCode = savedCode;
+      if (fullH > 0) scpGrid.style.minHeight = `${fullH}px`;
+    }
+    // Lock detail card to tallest solver description
+    measureMaxHeight(
+      scpDetail,
+      SCP_SOLVERS,
+      (s) => renderScpDetail(s),
+      () => renderScpDetail(SCP_SOLVERS.find((x) => x.code === selectedSolverCode) || SCP_SOLVERS[0])
+    );
+  });
+
+  /* ------------------------------------------------------------------------
+     6. Animated Bar Chart Renderer with Constant-Height Panel Support
+     ------------------------------------------------------------------------ */
+  function renderBarChart(container, rows, footnoteEl, footnoteText, immediate = false) {
+    if (!container) return;
+    container.innerHTML = rows
+      .map(
+        (r) => `
+      <div class="bar-row">
+        <div class="bar-label" title="${r.label}">${r.label}</div>
+        <div class="bar-track">
+          <div class="bar-fill ${r.muted ? 'muted' : ''}"
+               style="${r.gradient ? `background:${r.gradient};` : ''}${immediate ? `width:${Math.max(4, Math.min(100, r.pct))}%;` : ''}"
+               data-target-w="${Math.max(4, Math.min(100, r.pct))}%">
+            ${r.inside || ''}
+          </div>
+        </div>
+        <div class="bar-value" style="${r.valColor ? `color:${r.valColor};` : ''}">${r.valueText}</div>
+      </div>`
+      )
+      .join('');
+
+    if (footnoteEl) footnoteEl.textContent = footnoteText || '';
+
+    if (!immediate) {
+      void container.offsetWidth;
+      container.querySelectorAll('.bar-fill').forEach((bar) => {
+        bar.style.width = bar.dataset.targetW;
+      });
+    }
+  }
+
+  function wireBenchChart(tabsSelector, chartEl, footnoteEl, configMap, defaultKey) {
+    let activeKey = defaultKey;
+    const tabs = document.querySelectorAll(tabsSelector);
+    tabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (btn.dataset.mode === activeKey) return;
+        tabs.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeKey = btn.dataset.mode;
+        const cfg = configMap[activeKey];
+        renderBarChart(chartEl, cfg.rows, footnoteEl, cfg.footnote);
+      });
+    });
+
+    const keys = Object.keys(configMap);
+    renderBarChart(chartEl, configMap[activeKey].rows, footnoteEl, configMap[activeKey].footnote);
+
+    registerHeightLock(() => {
+      if (chartEl) {
+        chartEl.style.minHeight = '';
+        let maxChartH = 0;
+        let maxFootH = 0;
+        if (footnoteEl) footnoteEl.style.minHeight = '';
+        keys.forEach((k) => {
+          renderBarChart(chartEl, configMap[k].rows, footnoteEl, configMap[k].footnote, true);
+          const ch = Math.ceil(chartEl.getBoundingClientRect().height);
+          if (ch > maxChartH) maxChartH = ch;
+          if (footnoteEl) {
+            const fh = Math.ceil(footnoteEl.getBoundingClientRect().height);
+            if (fh > maxFootH) maxFootH = fh;
+          }
+        });
+        renderBarChart(chartEl, configMap[activeKey].rows, footnoteEl, configMap[activeKey].footnote, true);
+        if (maxChartH > 0) chartEl.style.minHeight = `${maxChartH}px`;
+        if (footnoteEl && maxFootH > 0) footnoteEl.style.minHeight = `${maxFootH}px`;
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     7. StreamCenter+ Benchmarks
+     ------------------------------------------------------------------------ */
+  const SCP_BENCH = {
+    gpu3d: {
+      footnote:
+        '3D 256³ seed grid (FP64) on 4× NVIDIA GH200 GPUs. Displayed by relative throughput (higher is faster).',
+      rows: [
+        {
+          label: 'StreamCenter+ (Euler)',
+          pct: 100,
+          valueText: '2.60 ms',
+          inside: '44.5×',
+          gradient: 'linear-gradient(90deg, #0284c7, #38bdf8, #2dd4bf)',
+          valColor: '#5eead4',
+        },
+        {
+          label: 'StreamCenter+ (RK4)',
+          pct: 64,
+          valueText: '7.23 ms',
+          inside: '16.0×',
+          gradient: 'linear-gradient(90deg, #0369a1, #38bdf8)',
+          valColor: '#7dd3fc',
+        },
+        {
+          label: 'StreamCenter+ FSLE (RK4)',
+          pct: 36,
+          valueText: '25.81 ms',
+          gradient: 'linear-gradient(90deg, #0d9488, #2dd4bf)',
+          valColor: '#99f6e4',
+        },
+        {
+          label: 'Aquila-LCS (GPU)',
+          pct: 18,
+          valueText: '116.00 ms',
+          muted: true,
+        },
+        {
+          label: 'UVaFlow + UVaFTLE',
+          pct: 4,
+          valueText: '605.5 s',
+          muted: true,
+        },
+      ],
+    },
+    cpu3d: {
+      footnote:
+        '3D 256³ seed grid on 16 AMD EPYC 9755 CPU cores (FP64). StreamCenter+ RK4 is 16× faster than NumbaCS and 30.5× faster than TBarrier.',
+      rows: [
+        {
+          label: 'StreamCenter+ (Euler)',
+          pct: 100,
+          valueText: '0.89 s',
+          inside: '67× VisIt',
+          gradient: 'linear-gradient(90deg, #0284c7, #38bdf8, #2dd4bf)',
+          valColor: '#5eead4',
+        },
+        {
+          label: 'StreamCenter+ (RK4)',
+          pct: 68,
+          valueText: '2.87 s',
+          inside: '30.5×',
+          gradient: 'linear-gradient(90deg, #0369a1, #38bdf8)',
+          valColor: '#7dd3fc',
+        },
+        {
+          label: 'Aquila-LCS (CPU)',
+          pct: 20,
+          valueText: '30.86 s',
+          muted: true,
+        },
+        {
+          label: 'NumbaCS (DOP853)',
+          pct: 15,
+          valueText: '46.05 s',
+          muted: true,
+        },
+        {
+          label: 'VisIt (Euler)',
+          pct: 12,
+          valueText: '59.55 s',
+          muted: true,
+        },
+        {
+          label: 'TBarrier (RK4)',
+          pct: 9,
+          valueText: '87.50 s',
+          muted: true,
+        },
+      ],
+    },
+    scaling: {
+      footnote:
+        'Billion-seed HPC strong scaling (NVIDIA GH200 cluster): 32-GPU efficiency reaches 86.3% for FTLE and 95.2% for FSLE.',
+      rows: [
+        {
+          label: '1 GPU (FTLE)',
+          pct: 12,
+          valueText: '0.824 s',
+          inside: '1.0×',
+          gradient: 'linear-gradient(90deg, #0369a1, #38bdf8)',
+        },
+        {
+          label: '4 GPUs (FTLE)',
+          pct: 28,
+          valueText: '0.213 s',
+          inside: '3.86×',
+          gradient: 'linear-gradient(90deg, #0284c7, #38bdf8)',
+        },
+        {
+          label: '8 GPUs (FTLE)',
+          pct: 48,
+          valueText: '0.105 s',
+          inside: '7.83×',
+          gradient: 'linear-gradient(90deg, #0284c7, #2dd4bf)',
+        },
+        {
+          label: '16 GPUs (FTLE)',
+          pct: 74,
+          valueText: '0.053 s',
+          inside: '15.5×',
+          gradient: 'linear-gradient(90deg, #0d9488, #2dd4bf)',
+        },
+        {
+          label: '32 GPUs (FTLE)',
+          pct: 92,
+          valueText: '0.030 s',
+          inside: '86.3% eff',
+          gradient: 'linear-gradient(90deg, #0284c7, #38bdf8, #2dd4bf)',
+          valColor: '#5eead4',
+        },
+        {
+          label: '32 GPUs (FSLE)',
+          pct: 100,
+          valueText: '0.090 s',
+          inside: '95.2% eff',
+          gradient: 'linear-gradient(90deg, #059669, #2dd4bf)',
+          valColor: '#5eead4',
+        },
+      ],
+    },
+  };
+
+  wireBenchChart(
+    '#scpBenchTabs .seg-btn',
+    document.getElementById('scpBenchChart'),
+    document.getElementById('scpBenchFootnote'),
+    SCP_BENCH,
+    'gpu3d'
+  );
+
+  /* ------------------------------------------------------------------------
+     8. CoolBox — Interactive 8-Spectral-Family 3D Domain Explorer
+     ------------------------------------------------------------------------ */
+  const CB_FAMILIES = {
+    FCF: {
+      badge: '2 Periodic (F) · 1 Wall-Bounded (C)',
+      title: 'Plane Channel, Couette & Finite Stokes Layer (FCF / CFF / FFC)',
+      axes: { x: 'F', y: 'C', z: 'F' },
+      method: 'Orr–Sommerfeld / Squire velocity–vorticity formulation — pressure-free advancement',
+      accel: 'GPU-resident multi-GPU wavenumber partitioning with log-conformation stability up to Wi = 1,000',
+      integrators: 'CNAB2, ARK3, SBDF2, SBDF3, IFRK4, ETDRK4 + adaptive CFL stepping',
+      rheology: 'Newtonian, Carreau, Herschel–Bulkley, Oldroyd-B, LPTT, EPTT & FENE-P',
+      desc: 'Unified plane velocity–vorticity engine supporting arbitrary wall orientations, oscillatory Stokes base flows, rotating frames, and dynamic adaptive spectral grids.',
+    },
+    FFF: {
+      badge: '3 Periodic (F) · Triply Periodic Box',
+      title: 'Homogeneous & Periodic Viscoelastic Turbulence (FFF)',
+      axes: { x: 'F', y: 'F', z: 'F' },
+      method: '3D Fourier velocity–vorticity with rotational Lamb-vector convection & 3/2 dealiasing',
+      accel: 'Distributed multi-GPU cuFFTMp + NVSHMEM (3.50× 4-GPU speedup on 400³ grid)',
+      integrators: 'CNAB2, ARK3 + adaptive CFL & dynamic spectral grid refinement',
+      rheology: 'Newtonian, Carreau, Herschel–Bulkley, Oldroyd-B, LPTT & EPTT',
+      desc: 'Automatically selects between local cuFFT and distributed multi-GPU transforms while preserving machine-precision incompressibility across Newtonian and polymeric flows.',
+    },
+    FCC: {
+      badge: '1 Periodic (F) · 2 Wall-Bounded (C)',
+      title: 'Rectangular Ducts & Periodic Cavities (FCC / CFC / CCF)',
+      axes: { x: 'F', y: 'C', z: 'C' },
+      method: 'Velocity–vorticity Chebyshev–Lobatto collocation or strong velocity–pressure solver',
+      accel: 'Optional NVIDIA cuDSS direct sparse solver delivering 1.48× faster single-GPU duct solves',
+      integrators: 'CNAB2, SBDF3, ARK3 + fixed and adaptive CFL timestepping',
+      rheology: 'Newtonian, Carreau, Herschel–Bulkley, Oldroyd-B, LPTT & EPTT',
+      desc: 'Resolves secondary corner vortices in rectangular ducts up to high Reynolds numbers and captures 3D spanwise transition in non-Newtonian lid-driven cavities.',
+    },
+    CCC: {
+      badge: '0 Periodic · 3 Wall-Bounded (C)',
+      title: 'Fully Confined 3D Rectangular Enclosures (CCC)',
+      axes: { x: 'C', y: 'C', z: 'C' },
+      method: '3D Chebyshev–Lobatto strong collocation with moving-wall & free-slip boundaries',
+      accel: 'CPU & multi-GPU ordered tensor contractions with adaptive mid-run grid refinement',
+      integrators: 'CNAB2, ARK3 + continuous and binary adaptive CFL stepping',
+      rheology: 'Newtonian, Carreau, Herschel–Bulkley, Oldroyd-B, LPTT & EPTT',
+      desc: 'High-order spectral accuracy inside fully enclosed 3D cavities with flexible analytical boundary motions, initial conditions, and body-force fields.',
+    },
+  };
+
+  function buildDomainSvg(axes) {
+    const cF = '#38bdf8';
+    const cC = '#fb7185';
+    const fillF = 'rgba(56, 189, 248, 0.16)';
+    const fillC = 'rgba(244, 63, 94, 0.24)';
+
+    const topColor = axes.y === 'C' ? cC : cF;
+    const topFill = axes.y === 'C' ? fillC : fillF;
+    const leftColor = axes.x === 'C' ? cC : cF;
+    const leftFill = axes.x === 'C' ? fillC : fillF;
+    const rightColor = axes.z === 'C' ? cC : cF;
+    const rightFill = axes.z === 'C' ? fillC : fillF;
+
+    return `
+      <svg viewBox="0 0 320 235" width="300" height="220" aria-label="3D spectral domain boundary diagram">
+        <polygon points="160,34 256,78 160,122 64,78" fill="${topFill}" stroke="${topColor}" stroke-width="2.2" ${axes.y === 'F' ? 'stroke-dasharray="6 4"' : ''}/>
+        <polygon points="64,78 160,122 160,206 64,162" fill="${leftFill}" stroke="${leftColor}" stroke-width="2.2" ${axes.x === 'F' ? 'stroke-dasharray="6 4"' : ''}/>
+        <polygon points="256,78 160,122 160,206 256,162" fill="${rightFill}" stroke="${rightColor}" stroke-width="2.2" ${axes.z === 'F' ? 'stroke-dasharray="6 4"' : ''}/>
+        ${
+          axes.y === 'C'
+            ? `<line x1="76" y1="89" x2="152" y2="124" stroke="#fda4af" stroke-opacity="0.55" stroke-width="1"/>
+               <line x1="76" y1="158" x2="152" y2="193" stroke="#fda4af" stroke-opacity="0.55" stroke-width="1"/>`
+            : ''
+        }
+        <text x="160" y="82" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">Y: ${axes.y === 'C' ? 'Chebyshev Wall' : 'Fourier Periodic'}</text>
+        <text x="112" y="147" text-anchor="middle" fill="#e2e8f0" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">X: ${axes.x}</text>
+        <text x="208" y="147" text-anchor="middle" fill="#e2e8f0" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">Z: ${axes.z}</text>
+        <g transform="translate(22, 186)" font-family="JetBrains Mono, monospace" font-size="11" fill="#94a3b8">
+          <line x1="0" y1="22" x2="0" y2="0" stroke="${topColor}" stroke-width="1.8"/>
+          <text x="-4" y="-5" fill="${topColor}">y</text>
+          <line x1="0" y1="22" x2="-16" y2="31" stroke="${leftColor}" stroke-width="1.8"/>
+          <text x="-22" y="38" fill="${leftColor}">x</text>
+          <line x1="0" y1="22" x2="18" y2="31" stroke="${rightColor}" stroke-width="1.8"/>
+          <text x="21" y="38" fill="${rightColor}">z</text>
+        </g>
+      </svg>
+    `;
+  }
+
+  const cbFamilyTabs = document.querySelectorAll('#cbFamilyTabs .seg-btn');
+  const cbDomainSvg = document.getElementById('cbDomainSvg');
+  const cbFamilyInfo = document.getElementById('cbFamilyInfo');
+  let activeCbFamily = 'FCF';
+
+  function selectCbFamily(key) {
+    const f = CB_FAMILIES[key];
+    if (!f) return;
+    activeCbFamily = key;
+    if (cbDomainSvg) cbDomainSvg.innerHTML = buildDomainSvg(f.axes);
+    if (cbFamilyInfo) {
+      cbFamilyInfo.innerHTML = `
+        <div class="bento-eyebrow" style="color: var(--cb-secondary);">${f.badge}</div>
+        <h3 style="margin:0 0 10px; font-family:var(--font-display); font-size:1.38rem; letter-spacing:-0.02em;">${f.title}</h3>
+        <p style="margin:0 0 16px; color:var(--text-dark-muted); font-size:0.92rem;">${f.desc}</p>
+        <ul class="feature-checklist" style="margin-top:0;">
+          <li><span class="check-dot" style="background:rgba(225,29,72,0.12);color:#e11d48;">1</span><span><strong>Discretization:</strong> ${f.method}</span></li>
+          <li><span class="check-dot" style="background:rgba(37,99,235,0.12);color:#2563eb;">2</span><span><strong>GPU Acceleration:</strong> ${f.accel}</span></li>
+          <li><span class="check-dot" style="background:rgba(225,29,72,0.12);color:#e11d48;">3</span><span><strong>Time Integration:</strong> ${f.integrators}</span></li>
+          <li><span class="check-dot" style="background:rgba(37,99,235,0.12);color:#2563eb;">4</span><span><strong>Constitutive Laws:</strong> ${f.rheology}</span></li>
+        </ul>
+      `;
+    }
+  }
+
+  cbFamilyTabs.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      cbFamilyTabs.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      selectCbFamily(btn.dataset.family);
+    });
+  });
+  selectCbFamily('FCF');
+
+  registerHeightLock(() => {
+    const saved = activeCbFamily;
+    measureMaxHeight(
+      cbFamilyInfo,
+      Object.keys(CB_FAMILIES),
+      (k) => selectCbFamily(k),
+      () => selectCbFamily(saved)
+    );
+  });
+
+  /* ------------------------------------------------------------------------
+     9. CoolBox Benchmarks (Clean Labels, Zero Truncation / Overflow)
+     ------------------------------------------------------------------------ */
+  const CB_BENCH = {
+    sota: {
+      footnote:
+        'Steady step rate on a 256³ FP64 grid (Arrhenius HPC, NVIDIA GH200 120 GB). CoolBox leads peer open-source spectral solvers by 12.3×–347×.',
+      rows: [
+        {
+          label: 'CoolBox (4× GH200)',
+          pct: 100,
+          valueText: '350.78 step/s',
+          inside: '14.8×',
+          gradient: 'linear-gradient(90deg, #be123c, #e11d48, #f43f5e)',
+          valColor: '#be123c',
+        },
+        {
+          label: 'CoolBox (2× GH200)',
+          pct: 91,
+          valueText: '319.34 step/s',
+          inside: '17.2×',
+          gradient: 'linear-gradient(90deg, #e11d48, #fb7185)',
+          valColor: '#e11d48',
+        },
+        {
+          label: 'CoolBox (1× GH200)',
+          pct: 76,
+          valueText: '267.52 step/s',
+          inside: '12.3×',
+          gradient: 'linear-gradient(90deg, #2563eb, #3b82f6)',
+          valColor: '#1d4ed8',
+        },
+        {
+          label: 'PyTurbulence (4 GPUs)',
+          pct: 9,
+          valueText: '26.69 step/s',
+          muted: true,
+        },
+        {
+          label: 'FLOW36 (4 GPUs)',
+          pct: 8,
+          valueText: '23.66 step/s',
+          muted: true,
+        },
+        {
+          label: 'GHOST (4 GPUs)',
+          pct: 4,
+          valueText: '2.34 step/s',
+          muted: true,
+        },
+      ],
+    },
+    grid: {
+      footnote:
+        'CoolBox grid-scaling throughput (step/s) on NVIDIA GH200 120 GB from 128³ to 512³. At 192×134×416, DNS exceeds 1,000,000 steps per GPU-hour.',
+      rows: [
+        {
+          label: '128³ · FP32 (1 GPU)',
+          pct: 100,
+          valueText: '2,412.7 step/s',
+          inside: 'FP32 Peak',
+          gradient: 'linear-gradient(90deg, #be123c, #e11d48)',
+          valColor: '#be123c',
+        },
+        {
+          label: '128³ · FP64 (1 GPU)',
+          pct: 75,
+          valueText: '1,804.0 step/s',
+          gradient: 'linear-gradient(90deg, #1d4ed8, #2563eb)',
+          valColor: '#1d4ed8',
+        },
+        {
+          label: '256³ · FP32 (4 GPUs)',
+          pct: 46,
+          valueText: '533.8 step/s',
+          gradient: 'linear-gradient(90deg, #e11d48, #fb7185)',
+        },
+        {
+          label: '256³ · FP64 (4 GPUs)',
+          pct: 36,
+          valueText: '350.8 step/s',
+          gradient: 'linear-gradient(90deg, #2563eb, #60a5fa)',
+        },
+        {
+          label: '512³ · FP32 (4 GPUs)',
+          pct: 20,
+          valueText: '75.0 step/s',
+          gradient: 'linear-gradient(90deg, #9f1239, #e11d48)',
+        },
+        {
+          label: '512³ · FP64 (4 GPUs)',
+          pct: 14,
+          valueText: '42.0 step/s',
+          gradient: 'linear-gradient(90deg, #1e40af, #3b82f6)',
+        },
+      ],
+    },
+    solvers: {
+      footnote:
+        'Multi-GPU cuFFTMp + NVSHMEM (Arrhenius GH200, FP64) scales up to 3.50× across 4 GPUs on 400³ periodic grids; cuDSS accelerates direct duct solves by 1.48×.',
+      rows: [
+        {
+          label: 'FFF 257³ cuFFTMp (4 GPU)',
+          pct: 100,
+          valueText: '5.82 ms/step',
+          inside: '3.50×',
+          gradient: 'linear-gradient(90deg, #be123c, #e11d48)',
+          valColor: '#be123c',
+        },
+        {
+          label: 'Couette 192×288×512 (2G)',
+          pct: 96,
+          valueText: '49.71 ms/step',
+          inside: '3.42×',
+          gradient: 'linear-gradient(90deg, #059669, #10b981)',
+          valColor: '#047857',
+        },
+        {
+          label: 'FFF 127³ Herschel–Bulkley',
+          pct: 77,
+          valueText: '1.17 ms/step',
+          inside: '2.71×',
+          gradient: 'linear-gradient(90deg, #2563eb, #3b82f6)',
+          valColor: '#1d4ed8',
+        },
+        {
+          label: 'FFF 127³ Carreau (4 GPU)',
+          pct: 76,
+          valueText: '1.18 ms/step',
+          inside: '2.67×',
+          gradient: 'linear-gradient(90deg, #0284c7, #38bdf8)',
+        },
+        {
+          label: 'Duct FCC cuDSS (1 GPU)',
+          pct: 48,
+          valueText: '9.77 ms/step',
+          inside: '1.48×',
+          gradient: 'linear-gradient(90deg, #7c3aed, #6366f1)',
+        },
+      ],
+    },
+  };
+
+  wireBenchChart(
+    '#cbBenchTabs .seg-btn',
+    document.getElementById('cbBenchChart'),
+    document.getElementById('cbBenchFootnote'),
+    CB_BENCH,
+    'sota'
+  );
+
+  /* ------------------------------------------------------------------------
+     10. LatticeUrbanWind — 3-Mode Workflow Switcher (Human-Readable Stages)
+     ------------------------------------------------------------------------ */
+  const LUW_MODES = {
+    nwp: {
+      badge: 'Operational Forecasting',
+      title: 'NWP / Reanalysis / LiDAR → LBM-LES Downscaling',
+      desc: 'End-to-end atmospheric-to-microscale workflow coupling regional weather forecasts (WRF, CMA NWP), ERA5 reanalysis, or scanning Doppler LiDAR observations directly into meter-scale building-resolving 3D CFD.',
+      chain: ['Weather / LiDAR', 'GIS Terrain & Buildings', 'Flux-Corrected BCs', 'GPU LBM-LES', '3D Wind Fields'],
+      highlights: [
+        'Two-layer high-order boundary upsampling with global divergence-free mass flux correction',
+        'Ellipsoidal UTM projection paired with global 3D building footprints and elevation models',
+        'Operational 30-minute cycling supporting national meteorological and major event forecasts',
+      ],
+    },
+    datagen: {
+      badge: 'AI & UAM Datasets',
+      title: 'Automated Multi-Direction Urban Wind Dataset Generator',
+      desc: 'Batch-generates physically resolved 3D urban wind fields across wind directions and city districts while reusing cached GPU geometry — powering Urban Air Mobility (UAM) risk maps and AI wind surrogates.',
+      chain: ['Multi-City Setup', 'Cached GPU Geometry', 'Multi-Angle Batch LES', 'Wind-Rose Aggregation', '3D Wind Datasets'],
+      highlights: [
+        'Powers U3DWind (Aerospace Science and Technology, 2026) — multi-city low-altitude wind benchmark',
+        'Produces wind-rose shear probability maps, vertiport siting metrics, and 3D ML training cubes',
+        'Native C++20 multi-GPU execution across Windows workstations and Linux HPC clusters',
+      ],
+    },
+    profile: {
+      badge: 'Microscale Research',
+      title: 'Controlled Inflow Profile & Wind-Tunnel Benchmark Mode',
+      desc: 'Drives high-resolution urban, airport, or pollutant-dispersion studies with prescribed atmospheric boundary-layer profiles, synthetic inflow turbulence, immersed boundaries, and vertical grid nesting.',
+      chain: ['ABL Inflow Profile', 'Synthetic Turbulence', 'Urban / Terrain Mesh', 'GPU LBM-LES', 'Probes & Dispersion'],
+      highlights: [
+        'Verified against high-density urban wind-tunnel benchmarks (AIJ Case E) at meter-scale resolution',
+        'Captures airport runway headwind, crosswind, and turbulence-intensity shear across 100 km domains',
+        'Integrated passive Lagrangian particle transport for urban tracer and pollutant dispersion',
+      ],
+    },
+  };
+
+  const luwModeTabs = document.querySelectorAll('#luwModeTabs .seg-btn');
+  const luwModePanel = document.getElementById('luwModePanel');
+  let activeLuwMode = 'nwp';
+
+  function selectLuwMode(mode) {
+    const m = LUW_MODES[mode];
+    if (!m || !luwModePanel) return;
+    activeLuwMode = mode;
+    luwModePanel.innerHTML = `
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;flex-wrap:wrap;">
+        <h4 style="margin:0;font-family:var(--font-display);font-size:1.12rem;color:#fff;">${m.title}</h4>
+        <span class="mode-badge">${m.badge}</span>
+      </div>
+      <p style="margin:0;font-size:0.88rem;color:#94a3b8;">${m.desc}</p>
+      <div class="mode-chain">
+        ${m.chain.map((step, i) => `<span class="mode-chip">${step}</span>${i < m.chain.length - 1 ? '<span style="color:#475569;">→</span>' : ''}`).join('')}
+      </div>
+      <ul class="feature-checklist" style="margin-top:10px;">
+        ${m.highlights.map((h) => `<li><span class="check-dot" style="background:rgba(16,185,129,0.18);color:#34d399;">✓</span><span>${h}</span></li>`).join('')}
+      </ul>
+    `;
+  }
+
+  luwModeTabs.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      luwModeTabs.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      selectLuwMode(btn.dataset.mode);
+    });
+  });
+  selectLuwMode('nwp');
+
+  registerHeightLock(() => {
+    const saved = activeLuwMode;
+    measureMaxHeight(
+      luwModePanel,
+      Object.keys(LUW_MODES),
+      (k) => selectLuwMode(k),
+      () => selectLuwMode(saved)
+    );
+  });
+
+  /* ------------------------------------------------------------------------
+     11. CoolLBM Benchmarks (NVIDIA GH200 Performance & NekRS Accuracy)
+     ------------------------------------------------------------------------ */
+  const LBM_BENCH = {
+    throughput: {
+      footnote:
+        'Single NVIDIA GH200 120 GB GPU (CUDA + NVRTC). Compressed FP16C delivers 2.25× throughput and 32% VRAM savings with 0.02% drag difference vs FP32.',
+      rows: [
+        {
+          label: 'FP16C D3Q19 · 129M Cells',
+          pct: 100,
+          valueText: '37,800 MLUPS',
+          inside: '34.8G sust.',
+          gradient: 'linear-gradient(90deg, #4f46e5, #6366f1, #f59e0b)',
+          valColor: '#4338ca',
+        },
+        {
+          label: 'FP16C D3Q19 · 66M Cells',
+          pct: 90,
+          valueText: '33,900 MLUPS',
+          inside: '2.25× FP32',
+          gradient: 'linear-gradient(90deg, #4f46e5, #6366f1)',
+          valColor: '#4f46e5',
+        },
+        {
+          label: 'FP16C D3Q27 · 66M Cells',
+          pct: 59,
+          valueText: '22,350 MLUPS',
+          gradient: 'linear-gradient(90deg, #0ea5e9, #38bdf8)',
+        },
+        {
+          label: 'Sphere LES Re=3000 · 27M',
+          pct: 47,
+          valueText: '17,910 MLUPS',
+          gradient: 'linear-gradient(90deg, #059669, #10b981)',
+        },
+        {
+          label: 'FP32 D3Q19 · 66M Cells',
+          pct: 40,
+          valueText: '15,080 MLUPS',
+          muted: true,
+        },
+        {
+          label: '3-Level Nested IBM · 85.5M',
+          pct: 34,
+          valueText: '12,800 MLUPS',
+          inside: '1.88× RT',
+          gradient: 'linear-gradient(90deg, #d97706, #f59e0b)',
+          valColor: '#b45309',
+        },
+      ],
+    },
+    peerles: {
+      footnote:
+        'Urban building-resolving LES benchmark (AIJ Case E 2.5 m, 1,000 s physical time) on 1× NVIDIA GH200 (OpenFOAM on 64 AMD EPYC cores). Displayed by relative speed (higher is faster).',
+      rows: [
+        {
+          label: 'CoolLBM LES (1× GH200)',
+          pct: 100,
+          valueText: '0.69 h',
+          inside: '14.3× STAR',
+          gradient: 'linear-gradient(90deg, #4f46e5, #6366f1, #f59e0b)',
+          valColor: '#4338ca',
+        },
+        {
+          label: 'STAR-CCM+ LES (1× GH200)',
+          pct: 22,
+          valueText: '9.90 h',
+          muted: true,
+        },
+        {
+          label: 'FastEddy LES (1× GH200)',
+          pct: 14,
+          valueText: '18.13 h',
+          muted: true,
+        },
+        {
+          label: 'OpenFOAM LES (64 EPYC)',
+          pct: 6,
+          valueText: '266.7 h',
+          muted: true,
+        },
+        {
+          label: 'Neko SEM LES (1× GH200)',
+          pct: 4,
+          valueText: '372.3 h',
+          muted: true,
+        },
+      ],
+    },
+    validation: {
+      footnote:
+        '34-run 3D sphere benchmark suite against NekRS spectral-element solver (Hegazy et al., 2027), Johnson & Patel (1999), and Clift–Gauvin. Displayed as agreement precision.',
+      rows: [
+        {
+          label: 'Re = 300 Drag (D3Q27)',
+          pct: 99.9,
+          valueText: 'Cd = 0.6643',
+          inside: '0.10% Δ',
+          gradient: 'linear-gradient(90deg, #059669, #10b981)',
+          valColor: '#047857',
+        },
+        {
+          label: 'Re = 300 Drag (223M Grid)',
+          pct: 99.9,
+          valueText: 'Cd = 0.6703',
+          inside: '0.11% Δ',
+          gradient: 'linear-gradient(90deg, #059669, #34d399)',
+          valColor: '#047857',
+        },
+        {
+          label: 'Re = 1000 Drag (Unbounded)',
+          pct: 99.7,
+          valueText: 'Cd = 0.4650',
+          inside: '0.24% Δ',
+          gradient: 'linear-gradient(90deg, #4f46e5, #6366f1)',
+        },
+        {
+          label: 'Re = 50 Drag (Unbounded)',
+          pct: 99.5,
+          valueText: 'Cd = 1.5761',
+          inside: '0.44% Δ',
+          gradient: 'linear-gradient(90deg, #4f46e5, #818cf8)',
+        },
+        {
+          label: 'Re = 3000 LES Pressure',
+          pct: 99.3,
+          valueText: 'dP/dz = 0.0131',
+          inside: '+0.69% Δ',
+          gradient: 'linear-gradient(90deg, #d97706, #f59e0b)',
+          valColor: '#b45309',
+        },
+      ],
+    },
+  };
+
+  wireBenchChart(
+    '#lbmBenchTabs .seg-btn',
+    document.getElementById('lbmBenchChart'),
+    document.getElementById('lbmBenchFootnote'),
+    LBM_BENCH,
+    'throughput'
+  );
+
+  /* ------------------------------------------------------------------------
+     12. Comparison Table Column Spotlight
+     ------------------------------------------------------------------------ */
+  const compareFilter = document.querySelectorAll('#compareFilter .seg-btn');
+  const compareTable = document.getElementById('compareTable');
+  if (compareTable && compareFilter.length) {
+    compareFilter.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        compareFilter.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const col = btn.dataset.col;
+        compareTable.querySelectorAll('[data-col-id]').forEach((cell) => {
+          cell.classList.remove('col-dim', 'col-focus');
+          if (col !== 'all') {
+            if (cell.dataset.colId === col) cell.classList.add('col-focus');
+            else cell.classList.add('col-dim');
+          }
+        });
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     13. Interactive Trial & Code-on-Request Builder
+     ------------------------------------------------------------------------ */
+  const copyEmailBtn = document.getElementById('copyEmailBtn');
+  if (copyEmailBtn) {
+    copyEmailBtn.addEventListener('click', () => {
+      copyText('huanxia.wei@manchester.ac.uk', 'Copied huanxia.wei@manchester.ac.uk');
+    });
+  }
+
+  function buildRequestDraft() {
+    const checked = Array.from(document.querySelectorAll('.access-check input:checked')).map((i) => i.value);
+    const products = checked.length ? checked.join(', ') : "Huanxia's Fluids Software";
+    const intent = document.getElementById('accessIntent')?.value || 'Trial & Evaluation';
+    const affiliation = (document.getElementById('accessAffiliation')?.value || '').trim();
+    const note = (document.getElementById('accessNote')?.value || '').trim();
+
+    const subject = `[Fluids Software Inquiry] ${intent} — ${products}`;
+    const bodyLines = [
+      'Dear Huanxia Wei,',
+      '',
+      `I am writing to inquire about ${intent.toLowerCase()} for: ${products}.`,
+      affiliation ? `Affiliation / Role: ${affiliation}` : 'Affiliation / Role: [Your Institution / Group]',
+      note ? `\nPlanned Application / Notes:\n${note}` : '\nPlanned Application / Notes:\n[Briefly describe your flow problem, hardware, or collaboration interest]',
+      '',
+      'Best regards,',
+      '[Your Name]',
+    ];
+    return { subject, body: bodyLines.join('\n') };
+  }
+
+  const mailtoBtn = document.getElementById('accessMailtoBtn');
+  const copyDraftBtn = document.getElementById('accessCopyBtn');
+  if (mailtoBtn) {
+    mailtoBtn.addEventListener('click', () => {
+      const { subject, body } = buildRequestDraft();
+      const href = `mailto:huanxia.wei@manchester.ac.uk?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.location.href = href;
+      showToast('Opening email client for huanxia.wei@manchester.ac.uk');
+    });
+  }
+  if (copyDraftBtn) {
+    copyDraftBtn.addEventListener('click', () => {
+      const { subject, body } = buildRequestDraft();
+      copyText(`To: huanxia.wei@manchester.ac.uk\nSubject: ${subject}\n\n${body}`, 'Copied full inquiry email draft');
+    });
+  }
+
+  document.querySelectorAll('[data-request-product]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetProd = btn.dataset.requestProduct;
+      document.querySelectorAll('.access-check input').forEach((chk) => {
+        chk.checked = chk.value === targetProd;
+      });
+    });
+  });
+})();
