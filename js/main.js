@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Huanxia's Fluids Software — Interactive Controllers, Benchmarks & UI
+   COOL-Series Fluids Software — Interactive Controllers, Benchmarks & UI
    ========================================================================== */
 (() => {
   'use strict';
@@ -338,7 +338,7 @@
       name: 'Finite-Time Lyapunov Exponent',
       cat: 'lagrangian',
       catLabel: 'Lagrangian LCS',
-      structured: 'CPU · CUDA · MPI',
+      structured: 'CPU · GPU · MPI',
       unstructured: 'CPU (Native Cell)',
       schemes: 'Euler / RK2 / RK4 / RK6(7); Trilinear, Hermite, Tricubic, WENO5',
       summary:
@@ -352,7 +352,7 @@
       name: 'Finite-Size Lyapunov Exponent',
       cat: 'lagrangian',
       catLabel: 'Lagrangian LCS',
-      structured: 'CPU · CUDA · MPI',
+      structured: 'CPU · GPU · MPI',
       unstructured: 'CPU (Native Cell)',
       schemes: '6-axial & 26-neighbor stencils with active-set compaction',
       summary:
@@ -366,8 +366,8 @@
       name: 'Time-Domain Spectral POD',
       cat: 'modal',
       catLabel: 'Modal & ROM',
-      structured: 'CPU · CUDA',
-      unstructured: 'CPU · CUDA',
+      structured: 'CPU · GPU',
+      unstructured: 'CPU · GPU',
       schemes: 'Diagonal correlation filtering bridging POD and DFT',
       summary:
         'Extracts temporally coherent mode pairs and shedding frequencies via filtered snapshot correlations.',
@@ -380,7 +380,7 @@
       name: 'Frequency-Domain Spectral POD',
       cat: 'modal',
       catLabel: 'Modal & ROM',
-      structured: 'CPU · CUDA',
+      structured: 'CPU · GPU',
       unstructured: 'CPU',
       schemes: 'Welch blocks, DPSS multitaper & adaptive sine estimators',
       summary:
@@ -394,7 +394,7 @@
       name: 'Dynamic Mode Decomposition',
       cat: 'modal',
       catLabel: 'Modal & ROM',
-      structured: 'CPU · CUDA',
+      structured: 'CPU · GPU',
       unstructured: 'CPU',
       schemes: 'Weighted POD-projected linear operator & optimal amplitudes',
       summary:
@@ -408,7 +408,7 @@
       name: 'Discrete Fourier Decomposition',
       cat: 'modal',
       catLabel: 'Modal & ROM',
-      structured: 'CPU · CUDA',
+      structured: 'CPU · GPU',
       unstructured: 'CPU',
       schemes: 'Unitary FFT modes ranked by weighted spectral energy',
       summary:
@@ -422,7 +422,7 @@
       name: 'Multiscale POD',
       cat: 'modal',
       catLabel: 'Modal & ROM',
-      structured: 'CPU · CUDA',
+      structured: 'CPU · GPU',
       unstructured: 'CPU',
       schemes: 'Band-limited correlation splitting with orthogonal QR fusion',
       summary:
@@ -436,7 +436,7 @@
       name: 'Kernel POD (Nonlinear Manifold)',
       cat: 'modal',
       catLabel: 'Modal & ROM',
-      structured: 'CPU · CUDA',
+      structured: 'CPU · GPU',
       unstructured: 'CPU',
       schemes: 'Weighted RBF kernel embedding with physical projection',
       summary:
@@ -450,7 +450,7 @@
       name: 'Wavelet-Adaptive POD',
       cat: 'modal',
       catLabel: 'Modal & ROM',
-      structured: 'CPU · CUDA',
+      structured: 'CPU · GPU',
       unstructured: 'CPU (Graph Hierarchy)',
       schemes: 'Multilevel biorthogonal wavelet compression with L2 bounds',
       summary:
@@ -464,7 +464,7 @@
       name: 'Triadic Orthogonal Decomposition',
       cat: 'nonlinear',
       catLabel: 'Nonlinear & Budget',
-      structured: 'CPU · CUDA',
+      structured: 'CPU · GPU',
       unstructured: 'CPU',
       schemes: 'Navier–Stokes convective triadic covariance (fn = fk + fl)',
       summary:
@@ -478,7 +478,7 @@
       name: 'Momentum Decomposition',
       cat: 'nonlinear',
       catLabel: 'Nonlinear & Budget',
-      structured: 'CPU · CUDA',
+      structured: 'CPU · GPU',
       unstructured: 'CPU',
       schemes: 'RANS mean pressure-gradient budget & path integration',
       summary:
@@ -520,7 +520,7 @@
       name: 'Learnable Weighted Hybrid Autoencoder',
       cat: 'vortex',
       catLabel: 'Vortex & AI',
-      structured: 'CUDA + cuDNN',
+      structured: 'GPU + cuDNN',
       unstructured: '—',
       schemes: 'POD backbone + 3D neural residual + latent Koopman forecast',
       summary:
@@ -531,11 +531,13 @@
     },
   ];
 
+  const scpGridWrap = document.getElementById('scpSolverGridWrap');
   const scpGrid = document.getElementById('scpSolverGrid');
   const scpDetail = document.getElementById('scpSolverDetail');
   const scpFilters = document.querySelectorAll('#scpSolverFilters .seg-btn');
   let selectedSolverCat = 'all';
   let selectedSolverCode = 'SCP-FTLE';
+  let scpWrapTimer = null;
 
   function renderScpDetail(solver) {
     if (!scpDetail || !solver) return;
@@ -554,21 +556,29 @@
     `;
   }
 
-  function renderScpSolvers(cat = 'all') {
+  function renderScpSolvers(cat = 'all', animate = false) {
     if (!scpGrid) return;
+    const prevH = animate && scpGridWrap ? Math.round(scpGridWrap.getBoundingClientRect().height) : 0;
+
     selectedSolverCat = cat;
     const items = cat === 'all' ? SCP_SOLVERS : SCP_SOLVERS.filter((s) => s.cat === cat);
     if (!items.some((s) => s.code === selectedSolverCode)) {
       selectedSolverCode = items[0]?.code || 'SCP-FTLE';
     }
+
+    if (animate && scpGridWrap && prevH > 0) {
+      clearTimeout(scpWrapTimer);
+      scpGridWrap.style.height = `${prevH}px`;
+    }
+
     scpGrid.innerHTML = items
       .map(
-        (s) => `
-        <button type="button" class="solver-tile ${s.code === selectedSolverCode ? 'selected' : ''}" data-code="${s.code}">
+        (s, idx) => `
+        <button type="button" class="solver-tile ${s.code === selectedSolverCode ? 'selected' : ''}${animate ? ' tile-enter' : ''}"${animate ? ` style="animation-delay:${Math.min(idx * 18, 160)}ms;"` : ''} data-code="${s.code}">
           <span class="s-cat">${s.catLabel}</span>
           <span class="s-code">${s.code}</span>
           <div class="s-badges">
-            ${s.structured.includes('CUDA') ? '<span class="mini-badge cuda">CUDA</span>' : '<span class="mini-badge">CPU</span>'}
+            ${s.structured.includes('GPU') ? '<span class="mini-badge cuda">GPU</span>' : '<span class="mini-badge">CPU</span>'}
             ${s.unstructured !== '—' ? '<span class="mini-badge">Unstruct</span>' : '<span class="mini-badge">Struct</span>'}
           </div>
         </button>`
@@ -585,28 +595,31 @@
       });
     });
     renderScpDetail(SCP_SOLVERS.find((x) => x.code === selectedSolverCode));
+
+    if (animate && scpGridWrap && prevH > 0) {
+      const targetH = Math.ceil(scpGrid.offsetHeight);
+      void scpGridWrap.offsetHeight;
+      scpGridWrap.style.height = `${targetH}px`;
+      scpWrapTimer = setTimeout(() => {
+        scpGridWrap.style.height = 'auto';
+      }, 380);
+    } else if (scpGridWrap) {
+      scpGridWrap.style.height = 'auto';
+    }
   }
 
   scpFilters.forEach((btn) => {
     btn.addEventListener('click', () => {
+      if (btn.dataset.cat === selectedSolverCat) return;
       scpFilters.forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
-      renderScpSolvers(btn.dataset.cat);
+      renderScpSolvers(btn.dataset.cat, true);
     });
   });
-  renderScpSolvers('all');
+  renderScpSolvers('all', false);
 
   registerHeightLock(() => {
-    const savedCat = selectedSolverCat;
-    const savedCode = selectedSolverCode;
-    if (scpGrid) {
-      scpGrid.style.minHeight = '';
-      renderScpSolvers('all');
-      const fullH = Math.ceil(scpGrid.getBoundingClientRect().height);
-      renderScpSolvers(savedCat);
-      selectedSolverCode = savedCode;
-      if (fullH > 0) scpGrid.style.minHeight = `${fullH}px`;
-    }
+    if (scpGridWrap) scpGridWrap.style.height = 'auto';
     measureMaxHeight(
       scpDetail,
       SCP_SOLVERS,
@@ -616,10 +629,17 @@
   });
 
   /* ------------------------------------------------------------------------
-     6. Animated Bar Chart Renderer (Synchronous Reflow + Constant Height)
+     6. Animated Bar Chart Renderer (Synchronous Reflow + Smooth Auto-Height)
      ------------------------------------------------------------------------ */
   function renderBarChart(container, rows, footnoteEl, footnoteText, immediate = false) {
     if (!container) return;
+    let prevH = 0;
+    if (!immediate) {
+      clearTimeout(container._heightTimer);
+      prevH = Math.round(container.getBoundingClientRect().height);
+      if (prevH > 0) container.style.height = `${prevH}px`;
+    }
+
     container.innerHTML = rows
       .map(
         (r) => `
@@ -640,10 +660,19 @@
     if (footnoteEl) footnoteEl.textContent = footnoteText || '';
 
     if (!immediate) {
+      const targetH = Math.ceil(container.scrollHeight);
       void container.offsetWidth;
+      if (prevH > 0 && targetH > 0) {
+        container.style.height = `${targetH}px`;
+        container._heightTimer = setTimeout(() => {
+          container.style.height = 'auto';
+        }, 360);
+      }
       container.querySelectorAll('.bar-fill').forEach((bar) => {
         bar.style.width = bar.dataset.targetW;
       });
+    } else {
+      container.style.height = 'auto';
     }
   }
 
@@ -657,33 +686,11 @@
         btn.classList.add('active');
         activeKey = btn.dataset.mode;
         const cfg = configMap[activeKey];
-        renderBarChart(chartEl, cfg.rows, footnoteEl, cfg.footnote);
+        renderBarChart(chartEl, cfg.rows, footnoteEl, cfg.footnote, false);
       });
     });
 
-    const keys = Object.keys(configMap);
     renderBarChart(chartEl, configMap[activeKey].rows, footnoteEl, configMap[activeKey].footnote, true);
-
-    registerHeightLock(() => {
-      if (chartEl) {
-        chartEl.style.minHeight = '';
-        let maxChartH = 0;
-        let maxFootH = 0;
-        if (footnoteEl) footnoteEl.style.minHeight = '';
-        keys.forEach((k) => {
-          renderBarChart(chartEl, configMap[k].rows, footnoteEl, configMap[k].footnote, true);
-          const ch = Math.ceil(chartEl.getBoundingClientRect().height);
-          if (ch > maxChartH) maxChartH = ch;
-          if (footnoteEl) {
-            const fh = Math.ceil(footnoteEl.getBoundingClientRect().height);
-            if (fh > maxFootH) maxFootH = fh;
-          }
-        });
-        renderBarChart(chartEl, configMap[activeKey].rows, footnoteEl, configMap[activeKey].footnote, true);
-        if (maxChartH > 0) chartEl.style.minHeight = `${maxChartH}px`;
-        if (footnoteEl && maxFootH > 0) footnoteEl.style.minHeight = `${maxFootH}px`;
-      }
-    });
   }
 
   /* ------------------------------------------------------------------------
@@ -1497,7 +1504,7 @@
       highlights: [
         'Powers U3DWind (Aerospace Science and Technology, 2026) — multi-city UAM wind benchmark',
         'Produces wind-rose shear maps, vertiport siting metrics, and 3D ML training cubes',
-        'Native C++20 multi-GPU execution on Windows workstations and Linux HPC clusters',
+        'Native multi-GPU execution on Windows workstations and Linux HPC clusters',
       ],
     },
     profile: {
@@ -1609,7 +1616,7 @@
   const LBM_BENCH = {
     throughput: {
       footnote:
-        'Single NVIDIA GH200 96 GB GPU (CUDA + NVRTC). Compact FP16C delivers 2.25× throughput and 32% VRAM savings with 0.02% drag deviation vs FP32.',
+        'Single NVIDIA GH200 96 GB GPU. Compact FP16C delivers 2.25× throughput and 32% VRAM savings with 0.02% drag deviation vs FP32.',
       rows: [
         {
           label: 'FP16C D3Q19 · 129M Cells',
@@ -1838,12 +1845,12 @@
 
   function buildRequestDraft() {
     const checked = Array.from(document.querySelectorAll('.access-check input:checked')).map((i) => i.value);
-    const products = checked.length ? checked.join(', ') : "Huanxia's Fluids Software";
+    const products = checked.length ? checked.join(', ') : 'COOL-Series Fluids Software';
     const intent = document.getElementById('accessIntent')?.value || 'Software Trial Evaluation';
     const affiliation = (document.getElementById('accessAffiliation')?.value || '').trim();
     const note = (document.getElementById('accessNote')?.value || '').trim();
 
-    const subject = `[Fluids Software Inquiry] ${intent} — ${products}`;
+    const subject = `[COOL-Series Fluids Software Inquiry] ${intent} — ${products}`;
     const bodyLines = [
       'Dear Huanxia Wei,',
       '',

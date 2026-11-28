@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Huanxia's Fluids Software — Flagship Showcase Stylesheet
+   COOL-Series Fluids Software — Flagship Showcase Stylesheet
    Alternating Obsidian & Tinted Luminous Chapters · Unified Card Radii
    ========================================================================== */
 
@@ -124,13 +124,13 @@ button {
   top: 16px;
   left: 50%;
   transform: translateX(-50%);
-  width: min(1120px, 94vw);
+  width: min(1160px, 94vw);
   z-index: 1000;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  padding: 9px 14px 9px 20px;
+  gap: 14px;
+  padding: 9px 14px 9px 18px;
   border-radius: var(--radius-pill);
   background: rgba(8, 12, 24, 0.76);
   border: 1px solid rgba(148, 163, 184, 0.2);
@@ -163,12 +163,13 @@ button {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 0.96rem;
+  font-size: 0.9rem;
   letter-spacing: -0.02em;
   white-space: nowrap;
+  min-width: 0;
 }
 
 .brand-mark {
@@ -445,11 +446,11 @@ button {
 
 .hero {
   position: relative;
-  min-height: 100vh;
+  min-height: auto;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 124px 0 82px;
+  padding: 102px 0 48px;
   background: radial-gradient(ellipse 80% 60% at 50% 10%, rgba(30, 58, 138, 0.28), transparent 65%),
               radial-gradient(ellipse 60% 50% at 85% 75%, rgba(16, 185, 129, 0.14), transparent 60%),
               var(--bg-obsidian);
@@ -493,7 +494,7 @@ button {
   font-size: 0.76rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  margin-bottom: 24px;
+  margin-bottom: 18px;
 }
 
 .pulse-dot {
@@ -512,12 +513,12 @@ button {
 
 .hero-title {
   font-family: var(--font-display);
-  font-size: clamp(2.85rem, 6.4vw, 5.45rem);
+  font-size: clamp(2.65rem, 6.0vw, 5.15rem);
   font-weight: 800;
   letter-spacing: -0.04em;
-  line-height: 1.03;
-  margin: 0 auto 20px;
-  max-width: 15ch;
+  line-height: 1.04;
+  margin: 0 auto 16px;
+  max-width: 19ch;
   background: linear-gradient(180deg, #ffffff 12%, #cbd5e1 65%, #7dd3fc 100%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -525,10 +526,10 @@ button {
 }
 
 .hero-subtitle {
-  font-size: clamp(1.06rem, 1.8vw, 1.3rem);
+  font-size: clamp(1.02rem, 1.65vw, 1.22rem);
   color: #cbd5e1;
-  max-width: 640px;
-  margin: 0 auto 34px;
+  max-width: 760px;
+  margin: 0 auto 28px;
   font-weight: 400;
   line-height: 1.55;
 }
@@ -539,7 +540,7 @@ button {
   justify-content: center;
   align-items: center;
   gap: 14px;
-  margin-bottom: 50px;
+  margin-bottom: 36px;
 }
 
 .btn {
@@ -600,21 +601,33 @@ button {
   transform: translateY(-2px);
 }
 
-/* Telemetry Strip (5-Column Strict 1-to-1 Alignment With Product Dock Below) */
-.hero-metrics {
+/* Unified 5-Solver Showcase Grid (Pairs Each Metric Pill Directly Above Its Card on Every Viewport) */
+.hero-showcase-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 14px;
-  margin-bottom: 16px;
+  text-align: left;
+  align-items: stretch;
+}
+
+.hero-product-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
 }
 
 .metric-pill {
-  padding: 18px 16px;
+  padding: 16px 16px;
   border-radius: var(--radius-card);
   background: rgba(12, 19, 36, 0.68);
   border: 1px solid rgba(148, 163, 184, 0.16);
   backdrop-filter: blur(16px);
   text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 112px;
   transition: transform 0.3s var(--ease-out-expo), border-color 0.3s ease;
 }
 
@@ -637,7 +650,7 @@ button {
   font-size: 0.79rem;
   color: #cbd5e1;
   margin-top: 5px;
-  line-height: 1.4;
+  line-height: 1.38;
 }
 
 .metric-tag {
@@ -652,16 +665,9 @@ button {
   text-overflow: ellipsis;
 }
 
-/* 5-Product Quick Launch Dock */
-.product-dock {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 14px;
-  text-align: left;
-}
-
 .dock-card {
   position: relative;
+  flex: 1;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -767,7 +773,7 @@ button {
 .section-header-center {
   text-align: center;
   max-width: 740px;
-  margin: 0 auto 46px;
+  margin: 0 auto 30px;
 }
 
 .chapter-kicker {
@@ -779,7 +785,7 @@ button {
   font-weight: 600;
   letter-spacing: 0.11em;
   text-transform: uppercase;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .chapter-title {
@@ -788,7 +794,7 @@ button {
   font-weight: 800;
   letter-spacing: -0.035em;
   line-height: 1.07;
-  margin: 0 0 16px;
+  margin: 0 0 14px;
 }
 
 .chapter-lead {
@@ -799,7 +805,7 @@ button {
 
 .chapter {
   position: relative;
-  padding: 108px 0;
+  padding: 54px 0;
   overflow: hidden;
 }
 
@@ -1112,7 +1118,7 @@ button {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 14px;
-  margin: 34px 0 38px;
+  margin: 24px 0 28px;
 }
 
 .stat-glass {
@@ -1141,7 +1147,7 @@ button {
 }
 
 .solver-block {
-  margin-top: 54px;
+  margin-top: 36px;
 }
 
 .block-top {
@@ -1150,7 +1156,7 @@ button {
   align-items: flex-end;
   justify-content: space-between;
   gap: 18px;
-  margin-bottom: 22px;
+  margin-bottom: 18px;
 }
 
 .block-title {
@@ -1161,11 +1167,32 @@ button {
   margin: 0;
 }
 
+.solver-grid-collapse {
+  overflow: hidden;
+  transition: height 0.34s var(--ease-out-expo);
+  will-change: height;
+}
+
 .solver-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 12px;
   align-content: start;
+}
+
+@keyframes solverTileFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.solver-tile.tile-enter {
+  animation: solverTileFadeIn 0.28s var(--ease-out-expo) both;
 }
 
 .solver-tile {
@@ -1292,15 +1319,15 @@ button {
 }
 
 .scp-bottom-grid {
-  margin-top: 52px;
+  margin-top: 34px;
   display: grid;
   grid-template-columns: 1.35fr 0.85fr;
   gap: 24px;
-  align-items: stretch;
+  align-items: start;
 }
 
 .panel-dark {
-  padding: 28px;
+  padding: 24px 26px 20px;
   border-radius: var(--radius-card);
   background: rgba(13, 20, 38, 0.78);
   border: 1px solid var(--border-dark);
@@ -1310,7 +1337,7 @@ button {
 }
 
 .panel-light {
-  padding: 28px;
+  padding: 24px 26px 20px;
   border-radius: var(--radius-card);
   background: var(--surface-light);
   border: 1px solid var(--border-light);
@@ -1378,15 +1405,17 @@ button {
    ========================================================================== */
 
 .chart-host {
-  margin-top: 20px;
-  flex: 1;
+  margin-top: 14px;
+  flex: 0 0 auto;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  gap: 12px;
-  min-height: 210px;
+  gap: 10px;
+  min-height: 0;
   width: 100%;
   min-width: 0;
+  overflow: hidden;
+  transition: height 0.32s var(--ease-out-expo);
 }
 
 .bar-row {
@@ -1458,11 +1487,11 @@ button {
 }
 
 .chart-footnote {
-  margin-top: 16px;
+  margin-top: 12px;
   font-size: 0.77rem;
   color: var(--text-light-dim);
-  line-height: 1.5;
-  min-height: 40px;
+  line-height: 1.48;
+  min-height: 0;
 }
 
 .chapter-light .chart-footnote,
@@ -1479,7 +1508,7 @@ button {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  margin-bottom: 46px;
+  margin-bottom: 30px;
 }
 
 .chapter-switcher {
@@ -2405,14 +2434,15 @@ button {
 }
 
 .author-badge {
-  display: inline-flex;
+  display: flex;
+  width: 100%;
   align-items: center;
   gap: 18px;
   padding: 14px 18px;
   border-radius: var(--radius-card);
   background: rgba(255, 255, 255, 0.045);
   border: 1px solid var(--border-dark);
-  margin: 24px 0;
+  margin: 22px 0 12px;
 }
 
 .author-avatar-img {
@@ -2426,16 +2456,24 @@ button {
 }
 
 .email-pill {
-  display: inline-flex;
+  display: flex;
+  width: 100%;
   align-items: center;
-  gap: 10px;
-  padding: 12px 16px;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
   border-radius: var(--radius-card);
   background: rgba(56, 189, 248, 0.1);
   border: 1px solid rgba(56, 189, 248, 0.3);
   font-family: var(--font-mono);
   font-size: 0.88rem;
   color: #e0f2fe;
+}
+
+.email-pill a {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .copy-btn {
@@ -2779,8 +2817,7 @@ button {
    ========================================================================== */
 
 @media (max-width: 1180px) {
-  .hero-metrics,
-  .product-dock {
+  .hero-showcase-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
@@ -2810,8 +2847,7 @@ button {
 }
 
 @media (max-width: 860px) {
-  .hero-metrics,
-  .product-dock {
+  .hero-showcase-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .chapter-switcher {
@@ -2849,11 +2885,33 @@ button {
 }
 
 @media (max-width: 600px) {
-  .chapter {
-    padding: 78px 0;
+  .navbar {
+    padding: 8px 10px 8px 13px;
+    gap: 8px;
   }
-  .hero-metrics,
-  .product-dock,
+  .brand {
+    font-size: 0.72rem;
+    gap: 7px;
+    white-space: normal;
+    line-height: 1.18;
+  }
+  .brand-mark {
+    width: 24px;
+    height: 24px;
+  }
+  .chapter {
+    padding: 38px 0;
+  }
+  .hero {
+    padding: 88px 0 34px;
+  }
+  .hero-showcase-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .metric-pill {
+    min-height: auto;
+  }
   .scp-headline-stats,
   .silicon-strip,
   .scale-grid,
