@@ -1639,6 +1639,93 @@ button {
   white-space: nowrap;
 }
 
+/* CoolBox Side-by-Side Additional Regime Visuals Strip */
+.cb-visual-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 42px;
+}
+
+.cb-visual-card {
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid var(--border-light-strong);
+  box-shadow: 0 12px 30px -20px rgba(15, 23, 42, 0.24);
+  display: flex;
+  flex-direction: column;
+  cursor: zoom-in;
+  transition: transform 0.3s var(--ease-out-expo), box-shadow 0.3s ease, border-color 0.25s ease;
+}
+
+.cb-visual-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(225, 29, 72, 0.38);
+  box-shadow: 0 22px 44px -22px rgba(15, 23, 42, 0.34);
+}
+
+.cb-visual-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9.8;
+  background: #080c16;
+  overflow: hidden;
+}
+
+.cb-visual-frame.light-bg {
+  background: #ffffff;
+  padding: 10px;
+}
+
+.cb-visual-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s var(--ease-out-expo);
+}
+
+.cb-visual-frame.contain-fit img {
+  object-fit: contain;
+}
+
+.cb-visual-card:hover .cb-visual-frame img {
+  transform: scale(1.03);
+}
+
+.cb-visual-meta {
+  padding: 14px 18px 16px;
+  border-top: 1px solid var(--border-light);
+  background: #f8fafc;
+  flex: 1;
+}
+
+.cb-visual-tag {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--cb-primary);
+  margin-bottom: 4px;
+}
+
+.cb-visual-meta h4 {
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin: 0 0 4px;
+  letter-spacing: -0.015em;
+}
+
+.cb-visual-meta p {
+  font-size: 0.79rem;
+  color: var(--text-dark-muted);
+  margin: 0;
+  line-height: 1.45;
+}
+
 /* 8-Spectral-Family Interactive 3D Domain Explorer */
 .cb-explorer {
   display: grid;
@@ -2739,7 +2826,8 @@ button {
   .mobile-menu-btn {
     display: grid;
   }
-  .pub-grid {
+  .pub-grid,
+  .cb-visual-strip {
     grid-template-columns: 1fr;
   }
   .seg-group {

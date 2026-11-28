@@ -173,7 +173,7 @@
         <a href="#coolbox" class="dock-card" data-solver-tab="coolbox" style="--card-accent: #e11d48;">
           <div>
             <div class="dock-thumb" style="background:#fff;">
-              <img src="assets/images/coolbox-channel-3d.png" alt="CoolBox 3D Newtonian turbulent channel DNS Q-criterion vortices inside glass channel" loading="eager" />
+              <img src="assets/images/coolbox-viscoelastic-3d.png" alt="CoolBox 3D viscoelastic FENE-P channel DNS polymer stretching sheets and core streaks" loading="eager" />
             </div>
             <div class="dock-badge">02 · Cartesian Spectral DNS</div>
             <h3>CoolBox</h3>
@@ -185,7 +185,7 @@
         <a href="#coolpipe" class="dock-card" data-solver-tab="coolpipe" style="--card-accent: #fb923c;">
           <div>
             <div class="dock-thumb" style="background:#fff;">
-              <img src="assets/images/coolpipe-newtonian-3d.png" alt="CoolPipe 3D turbulent pipe DNS Q-criterion vortices colored by streamwise velocity" loading="eager" />
+              <img src="assets/images/coolpipe-mdr-3d.png" alt="CoolPipe 3D viscoelastic Virk MDR pipe DNS polymer sheets and core streaks" loading="eager" />
             </div>
             <div class="dock-badge">03 · Cylindrical Pipe DNS</div>
             <h3>CoolPipe</h3>
@@ -197,7 +197,7 @@
         <a href="#coollbm" class="dock-card" style="--card-accent: #6366f1;">
           <div>
             <div class="dock-thumb">
-              <img src="assets/images/coollbm-sphere-re3000.png" alt="CoolLBM Re=3000 turbulent sphere wake LES with SurfaceIBM" loading="eager" />
+              <img src="assets/images/coollbm-sphere-les-3d.png" alt="CoolLBM 3D turbulent sphere wake LES with SurfaceIBM and luminous vortex structures" loading="eager" />
             </div>
             <div class="dock-badge">04 · General LBM Solver</div>
             <h3>CoolLBM</h3>
@@ -420,21 +420,21 @@
           </div>
         </div>
 
-        <!-- Visual Abstract Stage (3 Studio-Lit CoolBox Renders Matching CoolPipe) -->
+        <!-- Visual Abstract Stage (Polymer First, Q-Criterion Second, Comparison Third) -->
         <div class="gallery-stage" data-gallery="coolbox">
           <div class="gallery-viewport light-canvas">
             <span class="zoom-hint">Click visual to expand ⤢</span>
 
             <div class="gallery-slide active"
-                 data-title="CoolBox — 3D Newtonian Turbulent Channel DNS (Re_b = 4,000)"
-                 data-caption="<strong>Newtonian Turbulent Channel DNS:</strong> 3D Q-criterion coherent hairpin vortices colored by streamwise velocity on a 192×205×128 Fourier–Chebyshev–Fourier grid.">
-              <img src="assets/images/coolbox-channel-3d.png" alt="CoolBox 3D Newtonian turbulent channel DNS Q-criterion vortices inside glass channel" />
-            </div>
-
-            <div class="gallery-slide"
                  data-title="CoolBox — 3D Viscoelastic FENE-P Channel DNS (3D Cutaway)"
                  data-caption="<strong>Viscoelastic FENE-P Cutaway:</strong> Inclined near-wall polymer stretching sheets cradling elongated streamwise core velocity streaks at Re<sub>τ</sub> = 125, We<sub>τ</sub> = 37.5.">
               <img src="assets/images/coolbox-viscoelastic-3d.png" alt="CoolBox 3D cutaway viscoelastic FENE-P channel showing polymer stretching sheets and core streaks" />
+            </div>
+
+            <div class="gallery-slide"
+                 data-title="CoolBox — 3D Newtonian Turbulent Channel DNS (Re_b = 4,000)"
+                 data-caption="<strong>Newtonian Turbulent Channel DNS:</strong> 3D Q-criterion coherent hairpin vortices colored by streamwise velocity on a 192×205×128 Fourier–Chebyshev–Fourier grid.">
+              <img src="assets/images/coolbox-channel-3d.png" alt="CoolBox 3D Newtonian turbulent channel DNS Q-criterion vortices inside glass channel" />
             </div>
 
             <div class="gallery-slide"
@@ -447,10 +447,52 @@
           <div class="gallery-caption-bar">
             <div class="gallery-caption-text"></div>
             <div class="gallery-tabs" role="tablist" aria-label="CoolBox visual abstracts">
-              <button type="button" class="gallery-tab active" role="tab">3D Channel Vortices</button>
-              <button type="button" class="gallery-tab" role="tab">Viscoelastic FENE-P</button>
+              <button type="button" class="gallery-tab active" role="tab">Viscoelastic FENE-P</button>
+              <button type="button" class="gallery-tab" role="tab">3D Channel Vortices</button>
               <button type="button" class="gallery-tab" role="tab">Newtonian vs FENE-P</button>
             </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Additional CoolBox Regimes Side-by-Side Visual Showcase -->
+      <div class="cb-visual-strip" data-reveal>
+        <div class="cb-visual-card" role="button" tabindex="0" data-lightbox-card
+             data-title="CoolBox — 3D Oscillatory Stokes Layer: Newtonian vs. Carreau Vortices"
+             data-caption="Fourier–Chebyshev–Fourier DNS of finite Stokes layers contrasting Newtonian coherent swirling-strength (λ_ci) vortex sheets against shear-thinning Carreau flow attenuation.">
+          <div class="cb-visual-frame light-bg contain-fit">
+            <img src="assets/images/coolbox-stokes-3d.png" alt="3D swirling-strength vortex sheets comparing Newtonian and shear-thinning Carreau Stokes layers" loading="lazy" />
+          </div>
+          <div class="cb-visual-meta">
+            <div class="cb-visual-tag">FCF · Oscillatory Boundary Layer</div>
+            <h4>Newtonian vs. Carreau Stokes Vortices</h4>
+            <p>3D swirling-strength (λ<sub>ci</sub>) vortex sheets showing shear-thinning transition damping.</p>
+          </div>
+        </div>
+
+        <div class="cb-visual-card" role="button" tabindex="0" data-lightbox-card
+             data-title="CoolBox — 3D Periodic FFF High-Wi Viscoelastic Arrowhead Regimes"
+             data-caption="Triply-periodic Fourier (FFF) log-conformation FENE-P DNS capturing self-sustaining 3D polymeric arrowhead structures in elasto-inertial turbulence.">
+          <div class="cb-visual-frame light-bg contain-fit">
+            <img src="assets/images/coolbox-arrowheads-3d.png" alt="3D periodic viscoelastic arrowhead structures in high-Wi FENE-P turbulence" loading="lazy" />
+          </div>
+          <div class="cb-visual-meta">
+            <div class="cb-visual-tag">FFF · Elasto-Inertial Turbulence</div>
+            <h4>3D Viscoelastic Arrowheads</h4>
+            <p>Triply-periodic high-Wi polymer trace isosurfaces revealing self-sustaining arrowhead sheets.</p>
+          </div>
+        </div>
+
+        <div class="cb-visual-card" role="button" tabindex="0" data-lightbox-card
+             data-title="CoolBox — 3D Shear-Thinning Carreau Lid-Driven Cavity (CCC)"
+             data-caption="Triply-Chebyshev (CCC) wall-bounded cavity DNS highlighting shear-thinning coherent Lagrangian transport structures across all six no-slip walls.">
+          <div class="cb-visual-frame light-bg contain-fit">
+            <img src="assets/images/coolbox-cavity-fsle.jpg" alt="3D Carreau shear-thinning lid-driven cavity coherent structures" loading="lazy" />
+          </div>
+          <div class="cb-visual-meta">
+            <div class="cb-visual-tag">CCC · Six-Wall Spectral Cavity</div>
+            <h4>Carreau Cavity Coherent Structures</h4>
+            <p>Full Chebyshev–Chebyshev–Chebyshev DNS resolving corner eddies and Lagrangian folding lobes.</p>
           </div>
         </div>
       </div>
@@ -566,21 +608,21 @@
             </div>
           </div>
 
-          <!-- CoolPipe Visual Abstract Gallery -->
+          <!-- CoolPipe Visual Abstract Gallery (Polymer First, Q-Criterion Second) -->
           <div class="gallery-stage" data-gallery="coolpipe">
             <div class="gallery-viewport light-canvas">
               <span class="zoom-hint">Click visual to expand ⤢</span>
 
               <div class="gallery-slide active"
-                   data-title="CoolPipe — 3D Newtonian Turbulent Pipe DNS (Re_D = 5,300)"
-                   data-caption="<strong>Newtonian Turbulent Pipe DNS:</strong> 3D Q-criterion coherent vortices colored by streamwise velocity on a 256×192×48 pole-regular spectral grid.">
-                <img src="assets/images/coolpipe-newtonian-3d.png" alt="CoolPipe 3D Newtonian turbulent pipe DNS Q-criterion vortices inside glass cylinder" />
-              </div>
-
-              <div class="gallery-slide"
                    data-title="CoolPipe — 3D Cutaway Viscoelastic Virk MDR Pipe DNS"
                    data-caption="<strong>Viscoelastic Virk MDR Cutaway:</strong> Inclined near-wall polymer stretching sheets cradling elongated streamwise core streaks at 69.7% drag reduction.">
                 <img src="assets/images/coolpipe-mdr-3d.png" alt="CoolPipe 3D cutaway viscoelastic Virk MDR pipe showing polymer sheets and core streaks" />
+              </div>
+
+              <div class="gallery-slide"
+                   data-title="CoolPipe — 3D Newtonian Turbulent Pipe DNS (Re_D = 5,300)"
+                   data-caption="<strong>Newtonian Turbulent Pipe DNS:</strong> 3D Q-criterion coherent vortices colored by streamwise velocity on a 256×192×48 pole-regular spectral grid.">
+                <img src="assets/images/coolpipe-newtonian-3d.png" alt="CoolPipe 3D Newtonian turbulent pipe DNS Q-criterion vortices inside glass cylinder" />
               </div>
 
               <div class="gallery-slide"
@@ -593,8 +635,8 @@
             <div class="gallery-caption-bar">
               <div class="gallery-caption-text"></div>
               <div class="gallery-tabs" role="tablist" aria-label="CoolPipe visual abstracts">
-                <button type="button" class="gallery-tab active" role="tab">3D Pipe Vortices</button>
-                <button type="button" class="gallery-tab" role="tab">Virk MDR Cutaway</button>
+                <button type="button" class="gallery-tab active" role="tab">Virk MDR Cutaway</button>
+                <button type="button" class="gallery-tab" role="tab">3D Pipe Vortices</button>
                 <button type="button" class="gallery-tab" role="tab">Newtonian vs MDR</button>
               </div>
             </div>
@@ -734,30 +776,30 @@
             <span class="zoom-hint">Click visual to expand ⤢</span>
 
             <div class="gallery-slide active"
-                 data-title="CoolLBM — Turbulent Sphere Wake LES (Re = 3,000)"
-                 data-caption="<strong>Sphere Wake LES (Re = 3,000):</strong> Instantaneous (top) and time-averaged (bottom) wake on 27.1M cells matching NekRS Body-Fitted pressure gradient within +0.69%.">
-              <img src="assets/images/coollbm-sphere-re3000.png" alt="CoolLBM Re=3000 turbulent sphere wake split instantaneous and time-averaged velocity field" />
+                 data-title="CoolLBM — 3D Turbulent Sphere Wake LES (Re = 3,000)"
+                 data-caption="<strong>3D Sphere Wake LES (Re = 3,000):</strong> SurfaceIBM + Smagorinsky–Lilly LES in compact FP16C capturing 3D separated shear-layer roll-up, vortex rings, and turbulent wake streamlines.">
+              <img src="assets/images/coollbm-sphere-les-3d.png" alt="CoolLBM 3D turbulent sphere wake LES with metallic sphere, glowing Q-criterion vortices, and wake streamlines" />
             </div>
 
             <div class="gallery-slide"
-                 data-title="CoolLBM — Thermal Buoyancy Density Current LES"
-                 data-caption="<strong>Thermal Buoyancy (D3Q19 + D3Q7):</strong> Kelvin–Helmholtz potential-temperature billows advancing 10.35 → 14.98 km across 600–900 s.">
-              <img src="assets/images/coollbm-density-current.png" alt="CoolLBM thermal buoyancy density current Kelvin-Helmholtz billows" style="background:#ffffff;" />
+                 data-title="CoolLBM — 3D Rising Thermal Buoyancy Plume (D3Q19 + D3Q7)"
+                 data-caption="<strong>3D Thermal Buoyancy Plume:</strong> Coupled D3Q19 momentum and D3Q7 scalar Boussinesq LBM resolving 3D toroidal mushroom roll-up, cutaway core convection, and entrainment streamlines.">
+              <img src="assets/images/coollbm-thermal-plume-3d.png" alt="CoolLBM 3D rising thermal buoyancy mushroom plume cutaway with molten thermal shells and entrainment streamlines" />
             </div>
 
             <div class="gallery-slide"
-                 data-title="CoolLBM — Re = 300 Asymmetric Hairpin Vortex Shedding"
-                 data-caption="<strong>Wake Bifurcation (Re = 300):</strong> SurfaceIBM captures periodic 3D hairpin vortex shedding at St = 0.1325 with accurate surface pressure recovery.">
-              <img src="assets/images/coollbm-sphere-re300.png" alt="CoolLBM Re=300 sphere hairpin vortex wake velocity magnitude" />
+                 data-title="CoolLBM — 3D Asymmetric Hairpin Vortex Street (Re = 300)"
+                 data-caption="<strong>3D Hairpin Vortex Shedding (Re = 300):</strong> SurfaceIBM resolves periodic 3D counter-rotating hairpin arches colored by streamwise vorticity around an immersed STL sphere.">
+              <img src="assets/images/coollbm-sphere-hairpin-3d.png" alt="CoolLBM 3D periodic hairpin vortex street behind a metallic sphere colored by streamwise vorticity" />
             </div>
           </div>
 
           <div class="gallery-caption-bar">
             <div class="gallery-caption-text"></div>
             <div class="gallery-tabs" role="tablist" aria-label="CoolLBM visual abstracts">
-              <button type="button" class="gallery-tab active" role="tab">Re=3000 LES</button>
-              <button type="button" class="gallery-tab" role="tab">Thermal Buoyancy</button>
-              <button type="button" class="gallery-tab" role="tab">Re=300 Hairpin</button>
+              <button type="button" class="gallery-tab active" role="tab">Re=3000 3D LES</button>
+              <button type="button" class="gallery-tab" role="tab">3D Thermal Plume</button>
+              <button type="button" class="gallery-tab" role="tab">Re=300 Hairpins</button>
             </div>
           </div>
         </div>

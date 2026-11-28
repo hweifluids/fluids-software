@@ -309,6 +309,26 @@
     }
   });
 
+  /* Click-to-zoom lightbox support for standalone side-by-side visual cards */
+  document.querySelectorAll('[data-lightbox-card]').forEach((card) => {
+    const img = card.querySelector('img');
+    if (!img) return;
+    const trigger = () => {
+      openLightbox(
+        img.src,
+        card.dataset.title || img.alt,
+        card.dataset.caption || ''
+      );
+    };
+    card.addEventListener('click', trigger);
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        trigger();
+      }
+    });
+  });
+
   /* ------------------------------------------------------------------------
      5. StreamCenter+ — Interactive 14-Solver Matrix with Seminal References
      ------------------------------------------------------------------------ */
