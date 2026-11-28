@@ -76,12 +76,13 @@
   const navDropdownTrigger = document.getElementById('softwareDropdownTrigger');
   const navDropItems = Array.from(document.querySelectorAll('.nav-drop-item[data-section]'));
   const topNavLinks = Array.from(document.querySelectorAll('.nav-links > a[data-section]'));
-  const softwareIds = new Set(['streamcenter', 'coolbox', 'latticeurbanwind', 'coollbm']);
+  const softwareIds = new Set(['streamcenter', 'coolbox', 'coolpipe', 'latticeurbanwind', 'coollbm']);
   const allTrackedIds = ['streamcenter', 'coolbox', 'latticeurbanwind', 'coollbm', 'compare', 'access'];
   const trackedSections = allTrackedIds
     .map((id) => document.getElementById(id))
     .filter(Boolean);
   const lightSections = Array.from(document.querySelectorAll('.chapter-light, .chapter-titanium'));
+  let activeCh2Solver = 'coolbox';
 
   function setSoftwareMenu(open) {
     if (!navDropdown || !navDropdownTrigger) return;
@@ -137,11 +138,12 @@
     for (const sec of trackedSections) {
       if (sec.offsetTop <= probeY) activeId = sec.id;
     }
+    const displayActiveId = activeId === 'coolbox' ? activeCh2Solver : activeId;
 
     if (navDropdownTrigger) {
-      navDropdownTrigger.classList.toggle('active', softwareIds.has(activeId));
+      navDropdownTrigger.classList.toggle('active', softwareIds.has(displayActiveId));
     }
-    navDropItems.forEach((a) => a.classList.toggle('active', a.dataset.section === activeId));
+    navDropItems.forEach((a) => a.classList.toggle('active', a.dataset.section === displayActiveId));
     topNavLinks.forEach((a) => a.classList.toggle('active', a.dataset.section === activeId));
   }
 
@@ -602,7 +604,7 @@
       .map(
         (r) => `
       <div class="bar-row">
-        <div class="bar-label" title="${r.label}">${r.label}</div>
+        <div class="bar-label" title="${r.plainLabel || r.label}">${r.label}</div>
         <div class="bar-track">
           <div class="bar-fill ${r.muted ? 'muted' : ''}"
                style="${r.gradient ? `background:${r.gradient};` : ''}${immediate ? `width:${Math.max(4, Math.min(100, r.pct))}%;` : ''}"
@@ -1094,6 +1096,363 @@
     CB_BENCH,
     'sota'
   );
+
+  /* ------------------------------------------------------------------------
+     9B. Chapter 02 Dual-Solver Switcher (CoolBox ↔ CoolPipe) & CoolPipe Modules
+     ------------------------------------------------------------------------ */
+  const ch2Tabs = Array.from(document.querySelectorAll('#ch2SolverSwitcher .solver-tab-btn'));
+  const paneCoolBox = document.getElementById('pane-coolbox');
+  const paneCoolPipe = document.getElementById('pane-coolpipe');
+
+  function activateCh2Solver(solverName, opts = {}) {
+    const target = solverName === 'coolpipe' ? 'coolpipe' : 'coolbox';
+    activeCh2Solver = target;
+    ch2Tabs.forEach((btn) => {
+      const isAct = btn.dataset.solverPanel === target;
+      btn.classList.toggle('active', isAct);
+      btn.setAttribute('aria-selected', String(isAct));
+    });
+    if (paneCoolBox) paneCoolBox.classList.toggle('active', target === 'coolbox');
+    if (paneCoolPipe) paneCoolPipe.classList.toggle('active', target === 'coolpipe');
+    updateScrollUI();
+    requestAnimationFrame(() => {
+      runAllHeightLocks();
+    });
+    if (opts.scrollTo) {
+      const anchor = document.getElementById(opts.scrollTo) || document.getElementById('coolbox');
+      if (anchor) anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  ch2Tabs.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activateCh2Solver(btn.dataset.solverPanel);
+    });
+  });
+
+  document.querySelectorAll('[data-solver-tab]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      const targetTab = link.dataset.solverTab;
+      if (targetTab === 'coolbox' || targetTab === 'coolpipe') {
+        e.preventDefault();
+        activateCh2Solver(targetTab, { scrollTo: 'coolbox' });
+        if (history.replaceState) {
+          history.replaceState(null, '', `#${targetTab}`);
+        }
+      }
+    });
+  });
+
+  function syncSolverFromHash() {
+    const h = (window.location.hash || '').replace('#', '').toLowerCase();
+    if (h === 'coolpipe' || h === 'cp-benchmarks') {
+      activateCh2Solver('coolpipe');
+    } else if (h === 'coolbox' || h === 'cb-benchmarks') {
+      activateCh2Solver('coolbox');
+    }
+  }
+  window.addEventListener('hashchange', syncSolverFromHash);
+
+  const CP_REGIMES = {
+    poiseuille: {
+      badge: 'Constant Mass Flux · Constant Pressure Gradient',
+      title: 'Turbulent Hagen–Poiseuille Pipe DNS',
+      mode: 'poiseuille',
+      basis: 'Fourier–Galerkin (z, θ) with 3/2 dealiasing + pole-regular Gauss–Radau Chebyshev in s = (r/R)²',
+      physics: 'Real helical constrained Stokes eigenbasis — exact 10⁻¹⁴ divergence-free flow & zero 1/r singularity',
+      integrators: 'CNAB2, ARK3, SBDF2, SBDF3, IFRK4, ETDRK4 + dynamic CFL stepping & adaptive grids',
+      rheology: 'Newtonian, Carreau, Herschel–Bulkley, Power-Law, Oldroyd-B, LPTT, EPTT & FENE-P',
+      desc: 'Resolves transitional puffs, slugs, and fully turbulent circular pipe flow with <1.0% full-profile L₂ match to published DNS benchmarks.',
+    },
+    mdr: {
+      badge: 'High-Wi Viscoelastic · Zero-Diffusion TVD',
+      title: 'Viscoelastic Drag Reduction & Virk MDR',
+      mode: 'mdr',
+      basis: 'Spin-weighted tensor harmonics + exact SO(2) azimuthal parallel transport across r = 0',
+      physics: 'Exact M-matrix SPD cylindrical diffusion & zero-artificial-diffusion TVD conformation transport',
+      integrators: 'Solenoidal-projected elastic wave CFL bounds (8.6× larger stable adaptive timesteps)',
+      rheology: 'Oldroyd-B, LPTT, EPTT & FENE-P spanning IDR, HDR, active–hibernating cycles, and Virk MDR',
+      desc: 'Directly attains Virk’s Maximum Drag Reduction asymptote (69.7% DR) with razor-sharp inclined near-wall polymer stretching sheets.',
+    },
+    rotating: {
+      badge: 'Axial Frame Rotation · Coriolis Swirl',
+      title: 'Axially Rotating Circular Pipe Turbulence',
+      mode: 'rotating',
+      basis: 'Pole-regular cylindrical spectral operators with exact radial-azimuthal Coriolis coupling',
+      physics: 'Captures solid-body rotation drag suppression, helical swirl modes & destabilized shear layers',
+      integrators: 'All 6 IMEX/ETD integrators with full FP64 CPU and multi-GPU CUDA execution',
+      rheology: 'Newtonian, generalized-Newtonian, and viscoelastic rotating pipe turbulence',
+      desc: 'Investigates swirling flow relaminarization, secondary centrifugal instabilities, and turbulent momentum transfer in rotating pipes.',
+    },
+    pulsatile: {
+      badge: 'Oscillatory Driving · Unsteady Stokes Layers',
+      title: 'Pulsatile Womersley & Cylindrical Stokes Flows',
+      mode: 'pulsatile',
+      basis: 'Right Gauss–Radau radial quadrature clustering smoothly at r = R to resolve thin Stokes boundary layers',
+      physics: 'Exact time-varying axial pressure forcing, moving wall Couette, and cylindrical oscillatory layers',
+      integrators: 'High-order ARK3 / SBDF3 / ETDRK4 preserving phase accuracy across long pulsatile cycles',
+      rheology: 'Newtonian & shear-thinning hemodynamics / industrial pulsatile pipe transport',
+      desc: 'Matches analytical laminar Womersley & Hagen–Poiseuille solutions to machine precision (~10⁻¹⁴) while capturing pulsatile transition.',
+    },
+  };
+
+  function buildPipeSvg(mode) {
+    const isMdr = mode === 'mdr';
+    const isRot = mode === 'rotating';
+    const isPul = mode === 'pulsatile';
+    const accent = isMdr ? '#f43f5e' : isRot ? '#818cf8' : isPul ? '#2dd4bf' : '#fb923c';
+    const flowArrow = isPul
+      ? `<path d="M 108 118 L 206 118 M 196 111 L 208 118 L 196 125 M 118 111 L 106 118 L 118 125" stroke="${accent}" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+         <text x="157" y="106" text-anchor="middle" fill="${accent}" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">cos(ωt) Womersley</text>`
+      : isRot
+      ? `<path d="M 122 86 C 148 70, 184 74, 198 96" stroke="#818cf8" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+         <polygon points="200,99 191,94 199,88" fill="#818cf8"/>
+         <path d="M 110 118 L 204 118" stroke="#38bdf8" stroke-width="2.1" stroke-dasharray="5 3"/>
+         <polygon points="209,118 199,113 199,123" fill="#38bdf8"/>
+         <text x="158" y="64" text-anchor="middle" fill="#a5b4fc" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">Ω_z Rotation</text>`
+      : isMdr
+      ? `<path d="M 96 146 C 132 132, 168 96, 212 86" stroke="#f43f5e" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+         <path d="M 102 154 C 140 142, 176 110, 216 98" stroke="#fb923c" stroke-width="2.2" fill="none" stroke-linecap="round" opacity="0.88"/>
+         <path d="M 112 118 L 204 118" stroke="#38bdf8" stroke-width="2.1"/>
+         <polygon points="209,118 199,113 199,123" fill="#38bdf8"/>
+         <text x="160" y="69" text-anchor="middle" fill="#fda4af" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">Inclined Polymer Sheets</text>`
+      : `<path d="M 110 118 L 208 118" stroke="${accent}" stroke-width="2.5" stroke-linecap="round"/>
+         <polygon points="214,118 203,112 203,124" fill="${accent}"/>
+         <path d="M 118 96 L 182 96 M 118 140 L 182 140" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.85"/>
+         <text x="160" y="69" text-anchor="middle" fill="#fdba74" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">u_z(r) Poiseuille Core</text>`;
+
+    return `
+      <svg viewBox="0 0 320 235" width="300" height="220" aria-label="3D cylindrical pipe spectral discretization diagram">
+        <defs>
+          <linearGradient id="pipeWallGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fb923c" stop-opacity="0.22"/>
+            <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.06"/>
+            <stop offset="100%" stop-color="#fb923c" stop-opacity="0.24"/>
+          </linearGradient>
+        </defs>
+        <!-- Back ellipse (z = L_z) -->
+        <ellipse cx="238" cy="118" rx="30" ry="62" fill="rgba(56,189,248,0.08)" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="5 4"/>
+        <!-- Cylinder body -->
+        <path d="M 82 56 L 238 56 A 30 62 0 0 1 238 180 L 82 180 A 30 62 0 0 1 82 56 Z" fill="url(#pipeWallGrad)"/>
+        <line x1="82" y1="56" x2="238" y2="56" stroke="#fb923c" stroke-width="2.2"/>
+        <line x1="82" y1="180" x2="238" y2="180" stroke="#fb923c" stroke-width="2.2"/>
+        <!-- Centerline axis r = 0 (singularity-free!) -->
+        <line x1="82" y1="118" x2="238" y2="118" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="3 4" opacity="0.7"/>
+        <!-- Front circular cross-section showing wall-clustered Gauss-Radau radial rings -->
+        <ellipse cx="82" cy="118" rx="30" ry="62" fill="rgba(15,23,42,0.52)" stroke="#fb923c" stroke-width="2.3"/>
+        <ellipse cx="82" cy="118" rx="25" ry="52" fill="none" stroke="#fdba74" stroke-width="1" stroke-opacity="0.58"/>
+        <ellipse cx="82" cy="118" rx="17" ry="35" fill="none" stroke="#38bdf8" stroke-width="1" stroke-opacity="0.45" stroke-dasharray="3 3"/>
+        <circle cx="82" cy="118" r="2.8" fill="#38bdf8"/>
+        <!-- Flow regime cue -->
+        ${flowArrow}
+        <!-- Labels -->
+        <text x="82" y="200" text-anchor="middle" fill="#fdba74" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">r ∈ [0, R] · θ Periodic</text>
+        <text x="238" y="200" text-anchor="middle" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">z ∈ [0, L_z)</text>
+        <text x="82" y="44" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9.5">s = (r/R)² Gauss–Radau</text>
+      </svg>
+    `;
+  }
+
+  const cpRegimeTabs = document.querySelectorAll('#cpRegimeTabs .seg-btn');
+  const cpDomainSvg = document.getElementById('cpDomainSvg');
+  const cpRegimeInfo = document.getElementById('cpRegimeInfo');
+  let activeCpRegime = 'poiseuille';
+
+  function selectCpRegime(key) {
+    const r = CP_REGIMES[key];
+    if (!r) return;
+    activeCpRegime = key;
+    if (cpDomainSvg) cpDomainSvg.innerHTML = buildPipeSvg(r.mode);
+    if (cpRegimeInfo) {
+      cpRegimeInfo.innerHTML = `
+        <div class="bento-eyebrow" style="color: var(--cp-primary);">${r.badge}</div>
+        <h3 style="margin:0 0 10px; font-family:var(--font-display); font-size:1.36rem; letter-spacing:-0.02em;">${r.title}</h3>
+        <p style="margin:0 0 14px; color:var(--text-dark-muted); font-size:0.91rem;">${r.desc}</p>
+        <ul class="feature-checklist" style="margin-top:0;">
+          <li><span class="check-dot" style="background:rgba(234,88,12,0.12);color:#ea580c;">1</span><span><strong>Spectral Basis:</strong> ${r.basis}</span></li>
+          <li><span class="check-dot" style="background:rgba(2,132,199,0.12);color:#0284c7;">2</span><span><strong>Exact Physics:</strong> ${r.physics}</span></li>
+          <li><span class="check-dot" style="background:rgba(234,88,12,0.12);color:#ea580c;">3</span><span><strong>Time Integration:</strong> ${r.integrators}</span></li>
+          <li><span class="check-dot" style="background:rgba(2,132,199,0.12);color:#0284c7;">4</span><span><strong>Constitutive Laws:</strong> ${r.rheology}</span></li>
+        </ul>
+      `;
+    }
+  }
+
+  cpRegimeTabs.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      cpRegimeTabs.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      selectCpRegime(btn.dataset.regime);
+    });
+  });
+  selectCpRegime('poiseuille');
+
+  registerHeightLock(() => {
+    const saved = activeCpRegime;
+    measureMaxHeight(
+      cpRegimeInfo,
+      Object.keys(CP_REGIMES),
+      (k) => selectCpRegime(k),
+      () => selectCpRegime(saved)
+    );
+  });
+
+  const CP_BENCH = {
+    grid: {
+      footnote:
+        'Full double-precision (FP64) circular pipe DNS on 1× NVIDIA GH200 96 GB (Arrhenius HPC, SBDF2, Newtonian). Exceeds 2.0M steps/GPU-hr at 128×96×32 (log-scaled bars).',
+      rows: [
+        {
+          label: '128 × 96 × 32 (1× GH200)',
+          pct: 100,
+          valueText: '565.0 step/s',
+          inside: '1.77 ms',
+          gradient: 'linear-gradient(90deg, #c2410c, #ea580c, #fb923c)',
+          valColor: '#c2410c',
+        },
+        {
+          label: '192 × 128 × 40 (1× GH200)',
+          pct: 80,
+          valueText: '250.2 step/s',
+          inside: '4.00 ms',
+          gradient: 'linear-gradient(90deg, #ea580c, #fb923c)',
+          valColor: '#ea580c',
+        },
+        {
+          label: '256 × 192 × 48 (1× GH200)',
+          pct: 58,
+          valueText: '94.7 step/s',
+          inside: '10.6 ms',
+          gradient: 'linear-gradient(90deg, #0284c7, #38bdf8)',
+          valColor: '#0369a1',
+        },
+        {
+          label: '320 × 256 × 64 (1× GH200)',
+          pct: 39,
+          valueText: '37.6 step/s',
+          inside: '26.6 ms',
+          gradient: 'linear-gradient(90deg, #0369a1, #38bdf8)',
+        },
+        {
+          label: '384 × 256 × 72 (1× GH200)',
+          pct: 30,
+          valueText: '26.0 step/s',
+          inside: '38.5 ms',
+          gradient: 'linear-gradient(90deg, #0ea5e9, #38bdf8)',
+        },
+        {
+          label: '512 × 256 × 80 (1× GH200)',
+          pct: 22,
+          valueText: '17.3 step/s',
+          inside: '57.9 ms',
+          gradient: 'linear-gradient(90deg, #4f46e5, #6366f1)',
+        },
+      ],
+    },
+    rheology: {
+      footnote:
+        'Full FP64 constitutive law throughput on a 192 × 128 × 40 pipe grid (1× NVIDIA GH200 96 GB, Arrhenius HPC). Generalized-Newtonian laws add <8% overhead; on 256 × 192 × 48, FENE-P log-conformation sustains 24.3 step/s.',
+      rows: [
+        {
+          label: 'Newtonian (1× GH200)',
+          pct: 100,
+          valueText: '250.2 step/s',
+          inside: '4.00 ms',
+          gradient: 'linear-gradient(90deg, #c2410c, #ea580c, #fb923c)',
+          valColor: '#c2410c',
+        },
+        {
+          label: 'Herschel–Bulkley Yield',
+          pct: 93,
+          valueText: '232.2 step/s',
+          inside: '4.31 ms',
+          gradient: 'linear-gradient(90deg, #0284c7, #38bdf8)',
+          valColor: '#0369a1',
+        },
+        {
+          label: 'Carreau Shear-Thinning',
+          pct: 93,
+          valueText: '232.0 step/s',
+          inside: '4.31 ms',
+          gradient: 'linear-gradient(90deg, #0ea5e9, #38bdf8)',
+          valColor: '#0284c7',
+        },
+        {
+          label: 'FENE-P Log-Conformation',
+          pct: 36,
+          valueText: '66.4 step/s',
+          inside: '15.1 ms',
+          gradient: 'linear-gradient(90deg, #be123c, #f43f5e)',
+          valColor: '#be123c',
+        },
+        {
+          label: 'FENE-P Zero-Diff TVD',
+          pct: 20,
+          valueText: '27.2 step/s',
+          inside: '36.8 ms',
+          gradient: 'linear-gradient(90deg, #7c3aed, #a855f7)',
+          valColor: '#6d28d9',
+        },
+      ],
+    },
+    validation: {
+      footnote:
+        'Quantitative verification against Pirozzoli et al. (2021, JFM), Li et al. (2006 HDR54/MDR74), Virk (1975 MDR), and Oliveira (2002 analytical FENE-P).',
+      rows: [
+        {
+          label: 'Laminar FENE-P Analytical',
+          pct: 100,
+          valueText: '6.5×10⁻¹⁵ err',
+          inside: 'Exact',
+          gradient: 'linear-gradient(90deg, #059669, #10b981)',
+          valColor: '#047857',
+        },
+        {
+          label: 'Virk MDR Centerline U<sub>c</sub>⁺',
+          plainLabel: 'Virk MDR Centerline Uc+',
+          pct: 99.8,
+          valueText: '40.85 vs 40.78',
+          inside: '0.17% Δ',
+          gradient: 'linear-gradient(90deg, #c2410c, #ea580c, #fb923c)',
+          valColor: '#c2410c',
+        },
+        {
+          label: 'Newtonian Re<sub>D</sub> = 5,300 Mean',
+          plainLabel: 'Newtonian Re_D = 5,300 Mean',
+          pct: 99.4,
+          valueText: '<0.6% L₂',
+          inside: 'JFM Match',
+          gradient: 'linear-gradient(90deg, #0284c7, #38bdf8)',
+          valColor: '#0369a1',
+        },
+        {
+          label: 'Newtonian RMS & Stress',
+          pct: 99.0,
+          valueText: '<1.0% L₂',
+          inside: 'Isotropic',
+          gradient: 'linear-gradient(90deg, #0ea5e9, #38bdf8)',
+        },
+        {
+          label: 'Viscoelastic HDR54 Profile',
+          pct: 97.5,
+          valueText: '2.45% L₂',
+          inside: 'Li et al.',
+          gradient: 'linear-gradient(90deg, #be123c, #f43f5e)',
+          valColor: '#be123c',
+        },
+      ],
+    },
+  };
+
+  wireBenchChart(
+    '#cpBenchTabs .seg-btn',
+    document.getElementById('cpBenchChart'),
+    document.getElementById('cpBenchFootnote'),
+    CP_BENCH,
+    'grid'
+  );
+
+  syncSolverFromHash();
 
   /* ------------------------------------------------------------------------
      10. LatticeUrbanWind — 3-Mode Switcher & GH200 Peer LES Benchmark
