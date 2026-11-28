@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Huanxia's Fluids Software — GPU-Native CFD, DNS &amp; Flow Analysis</title>
-  <meta name="description" content="Huanxia's Fluids Software: StreamCenter+, CoolBox, CoolPipe, LatticeUrbanWind, and CoolLBM — GPU-native computational fluid dynamics, Cartesian and cylindrical pseudo-spectral DNS, urban wind modeling, and reduced-order flow analysis developed by Huanxia Wei at The University of Manchester." />
+  <meta name="description" content="Huanxia's Fluids Software: StreamCenter+, CoolBox, CoolPipe, CoolLBM, and LatticeUrbanWind — GPU-native computational fluid dynamics, Cartesian and cylindrical pseudo-spectral DNS, lattice Boltzmann CFD, urban wind modeling, and reduced-order flow analysis developed by Huanxia Wei at The University of Manchester." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -56,18 +56,18 @@
               <span class="nav-drop-sub">Cylindrical Pipe DNS</span>
             </span>
           </a>
-          <a href="#latticeurbanwind" class="nav-drop-item" data-section="latticeurbanwind" style="--item-accent:#10b981;" role="menuitem">
-            <span class="nav-drop-dot"></span>
-            <span>
-              <span class="nav-drop-title">LatticeUrbanWind</span>
-              <span class="nav-drop-sub">Multi-Scale Urban Wind</span>
-            </span>
-          </a>
           <a href="#coollbm" class="nav-drop-item" data-section="coollbm" style="--item-accent:#6366f1;" role="menuitem">
             <span class="nav-drop-dot"></span>
             <span>
               <span class="nav-drop-title">CoolLBM</span>
               <span class="nav-drop-sub">General CUDA LBM Solver</span>
+            </span>
+          </a>
+          <a href="#latticeurbanwind" class="nav-drop-item" data-section="latticeurbanwind" style="--item-accent:#10b981;" role="menuitem">
+            <span class="nav-drop-dot"></span>
+            <span>
+              <span class="nav-drop-title">LatticeUrbanWind</span>
+              <span class="nav-drop-sub">Multi-Scale Urban Wind</span>
             </span>
           </a>
         </div>
@@ -93,8 +93,8 @@
     <a href="#streamcenter">01 · StreamCenter+</a>
     <a href="#coolbox" data-solver-tab="coolbox">02 · CoolBox</a>
     <a href="#coolpipe" data-solver-tab="coolpipe">03 · CoolPipe</a>
-    <a href="#latticeurbanwind">04 · LatticeUrbanWind</a>
-    <a href="#coollbm">05 · CoolLBM</a>
+    <a href="#coollbm">04 · CoolLBM</a>
+    <a href="#latticeurbanwind">05 · LatticeUrbanWind</a>
     <div class="mobile-drawer-label" style="margin-top:6px;">Overview</div>
     <a href="#compare">Compare All Five</a>
     <a href="#access">Publications</a>
@@ -119,7 +119,7 @@
       </h1>
 
       <p class="hero-subtitle" data-reveal style="--reveal-delay: 120ms;">
-        Five independent GPU-native engines for flow diagnostics, Cartesian &amp; cylindrical spectral DNS, megacity wind modeling, and lattice Boltzmann CFD.
+        Five independent GPU-native engines for flow diagnostics, Cartesian &amp; cylindrical spectral DNS, lattice Boltzmann CFD, and megacity wind modeling.
       </p>
 
       <div class="hero-actions" data-reveal style="--reveal-delay: 170ms;">
@@ -145,14 +145,14 @@
           <div class="metric-tag" style="color: #fb923c;">CoolPipe · Pipe DNS</div>
         </div>
         <div class="metric-pill">
-          <div class="metric-val" data-count="10" data-suffix="B+ Cells">10B+ Cells</div>
-          <div class="metric-label">Tested city-scale 3D wind resolution</div>
-          <div class="metric-tag" style="color: #34d399;">LatticeUrbanWind · NWP–CFD</div>
-        </div>
-        <div class="metric-pill">
           <div class="metric-val" data-count="37800" data-suffix=" MLUPS">37,800 MLUPS</div>
           <div class="metric-label">Single-GPU peak (NVIDIA GH200)</div>
           <div class="metric-tag" style="color: #a5b4fc;">CoolLBM · CUDA LBM/IBM</div>
+        </div>
+        <div class="metric-pill">
+          <div class="metric-val" data-count="10" data-suffix="B+ Cells">10B+ Cells</div>
+          <div class="metric-label">Tested city-scale 3D wind resolution</div>
+          <div class="metric-tag" style="color: #34d399;">LatticeUrbanWind · NWP–CFD</div>
         </div>
       </div>
 
@@ -173,7 +173,7 @@
         <a href="#coolbox" class="dock-card" data-solver-tab="coolbox" style="--card-accent: #e11d48;">
           <div>
             <div class="dock-thumb" style="background:#fff;">
-              <img src="assets/images/coolbox-stokes-3d.png" alt="CoolBox 3D Newtonian vs Carreau Stokes layer vortex isosurfaces" loading="eager" />
+              <img src="assets/images/coolbox-channel-3d.png" alt="CoolBox 3D Newtonian turbulent channel DNS Q-criterion vortices inside glass channel" loading="eager" />
             </div>
             <div class="dock-badge">02 · Cartesian Spectral DNS</div>
             <h3>CoolBox</h3>
@@ -194,26 +194,26 @@
           <div class="dock-foot"><span>Explore →</span></div>
         </a>
 
-        <a href="#latticeurbanwind" class="dock-card" style="--card-accent: #10b981;">
-          <div>
-            <div class="dock-thumb">
-              <img src="assets/images/luw-shanghai-3d.jpg" alt="LatticeUrbanWind 3D Shanghai urban wind field around skyscrapers" loading="eager" />
-            </div>
-            <div class="dock-badge">04 · Multi-Scale Urban Wind</div>
-            <h3>LatticeUrbanWind</h3>
-            <p>Pure C++20 platform coupling NWP, ERA5, and Doppler LiDAR to meter-scale urban LBM-LES via CoolLBM.</p>
-          </div>
-          <div class="dock-foot"><span>Explore →</span></div>
-        </a>
-
         <a href="#coollbm" class="dock-card" style="--card-accent: #6366f1;">
           <div>
             <div class="dock-thumb">
               <img src="assets/images/coollbm-sphere-re3000.png" alt="CoolLBM Re=3000 turbulent sphere wake LES with SurfaceIBM" loading="eager" />
             </div>
-            <div class="dock-badge">05 · General LBM Solver</div>
+            <div class="dock-badge">04 · General LBM Solver</div>
             <h3>CoolLBM</h3>
             <p>Pure CUDA D3Q19/D3Q27 solver with FP16C compression, SurfaceIBM, thermal buoyancy, nesting &amp; MPI.</p>
+          </div>
+          <div class="dock-foot"><span>Explore →</span></div>
+        </a>
+
+        <a href="#latticeurbanwind" class="dock-card" style="--card-accent: #10b981;">
+          <div>
+            <div class="dock-thumb">
+              <img src="assets/images/luw-shanghai-3d.jpg" alt="LatticeUrbanWind 3D Shanghai urban wind field around skyscrapers" loading="eager" />
+            </div>
+            <div class="dock-badge">05 · Multi-Scale Urban Wind</div>
+            <h3>LatticeUrbanWind</h3>
+            <p>Pure C++20 platform coupling NWP, ERA5, and Doppler LiDAR to meter-scale urban LBM-LES via CoolLBM.</p>
           </div>
           <div class="dock-foot"><span>Explore →</span></div>
         </a>
@@ -420,36 +420,36 @@
           </div>
         </div>
 
-        <!-- Visual Abstract Stage -->
+        <!-- Visual Abstract Stage (3 Studio-Lit CoolBox Renders Matching CoolPipe) -->
         <div class="gallery-stage" data-gallery="coolbox">
           <div class="gallery-viewport light-canvas">
             <span class="zoom-hint">Click visual to expand ⤢</span>
 
             <div class="gallery-slide active"
-                 data-title="CoolBox — 3D Newtonian vs Carreau Stokes-Layer Vortices"
-                 data-caption="<strong>Oscillatory Stokes Layer:</strong> 3D vortex isosurfaces comparing Newtonian and shear-thinning Carreau turbulence.">
-              <img src="assets/images/coolbox-stokes-3d.png" alt="3D Newtonian vs Carreau Stokes layer vortex isosurfaces computed with CoolBox" />
+                 data-title="CoolBox — 3D Newtonian Turbulent Channel DNS (Re_b = 4,000)"
+                 data-caption="<strong>Newtonian Turbulent Channel DNS:</strong> 3D Q-criterion coherent hairpin vortices colored by streamwise velocity on a 192×205×128 Fourier–Chebyshev–Fourier grid.">
+              <img src="assets/images/coolbox-channel-3d.png" alt="CoolBox 3D Newtonian turbulent channel DNS Q-criterion vortices inside glass channel" />
             </div>
 
             <div class="gallery-slide"
-                 data-title="CoolBox — 3D Viscoelastic Arrowhead Instability (FFF)"
-                 data-caption="<strong>Triply Periodic Viscoelastic DNS:</strong> 3D polymer conformation isosurfaces capturing elastic arrowhead instabilities.">
-              <img src="assets/images/coolbox-arrowheads-3d.png" alt="3D viscoelastic arrowhead instability isosurfaces from CoolBox FFF solver" />
+                 data-title="CoolBox — 3D Viscoelastic FENE-P Channel DNS (3D Cutaway)"
+                 data-caption="<strong>Viscoelastic FENE-P Cutaway:</strong> Inclined near-wall polymer stretching sheets cradling elongated streamwise core velocity streaks at Re<sub>τ</sub> = 125, We<sub>τ</sub> = 37.5.">
+              <img src="assets/images/coolbox-viscoelastic-3d.png" alt="CoolBox 3D cutaway viscoelastic FENE-P channel showing polymer stretching sheets and core streaks" />
             </div>
 
             <div class="gallery-slide"
-                 data-title="CoolBox — Shear-Thinning Cavity Transition (CCF)"
-                 data-caption="<strong>Spanwise-Periodic Cavity DNS:</strong> Start-up Newtonian vs Carreau turbulence revealing 3D spanwise transition fronts.">
-              <img src="assets/images/coolbox-cavity-fsle.jpg" alt="Newtonian vs Carreau lid-driven cavity 3D transition fronts from CoolBox DNS" />
+                 data-title="CoolBox — Newtonian vs. Viscoelastic FENE-P Channel Comparison"
+                 data-caption="<strong>Regime Transformation:</strong> Cross-stream and streamwise planes contrasting dense Newtonian hairpin packets against high-Wi near-wall polymer sheets.">
+              <img src="assets/images/coolbox-comparison.png" alt="Side-by-side cross-stream and streamwise comparison of Newtonian and viscoelastic FENE-P channel DNS" />
             </div>
           </div>
 
           <div class="gallery-caption-bar">
             <div class="gallery-caption-text"></div>
             <div class="gallery-tabs" role="tablist" aria-label="CoolBox visual abstracts">
-              <button type="button" class="gallery-tab active" role="tab">Stokes Vortices</button>
-              <button type="button" class="gallery-tab" role="tab">Viscoelastic Arrowheads</button>
-              <button type="button" class="gallery-tab" role="tab">Carreau Cavity</button>
+              <button type="button" class="gallery-tab active" role="tab">3D Channel Vortices</button>
+              <button type="button" class="gallery-tab" role="tab">Viscoelastic FENE-P</button>
+              <button type="button" class="gallery-tab" role="tab">Newtonian vs FENE-P</button>
             </div>
           </div>
         </div>
@@ -688,182 +688,16 @@
   </section>
 
   <!-- ======================================================================
-       CHAPTER 03: LatticeUrbanWind (Deep Atmospheric Navy · Emerald & Sky)
+       CHAPTER 03: CoolLBM (Deep Carbon-Indigo Silicon · Indigo & Amber)
        ====================================================================== -->
-  <section class="chapter chapter-navy" id="latticeurbanwind">
-    <div class="ambient-orb" style="width:540px;height:540px;top:-100px;right:-140px;background:#059669;"></div>
-    <div class="ambient-orb" style="width:480px;height:480px;bottom:-120px;left:-120px;background:#0284c7;"></div>
+  <section class="chapter chapter-indigo-dark" id="coollbm">
+    <div class="ambient-orb" style="width:520px;height:520px;top:-110px;right:-140px;background:#4f46e5;"></div>
+    <div class="ambient-orb" style="width:440px;height:440px;bottom:-120px;left:-120px;background:#d97706;"></div>
 
-    <div class="container-wide">
-      <div class="luw-cinema-header" data-reveal>
-        <div>
-          <div class="chapter-kicker" style="color: var(--luw-primary);">03 · Integrated Atmospheric-to-Urban Wind Platform</div>
-          <h2 class="chapter-title">LatticeUrbanWind</h2>
-          <p class="chapter-lead">
-            Coupling mesoscale weather models, global reanalysis, and live Doppler LiDAR directly to building-resolving <strong>CoolLBM</strong> GPU LBM-LES in a pure <strong>C++20</strong> platform.
-          </p>
-        </div>
-        <div class="luw-motto">
-          Meter-level · Hundred-km scale · Minute-class turnaround · Billion-grid urban winds for Urban Air Mobility (UAM), pedestrian comfort, and airport wind shear.
-        </div>
-      </div>
-
-      <!-- Full-Bleed Cinematic Megacity Panorama Gallery -->
-      <div class="gallery-stage" data-gallery="luw" data-reveal>
-        <div class="gallery-viewport cinema">
-          <span class="zoom-hint">Click visual to expand ⤢</span>
-
-          <div class="gallery-slide active cover-fit"
-               data-title="Shanghai Megacity 3D Wind Field (U3DWind)"
-               data-caption="<strong>Shanghai Lujiazui &amp; Metro Skyline:</strong> Building-resolved 3D LBM-LES wind field powering U3DWind (<em>Aerospace Science and Technology</em>, 2026).">
-            <img src="assets/images/luw-shanghai-3d.jpg" alt="3D urban wind simulation over Shanghai skyscrapers using LatticeUrbanWind" />
-          </div>
-
-          <div class="gallery-slide cover-fit"
-               data-title="Guangzhou Pearl River &amp; Haixinsha — 3D Skyscraper Wakes"
-               data-caption="<strong>Guangzhou CBD 3D Wakes:</strong> Building-resolving turbulent vortices along the Pearl River driven by multi-LiDAR assimilation (~5 min on 1× A800; <em>DiBE</em>, 2026).">
-            <img src="assets/images/luw-guangzhou-wind.jpg" alt="3D turbulent vortex wakes around Guangzhou skyscrapers along the Pearl River and Haixinsha Island" />
-          </div>
-
-          <div class="gallery-slide"
-               data-title="Hong Kong Waterfront — 3D Digital Twin &amp; LES Wind Field"
-               data-caption="<strong>Hong Kong High-Rise Waterfront:</strong> 3D urban geometry paired with instantaneous building-resolving LBM-LES wind fields.">
-            <img src="assets/images/luw-hongkong-twin.jpg" alt="Hong Kong 3D textured skyline paired with instantaneous LES wind speed field" />
-          </div>
-
-          <div class="gallery-slide cover-fit"
-               data-title="Complex Alpine Valley 3D Wind Streamlines"
-               data-caption="<strong>Complex Terrain Wind Tunneling:</strong> UTM terrain-resolved 3D streamlines capturing valley channeling and ridge acceleration.">
-            <img src="assets/images/luw-terrain-streamlines.jpg" alt="3D wind streamlines flowing through mountainous valley terrain" />
-          </div>
-        </div>
-
-        <div class="gallery-caption-bar">
-          <div class="gallery-caption-text"></div>
-          <div class="gallery-tabs" role="tablist" aria-label="LatticeUrbanWind city showcases">
-            <button type="button" class="gallery-tab active" role="tab">Shanghai 3D</button>
-            <button type="button" class="gallery-tab" role="tab">Guangzhou LiDAR</button>
-            <button type="button" class="gallery-tab" role="tab">Hong Kong Twin</button>
-            <button type="button" class="gallery-tab" role="tab">Complex Terrain</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Three-Stage Atmospheric-to-Street-Canyon Pipeline -->
-      <div class="luw-pipeline" data-reveal>
-        <div class="pipe-step">
-          <div class="pipe-num">STAGE 01 · MULTI-SOURCE DRIVERS</div>
-          <h4>Not Locked to WRF</h4>
-          <p>
-            Ingests regional NWP forecasts, ERA5 reanalysis, vertical profiles, or live scanning LiDAR alongside global building and terrain datasets.
-          </p>
-          <div class="pipe-tags">
-            <span class="pipe-tag">WRF / CMA NWP</span>
-            <span class="pipe-tag">ERA5</span>
-            <span class="pipe-tag">3D LiDAR</span>
-            <span class="pipe-tag">3D-GloBFP / DEM</span>
-          </div>
-        </div>
-
-        <div class="pipe-step">
-          <div class="pipe-num">STAGE 02 · NATIVE C++20 BRIDGE</div>
-          <h4>Divergence-Free Downscaling</h4>
-          <p>
-            Ellipsoidal UTM projection, high-order upsampling, and global mass flux correction deliver conservative, oscillation-free urban boundaries.
-          </p>
-          <div class="pipe-tags">
-            <span class="pipe-tag">Pure C++20</span>
-            <span class="pipe-tag">Flux Correction</span>
-            <span class="pipe-tag">Coriolis &amp; Thermal</span>
-            <span class="pipe-tag">Synthetic Turbulence</span>
-          </div>
-        </div>
-
-        <div class="pipe-step">
-          <div class="pipe-num">STAGE 03 · COOLLBM CORE &amp; STUDIO</div>
-          <h4>GPU Execution &amp; Delivery</h4>
-          <p>
-            Powered by the <strong>CoolLBM</strong> CUDA core on Windows &amp; Linux, paired with <strong>LUW Studio</strong> (Qt6/VTK) and VTK/NetCDF output.
-          </p>
-          <div class="pipe-tags">
-            <span class="pipe-tag">CoolLBM Core</span>
-            <span class="pipe-tag">SurfaceIBM</span>
-            <span class="pipe-tag">Vertical Nesting</span>
-            <span class="pipe-tag">LUW Studio</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- 3 Run Modes + Real-World Deployment Metrics -->
-      <div class="luw-lower" data-reveal>
-        <div class="panel-dark" style="background: rgba(9, 22, 39, 0.78);">
-          <div class="block-top" style="margin-bottom: 10px;">
-            <div>
-              <div class="chapter-kicker" style="color: var(--luw-secondary); margin-bottom: 4px;">Three Run Modes</div>
-              <h3 class="block-title" style="font-size: 1.36rem;">Operational Forecasting to AI Datasets</h3>
-            </div>
-            <div class="seg-group" id="luwModeTabs">
-              <button type="button" class="seg-btn active" data-mode="nwp" style="--seg-accent:#10b981;--seg-accent-2:#0ea5e9;">NWP–LBMLES</button>
-              <button type="button" class="seg-btn" data-mode="datagen" style="--seg-accent:#10b981;--seg-accent-2:#0ea5e9;">Dataset Gen</button>
-              <button type="button" class="seg-btn" data-mode="profile" style="--seg-accent:#10b981;--seg-accent-2:#0ea5e9;">Profile Research</button>
-            </div>
-          </div>
-          <div class="mode-card" id="luwModePanel" aria-live="polite"></div>
-        </div>
-
-        <div class="scale-grid">
-          <div class="scale-tile">
-            <div class="val">~5 min</div>
-            <div class="city">Guangzhou · 1× A800</div>
-            <div class="detail">4 × 4 km at 5 m resolution (116M cells). ~8 min on 2× RTX 2080 Ti.</div>
-          </div>
-          <div class="scale-tile">
-            <div class="val">~3 hours</div>
-            <div class="city">Shanghai · 8× A100 Node</div>
-            <div class="detail">Full 50 × 50 km megacity footprint at 5 m resolution on one HPC node.</div>
-          </div>
-          <div class="scale-tile">
-            <div class="val">100 × 100 km</div>
-            <div class="city">Beijing Daxing Airport</div>
-            <div class="detail">15 m resolution runway wind-shear mapping: headwind, crosswind &amp; TKE.</div>
-          </div>
-          <div class="scale-tile">
-            <div class="val">30-min Live</div>
-            <div class="city">CMA Operational Support</div>
-            <div class="detail">Automated cycling at National Meteorological Information Centre; deployed at 12th World Games.</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Urban LES Head-to-Head Benchmark on 1× GH200 96 GB (Moved here from CoolLBM) -->
-      <div class="panel-dark luw-bench-panel" data-reveal>
-        <div class="block-top" style="margin-bottom: 6px;">
-          <div>
-            <div class="chapter-kicker" style="color: var(--luw-primary); margin-bottom: 4px;">Arrhenius HPC · 1× NVIDIA GH200 96 GB</div>
-            <h3 class="block-title" style="font-size: 1.42rem;">Urban LES Speedup vs Peer CFD Solvers</h3>
-          </div>
-          <span class="mode-badge">AIJ Case E · 2.5 m · 1,000 s Physical</span>
-        </div>
-        <div class="chart-host" id="luwBenchChart"></div>
-        <div class="chart-footnote" id="luwBenchFootnote"></div>
-      </div>
-
-      <div style="text-align:center; margin-top: 38px;" data-reveal>
-        <a href="#access" class="btn btn-primary" data-request-product="LatticeUrbanWind" style="background:linear-gradient(135deg,#10b981,#0ea5e9);">
-          Request LatticeUrbanWind Trial / Collaboration →
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ======================================================================
-       CHAPTER 04: CoolLBM (Restrained Tinted Titanium · Indigo & Amber)
-       ====================================================================== -->
-  <section class="chapter chapter-titanium" id="coollbm">
     <div class="container">
       <div class="section-header-center" data-reveal>
-        <div class="chapter-kicker" style="color: var(--lbm-primary);">04 · General-Purpose CUDA Lattice Boltzmann Solver</div>
-        <h2 class="chapter-title" style="color: var(--text-dark);">CoolLBM</h2>
+        <div class="chapter-kicker" style="color: #a5b4fc;">03 · General-Purpose CUDA Lattice Boltzmann Solver</div>
+        <h2 class="chapter-title">CoolLBM</h2>
         <p class="chapter-lead">
           Pure CUDA lattice physics — a standalone 3D LBM/LES/IBM solver and the high-throughput core behind LatticeUrbanWind. Up to <strong>37.8 billion updates per second</strong> on a single NVIDIA GH200.
         </p>
@@ -958,16 +792,16 @@
       </div>
 
       <!-- Interactive Throughput, Grid Step/s & Accuracy Chart -->
-      <div class="panel-light" data-reveal>
+      <div class="panel-dark" data-reveal style="border-color: rgba(129, 140, 248, 0.24);">
         <div class="block-top" style="margin-bottom: 8px;">
           <div>
-            <div class="chapter-kicker" style="color: var(--lbm-primary); margin-bottom: 4px;">NVIDIA GH200 96 GB Performance &amp; Accuracy</div>
+            <div class="chapter-kicker" style="color: #a5b4fc; margin-bottom: 4px;">NVIDIA GH200 96 GB Performance &amp; Accuracy</div>
             <h3 class="block-title">Datacenter Throughput Meets Spectral-Element Accuracy</h3>
           </div>
           <div class="seg-group" id="lbmBenchTabs">
-            <button type="button" class="seg-btn active" data-mode="throughput">GH200 Throughput</button>
-            <button type="button" class="seg-btn" data-mode="steprate">Step Rate by Grid</button>
-            <button type="button" class="seg-btn" data-mode="validation">Sphere vs NekRS</button>
+            <button type="button" class="seg-btn active" data-mode="throughput" style="--seg-accent:#818cf8;--seg-accent-2:#fbbf24;">GH200 Throughput</button>
+            <button type="button" class="seg-btn" data-mode="steprate" style="--seg-accent:#818cf8;--seg-accent-2:#fbbf24;">Step Rate by Grid</button>
+            <button type="button" class="seg-btn" data-mode="validation" style="--seg-accent:#818cf8;--seg-accent-2:#34d399;">Sphere vs NekRS</button>
           </div>
         </div>
         <div class="chart-host" id="lbmBenchChart"></div>
@@ -975,7 +809,175 @@
       </div>
 
       <div style="text-align:center; margin-top: 34px;" data-reveal>
-        <a href="#access" class="btn btn-dark" data-request-product="CoolLBM">Request CoolLBM Solver Access →</a>
+        <a href="#access" class="btn btn-primary" data-request-product="CoolLBM" style="background:linear-gradient(135deg,#6366f1,#818cf8);">
+          Request CoolLBM Solver Access →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       CHAPTER 04: LatticeUrbanWind (Restrained Emerald-Sky Light Mist)
+       ====================================================================== -->
+  <section class="chapter chapter-titanium" id="latticeurbanwind">
+    <div class="container-wide">
+      <div class="luw-cinema-header" data-reveal>
+        <div>
+          <div class="chapter-kicker" style="color: #059669;">04 · Integrated Atmospheric-to-Urban Wind Platform</div>
+          <h2 class="chapter-title" style="color: var(--text-dark);">LatticeUrbanWind</h2>
+          <p class="chapter-lead">
+            Coupling mesoscale weather models, global reanalysis, and live Doppler LiDAR directly to building-resolving <strong>CoolLBM</strong> GPU LBM-LES in a pure <strong>C++20</strong> platform.
+          </p>
+        </div>
+        <div class="luw-motto">
+          Meter-level · Hundred-km scale · Minute-class turnaround · Billion-grid urban winds for Urban Air Mobility (UAM), pedestrian comfort, and airport wind shear.
+        </div>
+      </div>
+
+      <!-- Full-Bleed Cinematic Megacity Panorama Gallery -->
+      <div class="gallery-stage" data-gallery="luw" data-reveal>
+        <div class="gallery-viewport cinema">
+          <span class="zoom-hint">Click visual to expand ⤢</span>
+
+          <div class="gallery-slide active cover-fit"
+               data-title="Shanghai Megacity 3D Wind Field (U3DWind)"
+               data-caption="<strong>Shanghai Lujiazui &amp; Metro Skyline:</strong> Building-resolved 3D LBM-LES wind field powering U3DWind (<em>Aerospace Science and Technology</em>, 2026).">
+            <img src="assets/images/luw-shanghai-3d.jpg" alt="3D urban wind simulation over Shanghai skyscrapers using LatticeUrbanWind" />
+          </div>
+
+          <div class="gallery-slide cover-fit"
+               data-title="Guangzhou Pearl River &amp; Haixinsha — 3D Skyscraper Wakes"
+               data-caption="<strong>Guangzhou CBD 3D Wakes:</strong> Building-resolving turbulent vortices along the Pearl River driven by multi-LiDAR assimilation (~5 min on 1× A800; <em>DiBE</em>, 2026).">
+            <img src="assets/images/luw-guangzhou-wind.jpg" alt="3D turbulent vortex wakes around Guangzhou skyscrapers along the Pearl River and Haixinsha Island" />
+          </div>
+
+          <div class="gallery-slide"
+               data-title="Hong Kong Waterfront — 3D Digital Twin &amp; LES Wind Field"
+               data-caption="<strong>Hong Kong High-Rise Waterfront:</strong> 3D urban geometry paired with instantaneous building-resolving LBM-LES wind fields.">
+            <img src="assets/images/luw-hongkong-twin.jpg" alt="Hong Kong 3D textured skyline paired with instantaneous LES wind speed field" style="background:#ffffff;" />
+          </div>
+
+          <div class="gallery-slide cover-fit"
+               data-title="Complex Alpine Valley 3D Wind Streamlines"
+               data-caption="<strong>Complex Terrain Wind Tunneling:</strong> UTM terrain-resolved 3D streamlines capturing valley channeling and ridge acceleration.">
+            <img src="assets/images/luw-terrain-streamlines.jpg" alt="3D wind streamlines flowing through mountainous valley terrain" />
+          </div>
+        </div>
+
+        <div class="gallery-caption-bar">
+          <div class="gallery-caption-text"></div>
+          <div class="gallery-tabs" role="tablist" aria-label="LatticeUrbanWind city showcases">
+            <button type="button" class="gallery-tab active" role="tab">Shanghai 3D</button>
+            <button type="button" class="gallery-tab" role="tab">Guangzhou LiDAR</button>
+            <button type="button" class="gallery-tab" role="tab">Hong Kong Twin</button>
+            <button type="button" class="gallery-tab" role="tab">Complex Terrain</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Three-Stage Atmospheric-to-Street-Canyon Pipeline -->
+      <div class="luw-pipeline" data-reveal>
+        <div class="pipe-step">
+          <div class="pipe-num">STAGE 01 · MULTI-SOURCE DRIVERS</div>
+          <h4>Not Locked to WRF</h4>
+          <p>
+            Ingests regional NWP forecasts, ERA5 reanalysis, vertical profiles, or live scanning LiDAR alongside global building and terrain datasets.
+          </p>
+          <div class="pipe-tags">
+            <span class="pipe-tag">WRF / CMA NWP</span>
+            <span class="pipe-tag">ERA5</span>
+            <span class="pipe-tag">3D LiDAR</span>
+            <span class="pipe-tag">3D-GloBFP / DEM</span>
+          </div>
+        </div>
+
+        <div class="pipe-step">
+          <div class="pipe-num">STAGE 02 · NATIVE C++20 BRIDGE</div>
+          <h4>Divergence-Free Downscaling</h4>
+          <p>
+            Ellipsoidal UTM projection, high-order upsampling, and global mass flux correction deliver conservative, oscillation-free urban boundaries.
+          </p>
+          <div class="pipe-tags">
+            <span class="pipe-tag">Pure C++20</span>
+            <span class="pipe-tag">Flux Correction</span>
+            <span class="pipe-tag">Coriolis &amp; Thermal</span>
+            <span class="pipe-tag">Synthetic Turbulence</span>
+          </div>
+        </div>
+
+        <div class="pipe-step">
+          <div class="pipe-num">STAGE 03 · COOLLBM CORE &amp; STUDIO</div>
+          <h4>GPU Execution &amp; Delivery</h4>
+          <p>
+            Powered by the <strong>CoolLBM</strong> CUDA core on Windows &amp; Linux, paired with <strong>LUW Studio</strong> (Qt6/VTK) and VTK/NetCDF output.
+          </p>
+          <div class="pipe-tags">
+            <span class="pipe-tag">CoolLBM Core</span>
+            <span class="pipe-tag">SurfaceIBM</span>
+            <span class="pipe-tag">Vertical Nesting</span>
+            <span class="pipe-tag">LUW Studio</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Run Modes + Real-World Deployment Metrics -->
+      <div class="luw-lower" data-reveal>
+        <div class="panel-light">
+          <div class="block-top" style="margin-bottom: 10px;">
+            <div>
+              <div class="chapter-kicker" style="color: #0284c7; margin-bottom: 4px;">Three Run Modes</div>
+              <h3 class="block-title" style="font-size: 1.36rem;">Operational Forecasting to AI Datasets</h3>
+            </div>
+            <div class="seg-group" id="luwModeTabs">
+              <button type="button" class="seg-btn active" data-mode="nwp">NWP–LBMLES</button>
+              <button type="button" class="seg-btn" data-mode="datagen">Dataset Gen</button>
+              <button type="button" class="seg-btn" data-mode="profile">Profile Research</button>
+            </div>
+          </div>
+          <div class="mode-card" id="luwModePanel" aria-live="polite"></div>
+        </div>
+
+        <div class="scale-grid">
+          <div class="scale-tile">
+            <div class="val">~5 min</div>
+            <div class="city">Guangzhou · 1× A800</div>
+            <div class="detail">4 × 4 km at 5 m resolution (116M cells). ~8 min on 2× RTX 2080 Ti.</div>
+          </div>
+          <div class="scale-tile">
+            <div class="val">~3 hours</div>
+            <div class="city">Shanghai · 8× A100 Node</div>
+            <div class="detail">Full 50 × 50 km megacity footprint at 5 m resolution on one HPC node.</div>
+          </div>
+          <div class="scale-tile">
+            <div class="val">100 × 100 km</div>
+            <div class="city">Beijing Daxing Airport</div>
+            <div class="detail">15 m resolution runway wind-shear mapping: headwind, crosswind &amp; TKE.</div>
+          </div>
+          <div class="scale-tile">
+            <div class="val">30-min Live</div>
+            <div class="city">CMA Operational Support</div>
+            <div class="detail">Automated cycling at National Meteorological Information Centre; deployed at 12th World Games.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Urban LES Head-to-Head Benchmark on 1× GH200 96 GB -->
+      <div class="panel-light luw-bench-panel" data-reveal>
+        <div class="block-top" style="margin-bottom: 6px;">
+          <div>
+            <div class="chapter-kicker" style="color: #059669; margin-bottom: 4px;">Arrhenius HPC · 1× NVIDIA GH200 96 GB</div>
+            <h3 class="block-title" style="font-size: 1.42rem;">Urban LES Speedup vs Peer CFD Solvers</h3>
+          </div>
+          <span class="mode-badge">AIJ Case E · 2.5 m · 1,000 s Physical</span>
+        </div>
+        <div class="chart-host" id="luwBenchChart"></div>
+        <div class="chart-footnote" id="luwBenchFootnote"></div>
+      </div>
+
+      <div style="text-align:center; margin-top: 38px;" data-reveal>
+        <a href="#access" class="btn btn-dark" data-request-product="LatticeUrbanWind">
+          Request LatticeUrbanWind Trial / Collaboration →
+        </a>
       </div>
     </div>
   </section>
@@ -996,8 +998,8 @@
           <button type="button" class="seg-btn" data-col="scp">StreamCenter+</button>
           <button type="button" class="seg-btn" data-col="cb">CoolBox</button>
           <button type="button" class="seg-btn" data-col="cp">CoolPipe</button>
-          <button type="button" class="seg-btn" data-col="luw">LatticeUrbanWind</button>
           <button type="button" class="seg-btn" data-col="lbm">CoolLBM</button>
+          <button type="button" class="seg-btn" data-col="luw">LatticeUrbanWind</button>
         </div>
       </div>
 
@@ -1009,8 +1011,8 @@
               <th data-col-id="scp">StreamCenter+ <span style="color:var(--scp-primary);">ROM &amp; Flow Analysis</span></th>
               <th data-col-id="cb">CoolBox <span style="color:#fb7185;">Cartesian Spectral DNS</span></th>
               <th data-col-id="cp">CoolPipe <span style="color:#fb923c;">Cylindrical Pipe DNS</span></th>
-              <th data-col-id="luw">LatticeUrbanWind <span style="color:var(--luw-primary);">Urban Wind Platform</span></th>
               <th data-col-id="lbm">CoolLBM <span style="color:#a5b4fc;">General LBM Solver</span></th>
+              <th data-col-id="luw">LatticeUrbanWind <span style="color:var(--luw-primary);">Urban Wind Platform</span></th>
             </tr>
           </thead>
           <tbody>
@@ -1019,56 +1021,56 @@
               <td data-col-id="scp">Post-processing, coherent-structure extraction, ROM &amp; mechanism discovery</td>
               <td data-col-id="cb">High-order DNS of wall-bounded, duct, box &amp; periodic turbulence</td>
               <td data-col-id="cp">High-order DNS of straight, rotating &amp; pulsatile circular pipe turbulence</td>
-              <td data-col-id="luw">City-scale, airport &amp; complex-terrain 3D atmospheric-to-microscale wind</td>
               <td data-col-id="lbm">General 3D external/internal CFD, bluff-body wakes, buoyancy &amp; dispersion</td>
+              <td data-col-id="luw">City-scale, airport &amp; complex-terrain 3D atmospheric-to-microscale wind</td>
             </tr>
             <tr>
               <th>Numerical Method</th>
               <td data-col-id="scp">FTLE/FSLE (Euler–RK6, WENO5), td/fdSPOD, DMD, mPOD, KPOD, WaveletPOD, TOD, MD, VORT, Liutex, LWHA</td>
               <td data-col-id="cb">8 Fourier–Chebyshev geometries, high-order IMEX/ETD, dynamic CFL &amp; adaptive grids</td>
               <td data-col-id="cp">Pole-regular Gauss–Radau Chebyshev + Fourier (z, θ), helical Stokes basis, IMEX/ETD &amp; zero-diffusion TVD</td>
-              <td data-col-id="luw">Multi-source NWP/ERA5/LiDAR downscaling, ellipsoidal UTM, flux-corrected LBM-LES via CoolLBM</td>
               <td data-col-id="lbm">Esoteric-Pull D3Q19/D3Q27, Smagorinsky LES, log-law wall models, SurfaceIBM, D3Q7/Q19 thermal</td>
+              <td data-col-id="luw">Multi-source NWP/ERA5/LiDAR downscaling, ellipsoidal UTM, flux-corrected LBM-LES via CoolLBM</td>
             </tr>
             <tr>
               <th>Fluid &amp; Physics</th>
               <td data-col-id="scp">Any 2D/3D unsteady velocity, pressure, vorticity or scalar dataset</td>
               <td data-col-id="cb">Newtonian, Carreau, Herschel–Bulkley, Oldroyd-B, LPTT, EPTT &amp; FENE-P (High-Wi capability)</td>
               <td data-col-id="cp">Newtonian, Carreau, Herschel–Bulkley, Power-Law, Oldroyd-B, LPTT, EPTT &amp; FENE-P (Virk MDR &amp; rotation)</td>
-              <td data-col-id="luw">Urban buildings, topography, Coriolis, thermal stratification, synthetic turbulence, tracers</td>
               <td data-col-id="lbm">Isothermal &amp; Boussinesq buoyancy, watertight STL geometries, Euler–RK6 passive particles</td>
+              <td data-col-id="luw">Urban buildings, topography, Coriolis, thermal stratification, synthetic turbulence, tracers</td>
             </tr>
             <tr>
               <th>Precision &amp; Compute</th>
               <td data-col-id="scp">FP64/FP32 multicore CPU + native CUDA (Turing → Blackwell) + cuDNN</td>
               <td data-col-id="cb">FP64 &amp; FP32 CPU/CUDA, cuFFTMp + NVSHMEM, NVIDIA cuDSS direct duct solver</td>
               <td data-col-id="cp">Full FP64 OpenMP CPU &amp; native single/multi-GPU CUDA with cuFFT acceleration</td>
-              <td data-col-id="luw">Pure C++20 native pipeline + CUDA GPU acceleration via CoolLBM</td>
               <td data-col-id="lbm">Native CUDA C++ + runtime JIT; FP32 &amp; compact FP16C (2.25× speed, 32% less VRAM)</td>
+              <td data-col-id="luw">Pure C++20 native pipeline + CUDA GPU acceleration via CoolLBM</td>
             </tr>
             <tr>
               <th>Parallel Scaling</th>
               <td data-col-id="scp">Multicore CPU, multi-GPU &amp; multi-node MPI (95.2% 32-GPU FSLE efficiency)</td>
               <td data-col-id="cb">Single/multi-GPU wavenumber partitioning &amp; multi-GPU MPI / NVSHMEM</td>
               <td data-col-id="cp">Multicore OpenMP CPU &amp; native single/multi-GPU CUDA (1–4 GPUs per node)</td>
-              <td data-col-id="luw">Multi-GPU single node &amp; multi-node MPI; tested &gt;10 billion cells</td>
               <td data-col-id="lbm">3D Cartesian P2P multi-GPU, multi-node MPI, GPU-resident vertical nesting</td>
+              <td data-col-id="luw">Multi-GPU single node &amp; multi-node MPI; tested &gt;10 billion cells</td>
             </tr>
             <tr>
               <th>Headline Speed</th>
               <td data-col-id="scp"><strong>2.60 ms</strong> 3D 256³ FTLE (4× GH200); <strong>44.5×</strong> vs Aquila-LCS GPU</td>
               <td data-col-id="cb"><strong>&gt;1M steps/GPU-hr</strong>; <strong>350.8 step/s</strong> (256³ FP64, 4× GH200); 12×–347× peers</td>
               <td data-col-id="cp" id="compareCpSpeed"><strong>565 step/s</strong> (128×96×32) · <strong>250 step/s</strong> (192×128×40, 1× GH200 FP64) · <strong>69.7%</strong> MDR</td>
-              <td data-col-id="luw"><strong>14.3×</strong> STAR-CCM+ LES (1× GH200); <strong>~5 min</strong> Guangzhou (116M, 1× A800)</td>
               <td data-col-id="lbm"><strong>37,800 MLUPS</strong> (1× GH200 FP16C) · <strong>12,000 step/s</strong> (128³) · <strong>282 step/s</strong> (512³)</td>
+              <td data-col-id="luw"><strong>14.3×</strong> STAR-CCM+ LES (1× GH200); <strong>~5 min</strong> Guangzhou (116M, 1× A800)</td>
             </tr>
             <tr>
               <th>Interface &amp; I/O</th>
               <td data-col-id="scp">Qt6/VTK/OSPRay GUI, StreamCodex AI, CLI; VTK, Nek5000/NekRS, OpenFOAM, EnSight, Tecplot</td>
               <td data-col-id="cb">Unified CLI, optional Qt6 workbench, agent-ready workflow; VTK &amp; reproducible checkpoints</td>
               <td data-col-id="cp">Unified CLI, online radial statistics &amp; budgets, cylindrical/3D VTK &amp; checkpoints</td>
-              <td data-col-id="luw">LUW Studio Qt6/VTK GUI + native CLI; NetCDF, Shapefile, DEM, STL, VTK</td>
               <td data-col-id="lbm">Standalone C++ API &amp; CLI; STL, VTK/VTKHDF, NetCDF, GPU online statistics &amp; probes</td>
+              <td data-col-id="luw">LUW Studio Qt6/VTK GUI + native CLI; NetCDF, Shapefile, DEM, STL, VTK</td>
             </tr>
           </tbody>
         </table>
@@ -1180,8 +1182,8 @@
               <label class="access-check"><input type="checkbox" value="StreamCenter+" checked /> StreamCenter+</label>
               <label class="access-check"><input type="checkbox" value="CoolBox" /> CoolBox</label>
               <label class="access-check"><input type="checkbox" value="CoolPipe" /> CoolPipe</label>
-              <label class="access-check"><input type="checkbox" value="LatticeUrbanWind" /> LatticeUrbanWind</label>
               <label class="access-check"><input type="checkbox" value="CoolLBM" /> CoolLBM</label>
+              <label class="access-check"><input type="checkbox" value="LatticeUrbanWind" /> LatticeUrbanWind</label>
             </div>
           </div>
 
@@ -1235,7 +1237,7 @@
   <footer class="footer">
     <div class="container footer-inner">
       <div>© 2026 <strong>Huanxia's Fluids Software</strong> · Developed by Huanxia Wei, The University of Manchester.</div>
-      <div style="font-family:var(--font-mono);font-size:0.76rem;">StreamCenter+ · CoolBox · CoolPipe · LatticeUrbanWind · CoolLBM</div>
+      <div style="font-family:var(--font-mono);font-size:0.76rem;">StreamCenter+ · CoolBox · CoolPipe · CoolLBM · LatticeUrbanWind</div>
     </div>
   </footer>
 

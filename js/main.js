@@ -76,8 +76,8 @@
   const navDropdownTrigger = document.getElementById('softwareDropdownTrigger');
   const navDropItems = Array.from(document.querySelectorAll('.nav-drop-item[data-section]'));
   const topNavLinks = Array.from(document.querySelectorAll('.nav-links > a[data-section]'));
-  const softwareIds = new Set(['streamcenter', 'coolbox', 'coolpipe', 'latticeurbanwind', 'coollbm']);
-  const allTrackedIds = ['streamcenter', 'coolbox', 'latticeurbanwind', 'coollbm', 'compare', 'access'];
+  const softwareIds = new Set(['streamcenter', 'coolbox', 'coolpipe', 'coollbm', 'latticeurbanwind']);
+  const allTrackedIds = ['streamcenter', 'coolbox', 'coollbm', 'latticeurbanwind', 'compare', 'access'];
   const trackedSections = allTrackedIds
     .map((id) => document.getElementById(id))
     .filter(Boolean);
@@ -1503,15 +1503,15 @@
     activeLuwMode = mode;
     luwModePanel.innerHTML = `
       <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;flex-wrap:wrap;">
-        <h4 style="margin:0;font-family:var(--font-display);font-size:1.12rem;color:#fff;">${m.title}</h4>
+        <h4 class="mode-title">${m.title}</h4>
         <span class="mode-badge">${m.badge}</span>
       </div>
-      <p style="margin:0;font-size:0.88rem;color:#94a3b8;">${m.desc}</p>
+      <p class="mode-desc">${m.desc}</p>
       <div class="mode-chain">
-        ${m.chain.map((step, i) => `<span class="mode-chip">${step}</span>${i < m.chain.length - 1 ? '<span style="color:#475569;">→</span>' : ''}`).join('')}
+        ${m.chain.map((step, i) => `<span class="mode-chip">${step}</span>${i < m.chain.length - 1 ? '<span class="mode-arrow">→</span>' : ''}`).join('')}
       </div>
       <ul class="feature-checklist" style="margin-top:10px;">
-        ${m.highlights.map((h) => `<li><span class="check-dot" style="background:rgba(16,185,129,0.18);color:#34d399;">✓</span><span>${h}</span></li>`).join('')}
+        ${m.highlights.map((h) => `<li><span class="check-dot" style="background:rgba(5,150,105,0.12);color:#059669;">✓</span><span>${h}</span></li>`).join('')}
       </ul>
     `;
   }
@@ -1545,8 +1545,8 @@
         pct: 100,
         valueText: '0.69 h',
         inside: '14.3× STAR',
-        gradient: 'linear-gradient(90deg, #059669, #10b981, #38bdf8)',
-        valColor: '#6ee7b7',
+        gradient: 'linear-gradient(90deg, #059669, #10b981, #0ea5e9)',
+        valColor: '#047857',
       },
       {
         label: 'STAR-CCM+ LES (1× GH200)',
@@ -1597,27 +1597,28 @@
           valueText: '37,800 MLUPS',
           inside: '34.8G sust.',
           gradient: 'linear-gradient(90deg, #4f46e5, #6366f1, #f59e0b)',
-          valColor: '#4338ca',
+          valColor: '#c7d2fe',
         },
         {
           label: 'FP16C D3Q19 · 66M Cells',
           pct: 90,
           valueText: '33,900 MLUPS',
           inside: '2.25× FP32',
-          gradient: 'linear-gradient(90deg, #4f46e5, #6366f1)',
-          valColor: '#4f46e5',
+          gradient: 'linear-gradient(90deg, #4f46e5, #818cf8)',
+          valColor: '#a5b4fc',
         },
         {
           label: 'FP16C D3Q27 · 66M Cells',
           pct: 59,
           valueText: '22,350 MLUPS',
-          gradient: 'linear-gradient(90deg, #0ea5e9, #38bdf8)',
+          gradient: 'linear-gradient(90deg, #0284c7, #38bdf8)',
+          valColor: '#7dd3fc',
         },
         {
           label: 'Sphere LES Re=3000 · 27M',
           pct: 47,
           valueText: '17,910 MLUPS',
-          gradient: 'linear-gradient(90deg, #059669, #10b981)',
+          gradient: 'linear-gradient(90deg, #059669, #34d399)',
         },
         {
           label: 'FP32 D3Q19 · 66M Cells',
@@ -1630,8 +1631,8 @@
           pct: 34,
           valueText: '12,800 MLUPS',
           inside: '1.88× RT',
-          gradient: 'linear-gradient(90deg, #d97706, #f59e0b)',
-          valColor: '#b45309',
+          gradient: 'linear-gradient(90deg, #d97706, #fbbf24)',
+          valColor: '#fcd34d',
         },
       ],
     },
@@ -1645,15 +1646,15 @@
           valueText: '12,000 step/s',
           inside: '0.08 ms',
           gradient: 'linear-gradient(90deg, #4f46e5, #6366f1, #f59e0b)',
-          valColor: '#4338ca',
+          valColor: '#c7d2fe',
         },
         {
           label: '256³ Grid (16.8M Cells)',
           pct: 79,
           valueText: '1,900 step/s',
           inside: '0.53 ms',
-          gradient: 'linear-gradient(90deg, #4f46e5, #6366f1)',
-          valColor: '#4f46e5',
+          gradient: 'linear-gradient(90deg, #4f46e5, #818cf8)',
+          valColor: '#a5b4fc',
         },
         {
           label: '400³ Grid (64.0M Cells)',
@@ -1661,28 +1662,29 @@
           valueText: '530 step/s',
           inside: '1.89 ms',
           gradient: 'linear-gradient(90deg, #0284c7, #38bdf8)',
+          valColor: '#7dd3fc',
         },
         {
           label: '512³ Grid (134M Cells)',
           pct: 51,
           valueText: '282 step/s',
           inside: '3.55 ms',
-          gradient: 'linear-gradient(90deg, #059669, #10b981)',
+          gradient: 'linear-gradient(90deg, #059669, #34d399)',
         },
         {
           label: '640³ Grid (262M Cells)',
           pct: 40,
           valueText: '133 step/s',
           inside: '7.53 ms',
-          gradient: 'linear-gradient(90deg, #6366f1, #818cf8)',
+          gradient: 'linear-gradient(90deg, #6366f1, #a5b4fc)',
         },
         {
           label: '3-Lvl Nested IBM (85.5M)',
           pct: 28,
           valueText: '58.8 step/s',
           inside: '17.0 ms',
-          gradient: 'linear-gradient(90deg, #d97706, #f59e0b)',
-          valColor: '#b45309',
+          gradient: 'linear-gradient(90deg, #d97706, #fbbf24)',
+          valColor: '#fcd34d',
         },
       ],
     },
@@ -1695,8 +1697,8 @@
           pct: 99.9,
           valueText: 'Cd = 0.6643',
           inside: '0.10% Δ',
-          gradient: 'linear-gradient(90deg, #059669, #10b981)',
-          valColor: '#047857',
+          gradient: 'linear-gradient(90deg, #059669, #34d399)',
+          valColor: '#6ee7b7',
         },
         {
           label: 'Re = 300 Drag (223M Grid)',
@@ -1704,14 +1706,15 @@
           valueText: 'Cd = 0.6703',
           inside: '0.11% Δ',
           gradient: 'linear-gradient(90deg, #059669, #34d399)',
-          valColor: '#047857',
+          valColor: '#6ee7b7',
         },
         {
           label: 'Re = 1000 Drag (Unbounded)',
           pct: 99.7,
           valueText: 'Cd = 0.4650',
           inside: '0.24% Δ',
-          gradient: 'linear-gradient(90deg, #4f46e5, #6366f1)',
+          gradient: 'linear-gradient(90deg, #4f46e5, #818cf8)',
+          valColor: '#a5b4fc',
         },
         {
           label: 'Re = 50 Drag (Unbounded)',
@@ -1719,14 +1722,15 @@
           valueText: 'Cd = 1.5761',
           inside: '0.44% Δ',
           gradient: 'linear-gradient(90deg, #4f46e5, #818cf8)',
+          valColor: '#a5b4fc',
         },
         {
           label: 'Re = 3000 LES Pressure',
           pct: 99.3,
           valueText: 'dP/dz = 0.0131',
           inside: '+0.69% Δ',
-          gradient: 'linear-gradient(90deg, #d97706, #f59e0b)',
-          valColor: '#b45309',
+          gradient: 'linear-gradient(90deg, #d97706, #fbbf24)',
+          valColor: '#fcd34d',
         },
       ],
     },
