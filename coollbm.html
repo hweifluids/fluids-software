@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=20261209d" />
+  <link rel="stylesheet" href="css/styles.css?v=20261209f" />
 </head>
 <body data-page="coollbm">
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -240,7 +240,7 @@
           <div class="ui-showcase-stage" data-reveal>
             <div class="ui-stage-viewport" id="lbmUiViewport" role="button" tabindex="0" aria-label="Expand CoolLBM Desktop screenshot">
               <span class="zoom-hint">Expand ⤢</span>
-              <img id="lbmUiHeroImg" src="assets/images/coollbm-ui-01-workbench.webp?v=20261209d" alt="CoolLBM Desktop light-theme four-zone engineering workbench showing 25-degree Ahmed body wake velocity and streamlines" />
+              <img id="lbmUiHeroImg" src="assets/images/coollbm-ui-01-workbench.webp?v=20261209f" alt="CoolLBM Desktop light-theme four-zone engineering workbench showing 25-degree Ahmed body wake velocity and streamlines" />
             </div>
             <div class="ui-stage-bar">
               <div class="ui-stage-copy">
@@ -251,11 +251,17 @@
               <div class="ui-stage-nav">
                 <button type="button" class="ui-nav-btn" id="lbmUiPrevBtn" aria-label="Previous view">← Prev</button>
                 <button type="button" class="ui-nav-btn" id="lbmUiNextBtn" aria-label="Next view">Next →</button>
+                <button type="button" class="ui-nav-btn ui-toggle-btn" id="lbmUiToggleBtn" aria-expanded="false" aria-controls="lbmUiGridWrap">
+                  <span id="lbmUiToggleLabel">Browse All 12 Views</span>
+                  <svg class="ui-toggle-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9" />
+                  </svg>
+                </button>
               </div>
             </div>
           </div>
 
-          <div class="ui-thumb-collapse" id="lbmUiGridWrap">
+          <div class="ui-thumb-collapse is-collapsed" id="lbmUiGridWrap" aria-hidden="true">
             <div class="ui-thumb-grid" id="lbmUiGrid"></div>
           </div>
         </div>
@@ -338,6 +344,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/main.js?v=20261209d"></script>
+  <script src="js/main.js?v=20261209f"></script>
 </body>
 </html>

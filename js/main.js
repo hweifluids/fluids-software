@@ -1885,16 +1885,59 @@
   const lbmUiViewport = document.getElementById('lbmUiViewport');
   const lbmUiPrevBtn = document.getElementById('lbmUiPrevBtn');
   const lbmUiNextBtn = document.getElementById('lbmUiNextBtn');
+  const lbmUiToggleBtn = document.getElementById('lbmUiToggleBtn');
+  const lbmUiToggleLabel = document.getElementById('lbmUiToggleLabel');
   const lbmUiFilters = document.querySelectorAll('#lbmUiFilters .seg-btn');
   const lbmUiStageBar = document.querySelector('#coollbm-desktop .ui-stage-bar');
 
   if (lbmUiGrid && lbmUiHeroImg) {
     let activeUiCat = 'all';
     let activeUiId = '01';
+    let isUiDrawerOpen = false;
     let uiWrapTimer = null;
 
     function getFilteredUiItems(cat = activeUiCat) {
       return cat === 'all' ? LBM_UI_VIEWS : LBM_UI_VIEWS.filter((v) => v.cat === cat);
+    }
+
+    function updateUiToggleLabel() {
+      if (!lbmUiToggleBtn) return;
+      const count = getFilteredUiItems().length;
+      lbmUiToggleBtn.setAttribute('aria-expanded', String(isUiDrawerOpen));
+      if (lbmUiToggleLabel) {
+        lbmUiToggleLabel.textContent = isUiDrawerOpen
+          ? 'Hide Thumbnails'
+          : activeUiCat === 'all'
+            ? `Browse All ${count} Views`
+            : `Browse ${count} Views`;
+      }
+    }
+
+    function setUiDrawerOpen(open) {
+      if (!lbmUiGridWrap) return;
+      if (open === isUiDrawerOpen) return;
+      isUiDrawerOpen = open;
+      clearTimeout(uiWrapTimer);
+
+      if (open) {
+        lbmUiGridWrap.classList.remove('is-collapsed');
+        lbmUiGridWrap.setAttribute('aria-hidden', 'false');
+        lbmUiGridWrap.style.height = '0px';
+        void lbmUiGridWrap.offsetHeight;
+        const targetH = Math.ceil(lbmUiGrid.offsetHeight);
+        lbmUiGridWrap.style.height = `${targetH}px`;
+        uiWrapTimer = setTimeout(() => {
+          lbmUiGridWrap.style.height = 'auto';
+        }, 380);
+      } else {
+        const curH = Math.ceil(lbmUiGridWrap.getBoundingClientRect().height);
+        lbmUiGridWrap.style.height = `${curH}px`;
+        void lbmUiGridWrap.offsetHeight;
+        lbmUiGridWrap.classList.add('is-collapsed');
+        lbmUiGridWrap.setAttribute('aria-hidden', 'true');
+        lbmUiGridWrap.style.height = '0px';
+      }
+      updateUiToggleLabel();
     }
 
     function selectLbmUiView(viewId, smoothSwap = true) {
@@ -1930,14 +1973,14 @@
     }
 
     function renderLbmUiGrid(cat = 'all', animate = false) {
-      const prevH = animate && lbmUiGridWrap ? Math.round(lbmUiGridWrap.getBoundingClientRect().height) : 0;
+      const prevH = animate && isUiDrawerOpen && lbmUiGridWrap ? Math.round(lbmUiGridWrap.getBoundingClientRect().height) : 0;
       activeUiCat = cat;
       const items = getFilteredUiItems(cat);
       if (!items.some((v) => v.id === activeUiId)) {
         activeUiId = items[0]?.id || '01';
       }
 
-      if (animate && lbmUiGridWrap && prevH > 0) {
+      if (animate && isUiDrawerOpen && lbmUiGridWrap && prevH > 0) {
         clearTimeout(uiWrapTimer);
         lbmUiGridWrap.style.height = `${prevH}px`;
       }
@@ -1945,7 +1988,7 @@
       lbmUiGrid.innerHTML = items
         .map(
           (v, idx) => `
-          <button type="button" class="ui-thumb-card ${v.id === activeUiId ? 'active' : ''}${animate ? ' tile-enter' : ''}"${animate ? ` style="animation-delay:${Math.min(idx * 18, 160)}ms;"` : ''} data-view-id="${v.id}" aria-pressed="${v.id === activeUiId}">
+          <button type="button" class="ui-thumb-card ${v.id === activeUiId ? 'active' : ''}${animate && isUiDrawerOpen ? ' tile-enter' : ''}"${animate && isUiDrawerOpen ? ` style="animation-delay:${Math.min(idx * 18, 160)}ms;"` : ''} data-view-id="${v.id}" aria-pressed="${v.id === activeUiId}">
             <div class="ui-thumb-img-wrap">
               <img src="${v.src}" alt="CoolLBM Desktop ${v.title}" loading="lazy" />
             </div>
@@ -1964,15 +2007,21 @@
       });
 
       selectLbmUiView(activeUiId, animate);
+      updateUiToggleLabel();
 
-      if (animate && lbmUiGridWrap && prevH > 0) {
+      if (!lbmUiGridWrap) return;
+      if (!isUiDrawerOpen) {
+        lbmUiGridWrap.classList.add('is-collapsed');
+        lbmUiGridWrap.setAttribute('aria-hidden', 'true');
+        lbmUiGridWrap.style.height = '0px';
+      } else if (animate && prevH > 0) {
         const targetH = Math.ceil(lbmUiGrid.offsetHeight);
         void lbmUiGridWrap.offsetHeight;
         lbmUiGridWrap.style.height = `${targetH}px`;
         uiWrapTimer = setTimeout(() => {
           lbmUiGridWrap.style.height = 'auto';
         }, 380);
-      } else if (lbmUiGridWrap) {
+      } else {
         lbmUiGridWrap.style.height = 'auto';
       }
     }
@@ -1985,6 +2034,10 @@
         renderLbmUiGrid(btn.dataset.cat, true);
       });
     });
+
+    if (lbmUiToggleBtn) {
+      lbmUiToggleBtn.addEventListener('click', () => setUiDrawerOpen(!isUiDrawerOpen));
+    }
 
     function stepLbmUi(delta) {
       const items = getFilteredUiItems();

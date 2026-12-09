@@ -1169,6 +1169,7 @@ button {
 
 .solver-grid-collapse {
   overflow: hidden;
+  margin-top: -6px;
   transition: height 0.34s var(--ease-out-expo);
   will-change: height;
 }
@@ -1178,6 +1179,7 @@ button {
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 12px;
   align-content: start;
+  padding: 6px 2px 4px;
 }
 
 @keyframes solverTileFadeIn {
@@ -2290,7 +2292,7 @@ button {
   border: 1px solid rgba(129, 140, 248, 0.34);
   background: rgba(12, 18, 36, 0.92);
   box-shadow: 0 28px 70px -24px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(255, 255, 255, 0.04);
-  margin-bottom: 18px;
+  margin-bottom: 0;
 }
 
 .ui-stage-viewport {
@@ -2363,12 +2365,16 @@ button {
 
 .ui-stage-nav {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 9px;
   flex-shrink: 0;
 }
 
 .ui-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   padding: 9px 15px;
   border-radius: var(--radius-pill);
   border: 1px solid rgba(129, 140, 248, 0.35);
@@ -2388,17 +2394,48 @@ button {
   transform: translateY(-1px);
 }
 
+.ui-toggle-btn {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.28), rgba(56, 189, 248, 0.22));
+  border-color: rgba(165, 180, 252, 0.52);
+  color: #ffffff;
+}
+
+.ui-toggle-btn[aria-expanded="true"] {
+  background: rgba(129, 140, 248, 0.34);
+  border-color: rgba(199, 210, 254, 0.75);
+}
+
+.ui-toggle-chevron {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.28s var(--ease-out-expo);
+  flex-shrink: 0;
+}
+
+.ui-toggle-btn[aria-expanded="true"] .ui-toggle-chevron {
+  transform: rotate(180deg);
+}
+
 .ui-thumb-collapse {
   overflow: hidden;
-  transition: height 0.34s var(--ease-out-expo);
-  will-change: height;
+  transition: height 0.36s var(--ease-out-expo), opacity 0.26s ease, margin-top 0.34s var(--ease-out-expo);
+  will-change: height, opacity;
+  margin-top: 14px;
+  opacity: 1;
+}
+
+.ui-thumb-collapse.is-collapsed {
+  height: 0;
+  margin-top: 0;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .ui-thumb-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 14px;
-  padding: 4px 2px 2px;
+  padding: 8px 4px 6px;
 }
 
 .ui-thumb-card {
