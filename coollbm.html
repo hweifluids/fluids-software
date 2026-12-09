@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=20261209f" />
+  <link rel="stylesheet" href="css/styles.css?v=20261210a" />
 </head>
 <body data-page="coollbm">
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -163,19 +163,19 @@
               <div class="gallery-slide active"
                    data-title="CoolLBM — 3D Asymmetric Hairpin Vortex Street (Re = 300)"
                    data-caption="<strong>3D Hairpin Vortex Shedding (Re = 300):</strong> SurfaceIBM resolves periodic 3D counter-rotating hairpin arches colored by streamwise vorticity around an immersed STL sphere.">
-                <img src="assets/images/coollbm-sphere-hairpin-3d.png?v=20261209a" alt="CoolLBM 3D periodic hairpin vortex street behind a metallic sphere colored by streamwise vorticity" />
+                <video class="gallery-video" src="assets/videos/coollbm-sphere-hairpin-3d.mp4?v=20261210a" poster="assets/images/coollbm-sphere-hairpin-3d.png?v=20261209a" autoplay loop muted playsinline preload="auto" aria-label="CoolLBM 3D periodic hairpin vortex street behind a metallic sphere colored by streamwise vorticity"></video>
               </div>
 
               <div class="gallery-slide"
                    data-title="CoolLBM — 3D Rising Thermal Buoyancy Plume (D3Q19 + D3Q7)"
                    data-caption="<strong>3D Thermal Buoyancy Plume:</strong> Coupled D3Q19 momentum and D3Q7 scalar Boussinesq LBM resolving 3D toroidal mushroom roll-up, cutaway core convection, and entrainment streamlines.">
-                <img src="assets/images/coollbm-thermal-plume-3d.png?v=20261209a" alt="CoolLBM 3D rising thermal buoyancy mushroom plume cutaway with molten thermal shells and entrainment streamlines" />
+                <video class="gallery-video" src="assets/videos/coollbm-thermal-plume-3d.mp4?v=20261210a" poster="assets/images/coollbm-thermal-plume-3d.png?v=20261209a" autoplay loop muted playsinline preload="metadata" aria-label="CoolLBM 3D rising thermal buoyancy mushroom plume cutaway with molten thermal shells and entrainment streamlines"></video>
               </div>
 
               <div class="gallery-slide"
                    data-title="CoolLBM — 3D Turbulent Sphere Wake LES (Re = 3,000)"
                    data-caption="<strong>3D Sphere Wake LES (Re = 3,000):</strong> SurfaceIBM + Smagorinsky–Lilly LES in compact FP16C capturing 3D separated shear-layer roll-up, vortex rings, and turbulent wake streamlines.">
-                <img src="assets/images/coollbm-sphere-les-3d.png?v=20261209a" alt="CoolLBM 3D turbulent sphere wake LES with metallic sphere, glowing Q-criterion vortices, and wake streamlines" />
+                <video class="gallery-video" src="assets/videos/coollbm-sphere-les-3d.mp4?v=20261210a" poster="assets/images/coollbm-sphere-les-3d.png?v=20261209a" autoplay loop muted playsinline preload="metadata" aria-label="CoolLBM 3D turbulent sphere wake LES with metallic sphere, glowing Q-criterion vortices, and wake streamlines"></video>
               </div>
             </div>
 
@@ -332,6 +332,7 @@
     <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
     <div class="lightbox-card">
       <img id="lightboxImg" src="" alt="" />
+      <video id="lightboxVideo" autoplay loop muted playsinline controls hidden></video>
       <div class="lightbox-meta">
         <div>
           <strong id="lightboxTitle" style="display:block;color:#fff;font-family:var(--font-display);"></strong>
@@ -344,6 +345,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/main.js?v=20261209f"></script>
+  <script src="js/main.js?v=20261210a"></script>
 </body>
 </html>

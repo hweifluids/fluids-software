@@ -259,18 +259,48 @@
   counters.forEach((el) => counterObserver.observe(el));
 
   /* ------------------------------------------------------------------------
-     4. Visual Abstract Gallery Switchers + Lightbox + Constant Caption Height
+     4. Visual Abstract Gallery Switchers + Lightbox (Image & Video)
      ------------------------------------------------------------------------ */
   const lightbox = document.getElementById('lightbox');
   const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxVideo = document.getElementById('lightboxVideo');
   const lightboxTitle = document.getElementById('lightboxTitle');
   const lightboxCaption = document.getElementById('lightboxCaption');
   const lightboxClose = document.getElementById('lightboxClose');
 
-  function openLightbox(src, title, caption) {
-    if (!lightbox || !lightboxImg) return;
-    lightboxImg.src = src;
-    lightboxImg.alt = title || '';
+  function safePlay(vid) {
+    if (!vid || reducedMotion) return;
+    vid.muted = true;
+    const p = vid.play();
+    if (p && typeof p.catch === 'function') p.catch(() => {});
+  }
+
+  function openLightbox(src, title, caption, isVideo = false, poster = '') {
+    if (!lightbox) return;
+    if (isVideo && lightboxVideo) {
+      if (lightboxImg) {
+        lightboxImg.hidden = true;
+        lightboxImg.removeAttribute('src');
+      }
+      lightboxVideo.hidden = false;
+      if (poster) lightboxVideo.poster = poster;
+      else lightboxVideo.removeAttribute('poster');
+      lightboxVideo.src = src;
+      lightboxVideo.muted = true;
+      lightboxVideo.loop = true;
+      lightboxVideo.playsInline = true;
+      lightboxVideo.load();
+      safePlay(lightboxVideo);
+    } else if (lightboxImg) {
+      if (lightboxVideo) {
+        lightboxVideo.pause();
+        lightboxVideo.hidden = true;
+        lightboxVideo.removeAttribute('src');
+      }
+      lightboxImg.hidden = false;
+      lightboxImg.src = src;
+      lightboxImg.alt = title || '';
+    }
     if (lightboxTitle) lightboxTitle.textContent = title || '';
     if (lightboxCaption) lightboxCaption.textContent = caption || '';
     lightbox.classList.add('open');
@@ -280,6 +310,12 @@
   function closeLightbox() {
     if (!lightbox) return;
     lightbox.classList.remove('open');
+    if (lightboxVideo) {
+      lightboxVideo.pause();
+      lightboxVideo.hidden = true;
+      lightboxVideo.removeAttribute('src');
+      lightboxVideo.load();
+    }
     document.body.style.overflow = '';
   }
 
@@ -293,16 +329,51 @@
     if (e.key === 'Escape' && lightbox?.classList.contains('open')) closeLightbox();
   });
 
+  const stageVisibility = new WeakMap();
+  const mediaObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        const el = entry.target;
+        if (el.classList.contains('gallery-stage')) {
+          stageVisibility.set(el, entry.isIntersecting);
+          const slides = el.querySelectorAll('.gallery-slide');
+          slides.forEach((s) => {
+            const v = s.querySelector('video');
+            if (!v) return;
+            if (entry.isIntersecting && s.classList.contains('active')) safePlay(v);
+            else v.pause();
+          });
+        } else {
+          const v = el.querySelector('video');
+          if (!v) return;
+          if (entry.isIntersecting) safePlay(v);
+          else v.pause();
+        }
+      });
+    },
+    { threshold: 0.1 }
+  );
+
   document.querySelectorAll('.gallery-stage').forEach((stage) => {
     const slides = Array.from(stage.querySelectorAll('.gallery-slide'));
     const tabs = Array.from(stage.querySelectorAll('.gallery-tab'));
     const captionBar = stage.querySelector('.gallery-caption-bar');
     const captionEl = stage.querySelector('.gallery-caption-text');
     let currentIdx = 0;
+    stageVisibility.set(stage, true);
 
     function activate(idx) {
       currentIdx = idx;
-      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      const isVisible = stageVisibility.get(stage) !== false;
+      slides.forEach((s, i) => {
+        const active = i === idx;
+        s.classList.toggle('active', active);
+        const v = s.querySelector('video');
+        if (v) {
+          if (active && isVisible) safePlay(v);
+          else v.pause();
+        }
+      });
       tabs.forEach((t, i) => {
         t.classList.toggle('active', i === idx);
         t.setAttribute('aria-selected', String(i === idx));
@@ -317,16 +388,29 @@
     });
 
     slides.forEach((slide) => {
+      const vid = slide.querySelector('video');
       const img = slide.querySelector('img');
-      if (!img) return;
-      img.addEventListener('click', () => {
-        openLightbox(
-          img.src,
-          slide.dataset.title || img.alt,
-          (slide.dataset.caption || '').replace(/<[^>]+>/g, '')
-        );
-      });
+      const cleanCap = (slide.dataset.caption || '').replace(/<[^>]+>/g, '');
+      if (vid) {
+        vid.addEventListener('click', () => {
+          openLightbox(
+            vid.currentSrc || vid.getAttribute('src'),
+            slide.dataset.title || vid.getAttribute('aria-label') || '',
+            cleanCap,
+            true,
+            vid.getAttribute('poster') || ''
+          );
+        });
+      } else if (img) {
+        img.addEventListener('click', () => {
+          openLightbox(img.src, slide.dataset.title || img.alt, cleanCap, false);
+        });
+      }
     });
+
+    if (stage.querySelector('video')) {
+      mediaObserver.observe(stage);
+    }
 
     activate(0);
     if (captionBar && captionEl) {
@@ -348,14 +432,22 @@
 
   /* Click-to-zoom lightbox support for standalone side-by-side visual cards */
   document.querySelectorAll('[data-lightbox-card]').forEach((card) => {
+    const vid = card.querySelector('video');
     const img = card.querySelector('img');
-    if (!img) return;
+    if (!vid && !img) return;
+    if (vid) mediaObserver.observe(card);
     const trigger = () => {
-      openLightbox(
-        img.src,
-        card.dataset.title || img.alt,
-        card.dataset.caption || ''
-      );
+      if (vid) {
+        openLightbox(
+          vid.currentSrc || vid.getAttribute('src'),
+          card.dataset.title || vid.getAttribute('aria-label') || '',
+          card.dataset.caption || '',
+          true,
+          vid.getAttribute('poster') || ''
+        );
+      } else if (img) {
+        openLightbox(img.src, card.dataset.title || img.alt, card.dataset.caption || '', false);
+      }
     };
     card.addEventListener('click', trigger);
     card.addEventListener('keydown', (e) => {

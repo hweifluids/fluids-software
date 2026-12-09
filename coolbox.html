@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=20261209f" />
+  <link rel="stylesheet" href="css/styles.css?v=20261210a" />
 </head>
 <body data-page="coolbox">
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -153,13 +153,13 @@
               <div class="gallery-slide active"
                    data-title="CoolBox — 3D Viscoelastic FENE-P Channel DNS (3D Cutaway)"
                    data-caption="<strong>Viscoelastic FENE-P Cutaway:</strong> Inclined near-wall polymer stretching sheets cradling elongated streamwise core velocity streaks at Re<sub>τ</sub> = 125, We<sub>τ</sub> = 37.5.">
-                <img src="assets/images/coolbox-viscoelastic-3d.png?v=20261209f" alt="CoolBox 3D cutaway viscoelastic FENE-P channel showing polymer stretching sheets and core streaks" />
+                <video class="gallery-video" src="assets/videos/coolbox-viscoelastic-3d.mp4?v=20261210a" poster="assets/images/coolbox-viscoelastic-3d.png?v=20261209f" autoplay loop muted playsinline preload="auto" aria-label="CoolBox 3D cutaway viscoelastic FENE-P channel showing polymer stretching sheets and core streaks"></video>
               </div>
 
               <div class="gallery-slide"
                    data-title="CoolBox — 3D Newtonian Turbulent Channel DNS (Re_b = 4,000)"
                    data-caption="<strong>Newtonian Turbulent Channel DNS:</strong> 3D Q-criterion coherent hairpin vortices colored by streamwise velocity on a 192×205×128 Fourier–Chebyshev–Fourier grid.">
-                <img src="assets/images/coolbox-channel-3d.png?v=20261209f" alt="CoolBox 3D Newtonian turbulent channel DNS Q-criterion vortices inside glass channel" />
+                <video class="gallery-video" src="assets/videos/coolbox-channel-3d.mp4?v=20261210a" poster="assets/images/coolbox-channel-3d.png?v=20261209f" autoplay loop muted playsinline preload="metadata" aria-label="CoolBox 3D Newtonian turbulent channel DNS Q-criterion vortices inside glass channel"></video>
               </div>
 
               <div class="gallery-slide"
@@ -186,7 +186,7 @@
                data-title="CoolBox — 3D Oscillatory Stokes Layer: Newtonian vs. Carreau Vortices"
                data-caption="Fourier–Chebyshev–Fourier DNS of finite Stokes layers contrasting Newtonian coherent swirling-strength (λ_ci) vortex sheets against shear-thinning Carreau flow attenuation.">
             <div class="cb-visual-frame light-bg contain-fit">
-              <img src="assets/images/coolbox-stokes-3d.png" alt="3D swirling-strength vortex sheets comparing Newtonian and shear-thinning Carreau Stokes layers" loading="lazy" />
+              <video src="assets/videos/coolbox-stokes-3d.mp4?v=20261210a" poster="assets/images/coolbox-stokes-3d.png" autoplay loop muted playsinline preload="metadata" aria-label="3D swirling-strength vortex sheets comparing Newtonian and shear-thinning Carreau Stokes layers"></video>
             </div>
             <div class="cb-visual-meta">
               <div class="cb-visual-tag">FCF · Oscillatory Boundary Layer</div>
@@ -347,6 +347,7 @@
     <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
     <div class="lightbox-card">
       <img id="lightboxImg" src="" alt="" />
+      <video id="lightboxVideo" autoplay loop muted playsinline controls hidden></video>
       <div class="lightbox-meta">
         <div>
           <strong id="lightboxTitle" style="display:block;color:#fff;font-family:var(--font-display);"></strong>
@@ -359,6 +360,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/main.js?v=20261209f"></script>
+  <script src="js/main.js?v=20261210a"></script>
 </body>
 </html>

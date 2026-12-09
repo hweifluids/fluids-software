@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=20261209f" />
+  <link rel="stylesheet" href="css/styles.css?v=20261210a" />
 </head>
 <body data-page="coolpipe">
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -153,13 +153,13 @@
               <div class="gallery-slide active"
                    data-title="CoolPipe — 3D Cutaway Viscoelastic Virk MDR Pipe DNS"
                    data-caption="<strong>Viscoelastic Virk MDR Cutaway:</strong> Inclined near-wall polymer stretching sheets cradling elongated streamwise core streaks at 69.7% drag reduction.">
-                <img src="assets/images/coolpipe-mdr-3d.png?v=20261209f" alt="CoolPipe 3D cutaway viscoelastic Virk MDR pipe showing polymer sheets and core streaks" />
+                <video class="gallery-video" src="assets/videos/coolpipe-mdr-3d.mp4?v=20261210a" poster="assets/images/coolpipe-mdr-3d.png?v=20261209f" autoplay loop muted playsinline preload="auto" aria-label="CoolPipe 3D cutaway viscoelastic Virk MDR pipe showing polymer sheets and core streaks"></video>
               </div>
 
               <div class="gallery-slide"
                    data-title="CoolPipe — 3D Newtonian Turbulent Pipe DNS (Re_D = 5,300)"
                    data-caption="<strong>Newtonian Turbulent Pipe DNS:</strong> 3D Q-criterion coherent vortices colored by streamwise velocity on a 256×192×48 pole-regular spectral grid.">
-                <img src="assets/images/coolpipe-newtonian-3d.png?v=20261209f" alt="CoolPipe 3D Newtonian turbulent pipe DNS Q-criterion vortices inside glass cylinder" />
+                <video class="gallery-video" src="assets/videos/coolpipe-newtonian-3d.mp4?v=20261210a" poster="assets/images/coolpipe-newtonian-3d.png?v=20261209f" autoplay loop muted playsinline preload="metadata" aria-label="CoolPipe 3D Newtonian turbulent pipe DNS Q-criterion vortices inside glass cylinder"></video>
               </div>
 
               <div class="gallery-slide"
@@ -306,6 +306,7 @@
     <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
     <div class="lightbox-card">
       <img id="lightboxImg" src="" alt="" />
+      <video id="lightboxVideo" autoplay loop muted playsinline controls hidden></video>
       <div class="lightbox-meta">
         <div>
           <strong id="lightboxTitle" style="display:block;color:#fff;font-family:var(--font-display);"></strong>
@@ -318,6 +319,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/main.js?v=20261209f"></script>
+  <script src="js/main.js?v=20261210a"></script>
 </body>
 </html>

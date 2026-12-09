@@ -999,14 +999,17 @@ button {
   pointer-events: auto;
 }
 
-.gallery-slide img {
+.gallery-slide img,
+.gallery-slide video {
   width: 100%;
   height: 100%;
   object-fit: contain;
   cursor: zoom-in;
+  display: block;
 }
 
-.gallery-slide.cover-fit img {
+.gallery-slide.cover-fit img,
+.gallery-slide.cover-fit video {
   object-fit: cover;
 }
 
@@ -1709,18 +1712,22 @@ button {
   padding: 10px;
 }
 
-.cb-visual-frame img {
+.cb-visual-frame img,
+.cb-visual-frame video {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
   transition: transform 0.55s var(--ease-out-expo);
 }
 
-.cb-visual-frame.contain-fit img {
+.cb-visual-frame.contain-fit img,
+.cb-visual-frame.contain-fit video {
   object-fit: contain;
 }
 
-.cb-visual-card:hover .cb-visual-frame img {
+.cb-visual-card:hover .cb-visual-frame img,
+.cb-visual-card:hover .cb-visual-frame video {
   transform: scale(1.03);
 }
 
@@ -3208,7 +3215,8 @@ button {
   gap: 14px;
 }
 
-.lightbox-card img {
+.lightbox-card img,
+.lightbox-card video {
   max-height: 78vh;
   width: auto;
   max-width: 100%;
@@ -3217,6 +3225,12 @@ button {
   border: 1px solid rgba(255, 255, 255, 0.16);
   background: #080c16;
   margin-inline: auto;
+  display: block;
+}
+
+.lightbox-card img[hidden],
+.lightbox-card video[hidden] {
+  display: none;
 }
 
 .lightbox-meta {
