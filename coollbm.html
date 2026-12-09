@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=20261209a" />
+  <link rel="stylesheet" href="css/styles.css?v=20261209d" />
 </head>
 <body data-page="coollbm">
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -126,7 +126,7 @@
           <div class="chapter-kicker" style="color: #a5b4fc;">01 · General-Purpose GPU Lattice Boltzmann Solver</div>
           <h1 class="chapter-title">CoolLBM</h1>
           <p class="chapter-lead">
-            GPU-resident lattice physics — a standalone 3D LBM/LES/IBM solver and the high-throughput core behind LatticeUrbanWind. Up to <strong>37.8 billion updates per second</strong> on a single NVIDIA GH200.
+            GPU-resident lattice physics paired with the <strong>CoolLBM Desktop</strong> engineering workbench — a standalone 3D LBM/LES/IBM solver delivering up to <strong>37.8 billion updates per second</strong> on a single NVIDIA GH200.
           </p>
         </div>
 
@@ -218,6 +218,48 @@
           </div>
         </div>
 
+        <!-- CoolLBM Desktop Interactive Light-Theme Engineering Workbench Showcase -->
+        <div class="ui-showcase-block" id="coollbm-desktop">
+          <div class="block-top" data-reveal>
+            <div>
+              <div class="chapter-kicker" style="color: #a5b4fc; margin-bottom: 6px;">CoolLBM Desktop · Engineering Workbench</div>
+              <h2 class="block-title">Full-Stack CFD GUI — CAD Setup to HPC Clusters</h2>
+              <p class="ui-showcase-sub">
+                Light-theme four-zone desktop environment showcased on a 25° Ahmed body WMLES with SurfaceIBM and 2-level vertical nesting (1920×1080 OpenGL 4× MSAA).
+              </p>
+            </div>
+            <div class="seg-group" id="lbmUiFilters" role="tablist" aria-label="CoolLBM Desktop UI categories">
+              <button type="button" class="seg-btn active" data-cat="all" style="--seg-accent:#818cf8;--seg-accent-2:#38bdf8;">All (12)</button>
+              <button type="button" class="seg-btn" data-cat="setup" style="--seg-accent:#818cf8;--seg-accent-2:#38bdf8;">Setup &amp; Physics</button>
+              <button type="button" class="seg-btn" data-cat="viz" style="--seg-accent:#818cf8;--seg-accent-2:#38bdf8;">3D Fields &amp; Reports</button>
+              <button type="button" class="seg-btn" data-cat="plots" style="--seg-accent:#818cf8;--seg-accent-2:#38bdf8;">Plots &amp; Spectral</button>
+              <button type="button" class="seg-btn" data-cat="automation" style="--seg-accent:#818cf8;--seg-accent-2:#38bdf8;">Export &amp; HPC</button>
+            </div>
+          </div>
+
+          <div class="ui-showcase-stage" data-reveal>
+            <div class="ui-stage-viewport" id="lbmUiViewport" role="button" tabindex="0" aria-label="Expand CoolLBM Desktop screenshot">
+              <span class="zoom-hint">Expand ⤢</span>
+              <img id="lbmUiHeroImg" src="assets/images/coollbm-ui-01-workbench.webp?v=20261209d" alt="CoolLBM Desktop light-theme four-zone engineering workbench showing 25-degree Ahmed body wake velocity and streamlines" />
+            </div>
+            <div class="ui-stage-bar">
+              <div class="ui-stage-copy">
+                <div class="ui-stage-meta" id="lbmUiHeroMeta">01 / 12 · Setup &amp; Physics</div>
+                <h3 class="ui-stage-title" id="lbmUiHeroTitle">Desktop Workbench Panorama</h3>
+                <p class="ui-stage-desc" id="lbmUiHeroDesc">Four-zone workspace uniting Simulation Tree, property inspector, live 3D Ahmed body wake streamlines, engineering reports, and CPU/RAM/GPU/VRAM/Disk telemetry.</p>
+              </div>
+              <div class="ui-stage-nav">
+                <button type="button" class="ui-nav-btn" id="lbmUiPrevBtn" aria-label="Previous view">← Prev</button>
+                <button type="button" class="ui-nav-btn" id="lbmUiNextBtn" aria-label="Next view">Next →</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="ui-thumb-collapse" id="lbmUiGridWrap">
+            <div class="ui-thumb-grid" id="lbmUiGrid"></div>
+          </div>
+        </div>
+
         <!-- Interactive Throughput, Grid Step/s & Accuracy Chart -->
         <div class="panel-dark" data-reveal style="border-color: rgba(129, 140, 248, 0.24);">
           <div class="block-top" style="margin-bottom: 8px;">
@@ -296,6 +338,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/main.js?v=20261209a"></script>
+  <script src="js/main.js?v=20261209d"></script>
 </body>
 </html>

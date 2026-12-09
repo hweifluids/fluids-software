@@ -193,7 +193,17 @@
   /* ------------------------------------------------------------------------
      3. Scroll-Reveal Choreography & Animated Metric Counters
      ------------------------------------------------------------------------ */
-  const revealEls = document.querySelectorAll('[data-reveal]');
+  const revealEls = Array.from(document.querySelectorAll('[data-reveal]'));
+  function revealVisibleNow() {
+    const vh = window.innerHeight || document.documentElement.clientHeight || 900;
+    revealEls.forEach((el) => {
+      if (el.classList.contains('revealed')) return;
+      const rect = el.getBoundingClientRect();
+      if (rect.top < vh + 40 && rect.bottom > -40) {
+        el.classList.add('revealed');
+      }
+    });
+  }
   const revealObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -203,9 +213,12 @@
         }
       });
     },
-    { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+    { threshold: 0.01, rootMargin: '0px 0px 40px 0px' }
   );
   revealEls.forEach((el) => revealObserver.observe(el));
+  window.addEventListener('scroll', revealVisibleNow, { passive: true });
+  window.addEventListener('resize', revealVisibleNow, { passive: true });
+  revealVisibleNow();
 
   const counters = document.querySelectorAll('[data-count]');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1748,6 +1761,274 @@
     LBM_BENCH,
     'throughput'
   );
+
+  /* ------------------------------------------------------------------------
+     11B. CoolLBM Desktop Interactive Light-Theme Workbench Showcase (12 Views)
+     ------------------------------------------------------------------------ */
+  const LBM_UI_VIEWS = [
+    {
+      id: '01',
+      cat: 'setup',
+      catLabel: 'Setup & Physics',
+      title: 'Desktop Workbench Panorama',
+      shortTitle: 'Workbench Panorama',
+      src: 'assets/images/coollbm-ui-01-workbench.webp?v=20261209d',
+      desc: 'Four-zone workspace uniting Simulation Tree, property inspector, live 3D Ahmed body wake streamlines, engineering reports, and CPU/RAM/GPU/VRAM/Disk telemetry.',
+    },
+    {
+      id: '02',
+      cat: 'setup',
+      catLabel: 'Setup & Physics',
+      title: 'Physics Model Selector',
+      shortTitle: 'Physics Models',
+      src: 'assets/images/coollbm-ui-02-physics-models.webp?v=20261209d',
+      desc: 'Unified continuum configuration for D3Q19/D3Q27 lattices, MRT/TRT/SRT collision, compact FP16C storage, Smagorinsky–Lilly LES, wall models, SurfaceIBM, and 2:1 vertical nesting.',
+    },
+    {
+      id: '03',
+      cat: 'setup',
+      catLabel: 'Setup & Physics',
+      title: 'Geometry, Nesting & Pre-Solve Diagnostics',
+      shortTitle: 'Geometry & Nesting',
+      src: 'assets/images/coollbm-ui-03-geometry-nesting.webp?v=20261209d',
+      desc: '3D domain boundaries, 2-level nesting interface, CAD surface, and probe array paired with real-time grid, timestep, Reynolds, lattice Mach, and per-GPU VRAM estimates.',
+    },
+    {
+      id: '04',
+      cat: 'viz',
+      catLabel: '3D Fields & Reports',
+      title: 'On-the-Fly Pressure Coefficient (Cp)',
+      shortTitle: 'Derived Pressure Cp',
+      src: 'assets/images/coollbm-ui-04-pressure-cp.webp?v=20261209d',
+      desc: 'Built-in aerodynamic field derivation rendering symmetry-plane Pressure Coefficient contours with diverging colormaps directly from saved flow states — no re-run required.',
+    },
+    {
+      id: '05',
+      cat: 'viz',
+      catLabel: '3D Fields & Reports',
+      title: 'Camera-Linked Split Compare View',
+      shortTitle: 'Split Compare View',
+      src: 'assets/images/coollbm-ui-05-split-compare.webp?v=20261209d',
+      desc: 'Synchronized dual 3D viewports contrasting instantaneous wake streamlines (Step 4000) side by side with time-averaged turbulent kinetic energy (TKE).',
+    },
+    {
+      id: '06',
+      cat: 'viz',
+      catLabel: '3D Fields & Reports',
+      title: 'Reports & Custom Field Functions',
+      shortTitle: 'Reports & Field Functions',
+      src: 'assets/images/coollbm-ui-06-reports-field-fn.webp?v=20261209d',
+      desc: 'Live mass-flux, surface-average, and volume-average engineering reports paired with a syntax-checked no-code custom field expression editor.',
+    },
+    {
+      id: '07',
+      cat: 'plots',
+      catLabel: 'Plots & Spectral',
+      title: 'Unsteady Multi-Probe Monitors',
+      shortTitle: 'Probe Monitors',
+      src: 'assets/images/coollbm-ui-07-probe-monitors.webp?v=20261209d',
+      desc: 'Native 2D scientific plotting engine tracking time-resolved velocity histories across slant and wake monitoring probes.',
+    },
+    {
+      id: '08',
+      cat: 'plots',
+      catLabel: 'Plots & Spectral',
+      title: 'Real-Time FFT & Strouhal Spectral Analysis',
+      shortTitle: 'FFT & Strouhal PSD',
+      src: 'assets/images/coollbm-ui-08-spectral-fft.webp?v=20261209d',
+      desc: 'Instant power spectral density (PSD) analysis directly on probe time series, reporting peak shedding frequency, Strouhal number, RMS, and Hann window controls.',
+    },
+    {
+      id: '09',
+      cat: 'plots',
+      catLabel: 'Plots & Spectral',
+      title: '3D Spatial XY Line Profile Sampling',
+      shortTitle: 'Spatial XY Profile',
+      src: 'assets/images/coollbm-ui-09-xy-line-profile.webp?v=20261209d',
+      desc: 'Extract 1D centerline wake-recovery profiles along arbitrary 3D start and end coordinates directly from a 15.5M-cell solution.',
+    },
+    {
+      id: '10',
+      cat: 'automation',
+      catLabel: 'Export & HPC',
+      title: 'Interactive 3D Bounding-Box ROI Export',
+      shortTitle: '3D ROI Export',
+      src: 'assets/images/coollbm-ui-10-roi-export.webp?v=20261209d',
+      desc: 'Live 3D region-of-interest box preview with VTK/CSV export, stride downsampling, field selection, derived vorticity/Q-criterion, and real-time file size estimation.',
+    },
+    {
+      id: '11',
+      cat: 'automation',
+      catLabel: 'Export & HPC',
+      title: 'Parametric Design Manager',
+      shortTitle: 'Design Manager',
+      src: 'assets/images/coollbm-ui-11-design-manager.webp?v=20261209d',
+      desc: 'Multi-point yaw sweep table summarizing residuals, peak speed, Cd/Cl, and kinetic energy alongside live parametric sensitivity curves.',
+    },
+    {
+      id: '12',
+      cat: 'automation',
+      catLabel: 'Export & HPC',
+      title: 'Synced Case Input & HPC Cluster Bundle',
+      shortTitle: 'Case Input & HPC',
+      src: 'assets/images/coollbm-ui-12-case-hpc-export.webp?v=20261209d',
+      desc: 'Bi-directionally synchronized simulation configuration editor paired with one-click Slurm/PBS/MPI cluster job bundling and asset packaging.',
+    },
+  ];
+
+  const lbmUiGrid = document.getElementById('lbmUiGrid');
+  const lbmUiGridWrap = document.getElementById('lbmUiGridWrap');
+  const lbmUiHeroImg = document.getElementById('lbmUiHeroImg');
+  const lbmUiHeroMeta = document.getElementById('lbmUiHeroMeta');
+  const lbmUiHeroTitle = document.getElementById('lbmUiHeroTitle');
+  const lbmUiHeroDesc = document.getElementById('lbmUiHeroDesc');
+  const lbmUiViewport = document.getElementById('lbmUiViewport');
+  const lbmUiPrevBtn = document.getElementById('lbmUiPrevBtn');
+  const lbmUiNextBtn = document.getElementById('lbmUiNextBtn');
+  const lbmUiFilters = document.querySelectorAll('#lbmUiFilters .seg-btn');
+  const lbmUiStageBar = document.querySelector('#coollbm-desktop .ui-stage-bar');
+
+  if (lbmUiGrid && lbmUiHeroImg) {
+    let activeUiCat = 'all';
+    let activeUiId = '01';
+    let uiWrapTimer = null;
+
+    function getFilteredUiItems(cat = activeUiCat) {
+      return cat === 'all' ? LBM_UI_VIEWS : LBM_UI_VIEWS.filter((v) => v.cat === cat);
+    }
+
+    function selectLbmUiView(viewId, smoothSwap = true) {
+      const items = getFilteredUiItems();
+      const view = items.find((v) => v.id === viewId) || LBM_UI_VIEWS.find((v) => v.id === viewId) || items[0];
+      if (!view) return;
+      activeUiId = view.id;
+      const posInList = Math.max(0, items.findIndex((v) => v.id === view.id)) + 1;
+
+      if (smoothSwap && lbmUiHeroImg.getAttribute('src') !== view.src) {
+        lbmUiHeroImg.classList.add('is-swapping');
+        setTimeout(() => {
+          lbmUiHeroImg.src = view.src;
+          lbmUiHeroImg.alt = `CoolLBM Desktop — ${view.title}`;
+          lbmUiHeroImg.classList.remove('is-swapping');
+        }, 90);
+      } else {
+        lbmUiHeroImg.src = view.src;
+        lbmUiHeroImg.alt = `CoolLBM Desktop — ${view.title}`;
+      }
+
+      if (lbmUiHeroMeta) {
+        lbmUiHeroMeta.textContent = `${String(posInList).padStart(2, '0')} / ${String(items.length).padStart(2, '0')} · ${view.catLabel}`;
+      }
+      if (lbmUiHeroTitle) lbmUiHeroTitle.textContent = view.title;
+      if (lbmUiHeroDesc) lbmUiHeroDesc.textContent = view.desc;
+
+      lbmUiGrid.querySelectorAll('.ui-thumb-card').forEach((card) => {
+        const isAct = card.dataset.viewId === view.id;
+        card.classList.toggle('active', isAct);
+        card.setAttribute('aria-pressed', String(isAct));
+      });
+    }
+
+    function renderLbmUiGrid(cat = 'all', animate = false) {
+      const prevH = animate && lbmUiGridWrap ? Math.round(lbmUiGridWrap.getBoundingClientRect().height) : 0;
+      activeUiCat = cat;
+      const items = getFilteredUiItems(cat);
+      if (!items.some((v) => v.id === activeUiId)) {
+        activeUiId = items[0]?.id || '01';
+      }
+
+      if (animate && lbmUiGridWrap && prevH > 0) {
+        clearTimeout(uiWrapTimer);
+        lbmUiGridWrap.style.height = `${prevH}px`;
+      }
+
+      lbmUiGrid.innerHTML = items
+        .map(
+          (v, idx) => `
+          <button type="button" class="ui-thumb-card ${v.id === activeUiId ? 'active' : ''}${animate ? ' tile-enter' : ''}"${animate ? ` style="animation-delay:${Math.min(idx * 18, 160)}ms;"` : ''} data-view-id="${v.id}" aria-pressed="${v.id === activeUiId}">
+            <div class="ui-thumb-img-wrap">
+              <img src="${v.src}" alt="CoolLBM Desktop ${v.title}" loading="lazy" />
+            </div>
+            <div class="ui-thumb-meta">
+              <span class="ui-thumb-idx">${v.id} · ${v.catLabel}</span>
+              <span class="ui-thumb-name">${v.shortTitle}</span>
+            </div>
+          </button>`
+        )
+        .join('');
+
+      lbmUiGrid.querySelectorAll('.ui-thumb-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          selectLbmUiView(card.dataset.viewId, true);
+        });
+      });
+
+      selectLbmUiView(activeUiId, animate);
+
+      if (animate && lbmUiGridWrap && prevH > 0) {
+        const targetH = Math.ceil(lbmUiGrid.offsetHeight);
+        void lbmUiGridWrap.offsetHeight;
+        lbmUiGridWrap.style.height = `${targetH}px`;
+        uiWrapTimer = setTimeout(() => {
+          lbmUiGridWrap.style.height = 'auto';
+        }, 380);
+      } else if (lbmUiGridWrap) {
+        lbmUiGridWrap.style.height = 'auto';
+      }
+    }
+
+    lbmUiFilters.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (btn.dataset.cat === activeUiCat) return;
+        lbmUiFilters.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderLbmUiGrid(btn.dataset.cat, true);
+      });
+    });
+
+    function stepLbmUi(delta) {
+      const items = getFilteredUiItems();
+      if (!items.length) return;
+      const curIdx = Math.max(0, items.findIndex((v) => v.id === activeUiId));
+      const nextIdx = (curIdx + delta + items.length) % items.length;
+      selectLbmUiView(items[nextIdx].id, true);
+    }
+
+    if (lbmUiPrevBtn) lbmUiPrevBtn.addEventListener('click', () => stepLbmUi(-1));
+    if (lbmUiNextBtn) lbmUiNextBtn.addEventListener('click', () => stepLbmUi(1));
+
+    if (lbmUiViewport) {
+      const openActiveUiLightbox = () => {
+        const view = LBM_UI_VIEWS.find((v) => v.id === activeUiId) || LBM_UI_VIEWS[0];
+        openLightbox(view.src, `CoolLBM Desktop — ${view.title}`, view.desc);
+      };
+      lbmUiViewport.addEventListener('click', openActiveUiLightbox);
+      lbmUiViewport.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openActiveUiLightbox();
+        }
+      });
+    }
+
+    renderLbmUiGrid('all', false);
+
+    if (lbmUiStageBar) {
+      registerHeightLock(() => {
+        const savedId = activeUiId;
+        measureMaxHeight(
+          lbmUiStageBar,
+          LBM_UI_VIEWS,
+          (v) => {
+            if (lbmUiHeroMeta) lbmUiHeroMeta.textContent = `${v.id} / 12 · ${v.catLabel}`;
+            if (lbmUiHeroTitle) lbmUiHeroTitle.textContent = v.title;
+            if (lbmUiHeroDesc) lbmUiHeroDesc.textContent = v.desc;
+          },
+          () => selectLbmUiView(savedId, false)
+        );
+      });
+    }
+  }
 
   /* ------------------------------------------------------------------------
      12. Comparison Table Column Spotlight

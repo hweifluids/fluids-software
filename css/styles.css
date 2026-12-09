@@ -2271,6 +2271,209 @@ button {
   line-height: 1.52;
 }
 
+/* CoolLBM Desktop Interactive Light-Theme Engineering Workbench Showcase */
+.ui-showcase-block {
+  margin: 12px 0 42px;
+}
+
+.ui-showcase-sub {
+  margin: 8px 0 0;
+  font-size: 0.92rem;
+  color: var(--text-light-muted);
+  max-width: 68ch;
+  line-height: 1.55;
+}
+
+.ui-showcase-stage {
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  border: 1px solid rgba(129, 140, 248, 0.34);
+  background: rgba(12, 18, 36, 0.92);
+  box-shadow: 0 28px 70px -24px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(255, 255, 255, 0.04);
+  margin-bottom: 18px;
+}
+
+.ui-stage-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #f1f5f9;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.ui-stage-viewport img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: opacity 0.24s ease, transform 0.55s var(--ease-out-expo);
+}
+
+.ui-stage-viewport img.is-swapping {
+  opacity: 0.38;
+}
+
+.ui-stage-viewport:hover img {
+  transform: scale(1.012);
+}
+
+.ui-stage-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 20px 24px;
+  border-top: 1px solid rgba(148, 163, 184, 0.18);
+  background: linear-gradient(180deg, rgba(13, 20, 40, 0.96), rgba(9, 14, 28, 0.98));
+}
+
+.ui-stage-copy {
+  flex: 1 1 520px;
+  min-width: 0;
+}
+
+.ui-stage-meta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: #a5b4fc;
+  margin-bottom: 5px;
+}
+
+.ui-stage-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 5px;
+  letter-spacing: -0.02em;
+}
+
+.ui-stage-desc {
+  font-size: 0.88rem;
+  color: #cbd5e1;
+  margin: 0;
+  line-height: 1.5;
+  max-width: 78ch;
+}
+
+.ui-stage-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  flex-shrink: 0;
+}
+
+.ui-nav-btn {
+  padding: 9px 15px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(129, 140, 248, 0.35);
+  background: rgba(99, 102, 241, 0.14);
+  color: #e0e7ff;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
+  white-space: nowrap;
+}
+
+.ui-nav-btn:hover {
+  background: rgba(99, 102, 241, 0.28);
+  border-color: rgba(165, 180, 252, 0.65);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.ui-thumb-collapse {
+  overflow: hidden;
+  transition: height 0.34s var(--ease-out-expo);
+  will-change: height;
+}
+
+.ui-thumb-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  padding: 4px 2px 2px;
+}
+
+.ui-thumb-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  text-align: left;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background: rgba(14, 21, 42, 0.8);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  color: var(--text-light);
+  transition: transform 0.25s var(--ease-out-expo), border-color 0.22s ease, box-shadow 0.25s ease, background 0.22s ease;
+}
+
+.ui-thumb-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(129, 140, 248, 0.55);
+  background: rgba(20, 30, 58, 0.9);
+}
+
+.ui-thumb-card.active {
+  border-color: #818cf8;
+  background: rgba(30, 41, 78, 0.95);
+  box-shadow: 0 0 0 1px rgba(129, 140, 248, 0.65), 0 16px 34px -18px rgba(99, 102, 241, 0.72);
+}
+
+.ui-thumb-card.tile-enter {
+  animation: solverTileFadeIn 0.28s var(--ease-out-expo) both;
+}
+
+.ui-thumb-img-wrap {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #f1f5f9;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.ui-thumb-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s var(--ease-out-expo);
+}
+
+.ui-thumb-card:hover .ui-thumb-img-wrap img {
+  transform: scale(1.04);
+}
+
+.ui-thumb-meta {
+  padding: 11px 13px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ui-thumb-idx {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #a5b4fc;
+}
+
+.ui-thumb-name {
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #f8fafc;
+  line-height: 1.32;
+}
+
 /* ==========================================================================
    CHAPTER 05: Side-by-Side Comparison Matrix
    ========================================================================== */
@@ -3068,6 +3271,9 @@ button {
   .solver-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+  .ui-thumb-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
   .cb-hero-split,
   .cb-explorer,
   .scp-bottom-grid,
@@ -3103,6 +3309,9 @@ button {
   .pub-grid,
   .cb-visual-strip {
     grid-template-columns: 1fr;
+  }
+  .ui-thumb-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .seg-group {
     border-radius: var(--radius-card);
@@ -3180,6 +3389,19 @@ button {
   }
   .solver-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ui-thumb-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .ui-stage-bar {
+    padding: 16px 16px;
+  }
+  .ui-thumb-meta {
+    padding: 9px 10px 10px;
+  }
+  .ui-thumb-name {
+    font-size: 0.78rem;
   }
   .access-grid {
     padding: 24px 18px;
