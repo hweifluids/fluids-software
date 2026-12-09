@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=20261210b" />
+  <link rel="stylesheet" href="css/styles.css?v=20261210c" />
 </head>
 <body data-page="coollbm">
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -242,8 +242,8 @@
 
               <div class="gallery-slide"
                    data-title="CoolLBM Sliding-LRF — NS62 Six-Speed Thrust & Torque Validation (1000–2200 RPM)"
-                   data-caption="<strong>Six-Speed Hover Validation (1000–2200 RPM):</strong> Unified zero-tuning thrust and torque curves against experiment, STAR-CCM+ FVM-LES (0.82% mean thrust deviation), and Aerocae LBM across 3 mm and 2 mm nested meshes.">
-                <img src="assets/images/coollbm-rotor-validation.webp?v=20261210b" alt="NS62 rotor thrust and torque validation curves from 1000 to 2200 RPM comparing CoolLBM Sliding-LRF against experiment, STAR-CCM+, and Aerocae LBM" loading="lazy" />
+                   data-caption="<strong>Six-Speed Hover Validation (1000–2200 RPM):</strong> Thrust, torque, relative deviation vs STAR-CCM+ FVM-LES (0.82% mean |ΔT|), and hover Figure of Merit across 3 mm and 2 mm nested grids.">
+                <img src="assets/images/coollbm-rotor-validation.webp?v=20261210c" alt="NS62 rotor thrust, torque, relative deviation, and figure of merit validation from 1000 to 2200 RPM" loading="lazy" />
               </div>
             </div>
 
@@ -256,40 +256,23 @@
             </div>
           </div>
 
-          <div class="rotor-kpi-strip" data-reveal>
-            <div class="silicon-card rotor-kpi-card">
-              <div class="s-val">0.82%</div>
-              <div class="s-lbl">Mean thrust match vs STAR-CCM+</div>
-              <div class="s-sub">1000–2200 RPM · +0.02% at 1500 RPM</div>
-            </div>
-            <div class="silicon-card rotor-kpi-card">
-              <div class="s-val">23× Cleaner</div>
-              <div class="s-lbl">Sliding interface noise reduction</div>
-              <div class="s-sub">Zero 45° staircase swirl modes</div>
-            </div>
-            <div class="silicon-card rotor-kpi-card">
-              <div class="s-val">15.2 min</div>
-              <div class="s-lbl">8 rotor revolutions (1× H100 80 GB)</div>
-              <div class="s-sub">157.7M cells @ 3 mm · 14.6 GiB VRAM</div>
-            </div>
-            <div class="silicon-card rotor-kpi-card">
-              <div class="s-val">42,137 MLUPS</div>
-              <div class="s-lbl">8× GH200 strong scaling (2 mm)</div>
-              <div class="s-sub">470.5M cells · 90.8% eff. on 2 GPUs</div>
-            </div>
-          </div>
-
           <div class="rotor-method-grid" data-reveal>
             <div class="arch-item rotor-method-card">
-              <h3>Cylindrical Sliding-LRF &amp; Inverse CM Coupling <span class="arch-tag rotor-tag">Interface-Free</span></h3>
+              <h3>Cylindrical Sliding-LRF <span class="arch-tag rotor-tag">Body-Fixed</span></h3>
               <p>
-                A co-rotating body-fixed cylindrical lattice solves the stationary rotor geometry with closed-form implicit Coriolis rotation and Guo inertial forcing, coupled to the outer nested grid across a double-live 2:1 volumetric overlap shell. Ghost populations are reconstructed via <strong>exact 6th-order separable equilibrium plus 3D inverse central-moment transformation</strong> of rotated non-equilibrium stress — cutting quiescent spinning-interface noise by <strong>23×</strong> and scaling across nodes with 64-bucket sparse MPI/P2P routing.
+                Solves rotating blades in a stationary co-rotating cylindrical lattice with implicit Coriolis and inertial forcing — zero per-step re-voxelization.
               </p>
             </div>
             <div class="arch-item rotor-method-card">
-              <h3>Stress-Consistent y⁺-Blended Curved-Wall WMLES <span class="arch-tag rotor-tag">Thin Blades</span></h3>
+              <h3>Higher-Order Moment Coupling <span class="arch-tag rotor-tag">Interface</span></h3>
               <p>
-                Extrapolated Reichardt virtual wall slip inside 2nd-order sub-cell Bouzidi reflection preserves thin-blade camber and separation across y₁⁺ ≈ 15–120, while decoupling aerodynamic load integration from virtual slip momentum. Force evaluation blends smoothly across y₁⁺ ∈ [3, 13] from exact Bouzidi momentum exchange to <strong>discrete Gauss closed-body pressure plus physical Reichardt wall shear</strong> — eliminating +14–22% hover torque over-prediction with zero case-specific tuning.
+                Reconstructs sliding-boundary populations via 6th-order equilibrium and 3D inverse central-moment stress transforms, suppressing staircase interface artifacts.
+              </p>
+            </div>
+            <div class="arch-item rotor-method-card">
+              <h3>Stress-Consistent WMLES <span class="arch-tag rotor-tag">Thin Blades</span></h3>
+              <p>
+                Combines sub-cell curved-wall reflection with y⁺-blended wall-law shear and closed-body pressure integration for accurate rotor thrust and torque.
               </p>
             </div>
           </div>
