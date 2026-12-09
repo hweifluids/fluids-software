@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CoolLBM — COOL-Series Fluids Software by Huanxia Wei</title>
+  <meta name="description" content="CoolLBM: GPU-resident D3Q19/D3Q27 lattice Boltzmann solver delivering up to 37,800 MLUPS on NVIDIA GH200 with FP16C compression, wall-modelled SurfaceIBM, thermal buoyancy, and multi-GPU MPI." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=20261209a" />
+</head>
+<body data-page="coollbm">
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Floating Frosted-Glass Navigation -->
+  <header class="navbar" id="navbar">
+    <a href="index.html" class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round">
+          <path d="M3 8c4-3 7 3 11 0s5-2 7-1" />
+          <path d="M3 13c4-3 7 3 11 0s5-2 7-1" opacity="0.82" />
+          <path d="M3 18c4-3 7 3 11 0s5-2 7-1" opacity="0.58" />
+        </svg>
+      </span>
+      <span class="brand-name">COOL-Series Fluids Software by Huanxia Wei</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary navigation">
+      <div class="nav-dropdown" id="softwareDropdown">
+        <button type="button" class="nav-dropdown-trigger active" id="softwareDropdownTrigger" aria-haspopup="true" aria-expanded="false">
+          <span>Software</span>
+          <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </button>
+        <div class="nav-dropdown-menu" id="softwareDropdownMenu" role="menu">
+          <a href="streamcenter.html" class="nav-drop-item" data-section="streamcenter" style="--item-accent:#38bdf8;" role="menuitem">
+            <span class="nav-drop-dot"></span>
+            <span>
+              <span class="nav-drop-title">StreamCenter+</span>
+              <span class="nav-drop-sub">ROM &amp; Flow Diagnostics</span>
+            </span>
+          </a>
+          <a href="coolbox.html" class="nav-drop-item" data-section="coolbox" style="--item-accent:#e11d48;" role="menuitem">
+            <span class="nav-drop-dot"></span>
+            <span>
+              <span class="nav-drop-title">CoolBox</span>
+              <span class="nav-drop-sub">Cartesian Spectral DNS</span>
+            </span>
+          </a>
+          <a href="coolpipe.html" class="nav-drop-item" data-section="coolpipe" style="--item-accent:#fb923c;" role="menuitem">
+            <span class="nav-drop-dot"></span>
+            <span>
+              <span class="nav-drop-title">CoolPipe</span>
+              <span class="nav-drop-sub">Cylindrical Pipe DNS</span>
+            </span>
+          </a>
+          <a href="coollbm.html" class="nav-drop-item active" data-section="coollbm" style="--item-accent:#6366f1;" role="menuitem" aria-current="page">
+            <span class="nav-drop-dot"></span>
+            <span>
+              <span class="nav-drop-title">CoolLBM</span>
+              <span class="nav-drop-sub">General GPU LBM Solver</span>
+            </span>
+          </a>
+          <a href="latticeurbanwind.html" class="nav-drop-item" data-section="latticeurbanwind" style="--item-accent:#10b981;" role="menuitem">
+            <span class="nav-drop-dot"></span>
+            <span>
+              <span class="nav-drop-title">LatticeUrbanWind</span>
+              <span class="nav-drop-sub">Multi-Scale Urban Wind</span>
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <a href="index.html#compare" data-section="compare">Compare</a>
+      <a href="index.html#access" data-section="access">Publications</a>
+    </nav>
+
+    <a href="index.html?product=CoolLBM#access" class="nav-cta">Request Access</a>
+
+    <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle menu" aria-expanded="false">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <line x1="4" y1="7" x2="20" y2="7" />
+        <line x1="4" y1="12" x2="20" y2="12" />
+        <line x1="4" y1="17" x2="20" y2="17" />
+      </svg>
+    </button>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer">
+    <div class="mobile-drawer-label">Software</div>
+    <a href="streamcenter.html">01 · StreamCenter+</a>
+    <a href="coolbox.html">02 · CoolBox</a>
+    <a href="coolpipe.html">03 · CoolPipe</a>
+    <a href="coollbm.html" aria-current="page" style="color: #a5b4fc; font-weight: 700;">04 · CoolLBM</a>
+    <a href="latticeurbanwind.html">05 · LatticeUrbanWind</a>
+    <div class="mobile-drawer-label" style="margin-top:6px;">Overview</div>
+    <a href="index.html">Main Showcase</a>
+    <a href="index.html#compare">Compare All Five</a>
+    <a href="index.html#access">Publications</a>
+    <a href="index.html?product=CoolLBM#access" style="color: var(--scp-primary); font-weight: 700;">Request Trial / Code Access →</a>
+  </div>
+
+  <!-- ======================================================================
+       DEDICATED SOLVER PAGE 04: CoolLBM (Deep Carbon-Indigo Silicon)
+       ====================================================================== -->
+  <main>
+    <section class="chapter chapter-indigo-dark solver-page-main" id="coollbm">
+      <div class="ambient-orb" style="width:520px;height:520px;top:-110px;right:-140px;background:#4f46e5;"></div>
+      <div class="ambient-orb" style="width:440px;height:440px;bottom:-120px;left:-120px;background:#d97706;"></div>
+
+      <div class="container">
+        <nav class="solver-subnav" aria-label="Solver navigation">
+          <a href="index.html" class="subnav-back">← Overview</a>
+          <div class="subnav-pills">
+            <a href="streamcenter.html" class="subnav-pill" style="--pill-accent:#38bdf8;">01 · StreamCenter+</a>
+            <a href="coolbox.html" class="subnav-pill" style="--pill-accent:#e11d48;">02 · CoolBox</a>
+            <a href="coolpipe.html" class="subnav-pill" style="--pill-accent:#fb923c;">03 · CoolPipe</a>
+            <a href="coollbm.html" class="subnav-pill active" style="--pill-accent:#6366f1;" aria-current="page">04 · CoolLBM</a>
+            <a href="latticeurbanwind.html" class="subnav-pill" style="--pill-accent:#10b981;">05 · LatticeUrbanWind</a>
+          </div>
+        </nav>
+
+        <div class="section-header-center" data-reveal>
+          <div class="chapter-kicker" style="color: #a5b4fc;">04 · General-Purpose GPU Lattice Boltzmann Solver</div>
+          <h1 class="chapter-title">CoolLBM</h1>
+          <p class="chapter-lead">
+            GPU-resident lattice physics — a standalone 3D LBM/LES/IBM solver and the high-throughput core behind LatticeUrbanWind. Up to <strong>37.8 billion updates per second</strong> on a single NVIDIA GH200.
+          </p>
+        </div>
+
+        <!-- Silicon-Style Telemetry Cards -->
+        <div class="silicon-strip" data-reveal>
+          <div class="silicon-card">
+            <div class="s-val">37,800 MLUPS</div>
+            <div class="s-lbl">Single-GPU peak (NVIDIA GH200 96 GB, FP16C)</div>
+            <div class="s-sub">34,800 MLUPS sustained · 129M cells</div>
+          </div>
+          <div class="silicon-card">
+            <div class="s-val">12,800 MLUPS</div>
+            <div class="s-lbl">3-level nested SurfaceIBM LES (1× GH200)</div>
+            <div class="s-sub">85.5M cells · 7.7 GiB VRAM · 1.88× RT</div>
+          </div>
+          <div class="silicon-card">
+            <div class="s-val">2.25× Speed</div>
+            <div class="s-lbl">Compact FP16C vs FP32 + 32% VRAM savings</div>
+            <div class="s-sub">0.02% drag deviation vs FP32</div>
+          </div>
+          <div class="silicon-card">
+            <div class="s-val">0.10–0.69%</div>
+            <div class="s-lbl">Drag &amp; LES pressure match vs NekRS SEM</div>
+            <div class="s-sub">Re = 50–3,000 sphere benchmarks</div>
+          </div>
+        </div>
+
+        <!-- Visual Abstract + Architecture Deep-Dive Split -->
+        <div class="lbm-main-split" data-reveal>
+          <div class="gallery-stage" data-gallery="coollbm">
+            <div class="gallery-viewport">
+              <span class="zoom-hint">Expand ⤢</span>
+
+              <div class="gallery-slide active"
+                   data-title="CoolLBM — 3D Asymmetric Hairpin Vortex Street (Re = 300)"
+                   data-caption="<strong>3D Hairpin Vortex Shedding (Re = 300):</strong> SurfaceIBM resolves periodic 3D counter-rotating hairpin arches colored by streamwise vorticity around an immersed STL sphere.">
+                <img src="assets/images/coollbm-sphere-hairpin-3d.png?v=20261209a" alt="CoolLBM 3D periodic hairpin vortex street behind a metallic sphere colored by streamwise vorticity" />
+              </div>
+
+              <div class="gallery-slide"
+                   data-title="CoolLBM — 3D Rising Thermal Buoyancy Plume (D3Q19 + D3Q7)"
+                   data-caption="<strong>3D Thermal Buoyancy Plume:</strong> Coupled D3Q19 momentum and D3Q7 scalar Boussinesq LBM resolving 3D toroidal mushroom roll-up, cutaway core convection, and entrainment streamlines.">
+                <img src="assets/images/coollbm-thermal-plume-3d.png?v=20261209a" alt="CoolLBM 3D rising thermal buoyancy mushroom plume cutaway with molten thermal shells and entrainment streamlines" />
+              </div>
+
+              <div class="gallery-slide"
+                   data-title="CoolLBM — 3D Turbulent Sphere Wake LES (Re = 3,000)"
+                   data-caption="<strong>3D Sphere Wake LES (Re = 3,000):</strong> SurfaceIBM + Smagorinsky–Lilly LES in compact FP16C capturing 3D separated shear-layer roll-up, vortex rings, and turbulent wake streamlines.">
+                <img src="assets/images/coollbm-sphere-les-3d.png?v=20261209a" alt="CoolLBM 3D turbulent sphere wake LES with metallic sphere, glowing Q-criterion vortices, and wake streamlines" />
+              </div>
+            </div>
+
+            <div class="gallery-caption-bar">
+              <div class="gallery-caption-text"></div>
+              <div class="gallery-tabs" role="tablist" aria-label="CoolLBM visual abstracts">
+                <button type="button" class="gallery-tab active" role="tab">Re=300 Hairpins</button>
+                <button type="button" class="gallery-tab" role="tab">3D Thermal Plume</button>
+                <button type="button" class="gallery-tab" role="tab">Re=3000 3D LES</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hardware / Engine Architecture Teardown -->
+          <div class="arch-stack">
+            <div class="arch-item">
+              <h3>Esoteric-Pull GPU + Runtime JIT <span class="arch-tag">GPU-Native</span></h3>
+              <p>
+                Native GPU D3Q19 and D3Q27 kernels specialized per device at runtime with cached binaries and compact FP16C or FP32 storage.
+              </p>
+            </div>
+            <div class="arch-item">
+              <h3>Wall-Modelled SurfaceIBM &amp; GPU Voxelizer <span class="arch-tag">&gt;200× Voxel</span></h3>
+              <p>
+                Smooth immersed boundaries with accurate aerodynamic forces, paired with GPU voxelization (&gt;200× faster on complex STL meshes).
+              </p>
+            </div>
+            <div class="arch-item">
+              <h3>On-Demand Thermal &amp; LES Physics <span class="arch-tag">D3Q7 / D3Q19</span></h3>
+              <p>
+                Smagorinsky–Lilly LES, rough/smooth wall models, and coupled Boussinesq buoyancy enabled strictly when needed — zero overhead on isothermal runs.
+              </p>
+            </div>
+            <div class="arch-item">
+              <h3>Multi-GPU P2P, MPI &amp; Vertical Nesting <span class="arch-tag">Multi-Node</span></h3>
+              <p>
+                3D Cartesian multi-GPU P2P and MPI scaling, GPU-resident vertical grid nesting, and Euler–RK6 passive particle tracking.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Throughput, Grid Step/s & Accuracy Chart -->
+        <div class="panel-dark" data-reveal style="border-color: rgba(129, 140, 248, 0.24);">
+          <div class="block-top" style="margin-bottom: 8px;">
+            <div>
+              <div class="chapter-kicker" style="color: #a5b4fc; margin-bottom: 4px;">NVIDIA GH200 96 GB Performance &amp; Accuracy</div>
+              <h2 class="block-title">Datacenter Throughput Meets Spectral-Element Accuracy</h2>
+            </div>
+            <div class="seg-group" id="lbmBenchTabs">
+              <button type="button" class="seg-btn active" data-mode="throughput" style="--seg-accent:#818cf8;--seg-accent-2:#fbbf24;">GH200 Throughput</button>
+              <button type="button" class="seg-btn" data-mode="steprate" style="--seg-accent:#818cf8;--seg-accent-2:#fbbf24;">Step Rate by Grid</button>
+              <button type="button" class="seg-btn" data-mode="validation" style="--seg-accent:#818cf8;--seg-accent-2:#34d399;">Sphere vs NekRS</button>
+            </div>
+          </div>
+          <div class="chart-host" id="lbmBenchChart"></div>
+          <div class="chart-footnote" id="lbmBenchFootnote"></div>
+        </div>
+
+        <div style="text-align:center; margin-top: 30px;" data-reveal>
+          <a href="index.html?product=CoolLBM#access" class="btn btn-primary" style="background:linear-gradient(135deg,#6366f1,#818cf8);">
+            Request CoolLBM Solver Access →
+          </a>
+        </div>
+
+        <!-- Dedicated Solver Page Footer Navigation -->
+        <nav class="solver-pager" aria-label="Adjacent solvers" data-reveal>
+          <a href="coolpipe.html" class="pager-card">
+            <span class="pager-dir">← Previous Solver</span>
+            <span class="pager-name">03 · CoolPipe</span>
+          </a>
+          <a href="index.html#compare" class="pager-card pager-center">
+            <span class="pager-dir">Side-by-Side Matrix</span>
+            <span class="pager-name">Compare All Five</span>
+          </a>
+          <a href="latticeurbanwind.html" class="pager-card pager-right">
+            <span class="pager-dir">Next Solver →</span>
+            <span class="pager-name">05 · LatticeUrbanWind</span>
+          </a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 <strong>COOL-Series Fluids Software by Huanxia Wei</strong> · The University of Manchester.</div>
+      <div class="footer-links">
+        <a href="index.html">Overview</a>
+        <span>·</span>
+        <a href="streamcenter.html">StreamCenter+</a>
+        <span>·</span>
+        <a href="coolbox.html">CoolBox</a>
+        <span>·</span>
+        <a href="coolpipe.html">CoolPipe</a>
+        <span>·</span>
+        <a href="coollbm.html" aria-current="page">CoolLBM</a>
+        <span>·</span>
+        <a href="latticeurbanwind.html">LatticeUrbanWind</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Fullscreen Scientific Visual Abstract Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Expanded visual abstract">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
+    <div class="lightbox-card">
+      <img id="lightboxImg" src="" alt="" />
+      <div class="lightbox-meta">
+        <div>
+          <strong id="lightboxTitle" style="display:block;color:#fff;font-family:var(--font-display);"></strong>
+          <span id="lightboxCaption" style="color:#94a3b8;font-size:0.84rem;"></span>
+        </div>
+        <span style="font-family:var(--font-mono);font-size:0.74rem;color:#64748b;white-space:nowrap;">Press ESC to close</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/main.js?v=20261209a"></script>
+</body>
+</html>

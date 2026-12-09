@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StreamCenter+ — COOL-Series Fluids Software by Huanxia Wei</title>
+  <meta name="description" content="StreamCenter+: GPU-native flow-analysis and reduced-order modeling platform uniting 14 modal, Lagrangian, vortex, and nonlinear solvers with OSPRay ray tracing and StreamCodex AI." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=20261209a" />
+</head>
+<body data-page="streamcenter">
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Floating Frosted-Glass Navigation -->
+  <header class="navbar" id="navbar">
+    <a href="index.html" class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round">
+          <path d="M3 8c4-3 7 3 11 0s5-2 7-1" />
+          <path d="M3 13c4-3 7 3 11 0s5-2 7-1" opacity="0.82" />
+          <path d="M3 18c4-3 7 3 11 0s5-2 7-1" opacity="0.58" />
+        </svg>
+      </span>
+      <span class="brand-name">COOL-Series Fluids Software by Huanxia Wei</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary navigation">
+      <div class="nav-dropdown" id="softwareDropdown">
+        <button type="button" class="nav-dropdown-trigger active" id="softwareDropdownTrigger" aria-haspopup="true" aria-expanded="false">
+          <span>Software</span>
+          <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </button>
+        <div class="nav-dropdown-menu" id="softwareDropdownMenu" role="menu">
+          <a href="streamcenter.html" class="nav-drop-item active" data-section="streamcenter" style="--item-accent:#38bdf8;" role="menuitem" aria-current="page">
+            <span class="nav-drop-dot"></span>
+            <span>
+              <span class="nav-drop-title">StreamCenter+</span>
+              <span class="nav-drop-sub">ROM &amp; Flow Diagnostics</span>
+            </span>
+          </a>
+          <a href="coolbox.html" class="nav-drop-item" data-section="coolbox" style="--item-accent:#e11d48;" role="menuitem">
+            <span class="nav-drop-dot"></span>
+            <span>
+              <span class="nav-drop-title">CoolBox</span>
+              <span class="nav-drop-sub">Cartesian Spectral DNS</span>
+            </span>
+          </a>
+          <a href="coolpipe.html" class="nav-drop-item" data-section="coolpipe" style="--item-accent:#fb923c;" role="menuitem">
+            <span class="nav-drop-dot"></span>
+            <span>
+              <span class="nav-drop-title">CoolPipe</span>
+              <span class="nav-drop-sub">Cylindrical Pipe DNS</span>
+            </span>
+          </a>
+          <a href="coollbm.html" class="nav-drop-item" data-section="coollbm" style="--item-accent:#6366f1;" role="menuitem">
+            <span class="nav-drop-dot"></span>
+            <span>
+              <span class="nav-drop-title">CoolLBM</span>
+              <span class="nav-drop-sub">General GPU LBM Solver</span>
+            </span>
+          </a>
+          <a href="latticeurbanwind.html" class="nav-drop-item" data-section="latticeurbanwind" style="--item-accent:#10b981;" role="menuitem">
+            <span class="nav-drop-dot"></span>
+            <span>
+              <span class="nav-drop-title">LatticeUrbanWind</span>
+              <span class="nav-drop-sub">Multi-Scale Urban Wind</span>
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <a href="index.html#compare" data-section="compare">Compare</a>
+      <a href="index.html#access" data-section="access">Publications</a>
+    </nav>
+
+    <a href="index.html?product=StreamCenter%2B#access" class="nav-cta">Request Access</a>
+
+    <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle menu" aria-expanded="false">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <line x1="4" y1="7" x2="20" y2="7" />
+        <line x1="4" y1="12" x2="20" y2="12" />
+        <line x1="4" y1="17" x2="20" y2="17" />
+      </svg>
+    </button>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer">
+    <div class="mobile-drawer-label">Software</div>
+    <a href="streamcenter.html" aria-current="page" style="color: var(--scp-primary); font-weight: 700;">01 · StreamCenter+</a>
+    <a href="coolbox.html">02 · CoolBox</a>
+    <a href="coolpipe.html">03 · CoolPipe</a>
+    <a href="coollbm.html">04 · CoolLBM</a>
+    <a href="latticeurbanwind.html">05 · LatticeUrbanWind</a>
+    <div class="mobile-drawer-label" style="margin-top:6px;">Overview</div>
+    <a href="index.html">Main Showcase</a>
+    <a href="index.html#compare">Compare All Five</a>
+    <a href="index.html#access">Publications</a>
+    <a href="index.html?product=StreamCenter%2B#access" style="color: var(--scp-primary); font-weight: 700;">Request Trial / Code Access →</a>
+  </div>
+
+  <!-- ======================================================================
+       DEDICATED SOLVER PAGE 01: StreamCenter+ (Obsidian Dark · Cyan & Teal)
+       ====================================================================== -->
+  <main>
+    <section class="chapter chapter-dark solver-page-main" id="streamcenter">
+      <div class="ambient-orb" style="width:520px;height:520px;top:-120px;left:-140px;background:#0284c7;"></div>
+      <div class="ambient-orb" style="width:460px;height:460px;bottom:-120px;right:-100px;background:#0d9488;"></div>
+
+      <div class="container">
+        <nav class="solver-subnav" aria-label="Solver navigation">
+          <a href="index.html" class="subnav-back">← Overview</a>
+          <div class="subnav-pills">
+            <a href="streamcenter.html" class="subnav-pill active" style="--pill-accent:#38bdf8;" aria-current="page">01 · StreamCenter+</a>
+            <a href="coolbox.html" class="subnav-pill" style="--pill-accent:#e11d48;">02 · CoolBox</a>
+            <a href="coolpipe.html" class="subnav-pill" style="--pill-accent:#fb923c;">03 · CoolPipe</a>
+            <a href="coollbm.html" class="subnav-pill" style="--pill-accent:#6366f1;">04 · CoolLBM</a>
+            <a href="latticeurbanwind.html" class="subnav-pill" style="--pill-accent:#10b981;">05 · LatticeUrbanWind</a>
+          </div>
+        </nav>
+
+        <div class="section-header-center" data-reveal>
+          <div class="chapter-kicker" style="color: var(--scp-primary);">01 · Reduced-Order Modelling &amp; Flow Diagnostics</div>
+          <h1 class="chapter-title">StreamCenter+</h1>
+          <p class="chapter-lead">
+            See the hidden skeleton of turbulence. One GPU-native platform uniting <strong>14 flow-analysis &amp; ROM solvers</strong>, OSPRay ray tracing, and the <strong>StreamCodex</strong> AI research assistant.
+          </p>
+        </div>
+
+        <!-- Key Headline Telemetry -->
+        <div class="scp-headline-stats" data-reveal>
+          <div class="stat-glass">
+            <div class="big-num">2.60 ms</div>
+            <div class="desc">3D 256³ FTLE on 4× GH200 (<strong>44.5×</strong> Aquila-LCS GPU)</div>
+          </div>
+          <div class="stat-glass">
+            <div class="big-num">14 Solvers</div>
+            <div class="desc">FTLE, FSLE, SPOD, DMD, TOD, Liutex, LWHA &amp; more</div>
+          </div>
+          <div class="stat-glass">
+            <div class="big-num">95.2%</div>
+            <div class="desc">32-GPU scaling efficiency on 1B+ seeds</div>
+          </div>
+          <div class="stat-glass">
+            <div class="big-num">2.81T Steps</div>
+            <div class="desc">100 bidirectional anchors · 1.8B DNS samples</div>
+          </div>
+        </div>
+
+        <!-- Centerpiece Interactive Visual Abstract Stage -->
+        <div class="gallery-stage" data-gallery="scp" data-reveal>
+          <div class="gallery-viewport">
+            <span class="zoom-hint">Expand ⤢</span>
+
+            <div class="gallery-slide active"
+                 data-title="StreamCenter+ Desktop GUI &amp; StreamCodex AI"
+                 data-caption="<strong>Desktop Workspace + StreamCodex:</strong> Live 3D Carreau cavity FTLE⁺ isosurfaces alongside natural-language flow analysis.">
+              <img src="assets/images/scp-gui-streamcodex.png" alt="StreamCenter+ desktop GUI showing 3D FTLE isosurfaces and StreamCodex AI panel" />
+            </div>
+
+            <div class="gallery-slide"
+                 data-title="OSPRay Path-Traced Volumetric Flow Visualization"
+                 data-caption="<strong>OSPRay &amp; OIDN Ray Tracing:</strong> Native volumetric rendering of Instantaneous Vorticity Deviation over a dimpled channel wall.">
+              <img src="assets/images/scp-ospray-raytracing.jpg" alt="OSPRay ray-traced volumetric flow visualization in StreamCenter+" />
+            </div>
+
+            <div class="gallery-slide"
+                 data-title="3D FTLE Isosurfaces — Newtonian vs Carreau Cavity"
+                 data-caption="<strong>Lagrangian Coherent Structures:</strong> Forward and backward FTLE isosurfaces revealing 3D folding lobes in shear-thinning flow.">
+              <img src="assets/images/scp-cavity-ftle.jpg" alt="3D forward and backward FTLE isosurfaces in Newtonian and Carreau lid-driven cavity" />
+            </div>
+
+            <div class="gallery-slide"
+                 data-title="Urban Canopy 3D LCS &amp; Multi-Source Dispersion"
+                 data-caption="<strong>Urban Canopy Transport:</strong> Streamlines, FTLE⁺ stretching ridges, and three-source tracer plumes over complex buildings.">
+              <img src="assets/images/scp-urban-lcs.jpg" alt="Urban canopy flow speed, FTLE ridges, multi-source particle plumes, and 3D FTLE isosurfaces" />
+            </div>
+          </div>
+
+          <div class="gallery-caption-bar">
+            <div class="gallery-caption-text"></div>
+            <div class="gallery-tabs" role="tablist" aria-label="StreamCenter+ visual abstracts">
+              <button type="button" class="gallery-tab active" role="tab">GUI &amp; StreamCodex</button>
+              <button type="button" class="gallery-tab" role="tab">OSPRay Ray Tracing</button>
+              <button type="button" class="gallery-tab" role="tab">3D Cavity FTLE</button>
+              <button type="button" class="gallery-tab" role="tab">Urban Canopy LCS</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive 14-Solver Catalog -->
+        <div class="solver-block" data-reveal>
+          <div class="block-top">
+            <div>
+              <div class="chapter-kicker" style="color: var(--scp-secondary); margin-bottom: 6px;">Interactive Solver Catalog</div>
+              <h2 class="block-title">Every diagnostic. One shared state matrix.</h2>
+            </div>
+            <div class="seg-group" id="scpSolverFilters" role="tablist">
+              <button type="button" class="seg-btn active" data-cat="all">All (14)</button>
+              <button type="button" class="seg-btn" data-cat="lagrangian">Lagrangian LCS</button>
+              <button type="button" class="seg-btn" data-cat="modal">Spectral &amp; Modal</button>
+              <button type="button" class="seg-btn" data-cat="nonlinear">Nonlinear &amp; Budget</button>
+              <button type="button" class="seg-btn" data-cat="vortex">Vortex &amp; AI</button>
+            </div>
+          </div>
+
+          <div class="solver-grid-collapse" id="scpSolverGridWrap">
+            <div class="solver-grid" id="scpSolverGrid"></div>
+          </div>
+          <div class="solver-detail-card" id="scpSolverDetail" aria-live="polite"></div>
+        </div>
+
+        <!-- Peer Benchmarks + Format & Hardware Compatibility -->
+        <div class="scp-bottom-grid" data-reveal>
+          <div class="panel-dark">
+            <div class="block-top" style="margin-bottom: 10px;">
+              <div>
+                <div class="chapter-kicker" style="color: var(--scp-primary); margin-bottom: 4px;">Performance Benchmarks</div>
+                <h2 class="block-title" style="font-size: 1.38rem;">Peer Runtime &amp; Billion-Seed Scaling</h2>
+              </div>
+              <div class="seg-group" id="scpBenchTabs">
+                <button type="button" class="seg-btn active" data-mode="gpu3d">4× GH200 GPU</button>
+                <button type="button" class="seg-btn" data-mode="cpu3d">16-Core EPYC</button>
+                <button type="button" class="seg-btn" data-mode="scaling">32-GPU Scaling</button>
+              </div>
+            </div>
+            <div class="chart-host" id="scpBenchChart"></div>
+            <div class="chart-footnote" id="scpBenchFootnote"></div>
+          </div>
+
+          <div class="panel-dark">
+            <div class="chapter-kicker" style="color: var(--scp-secondary); margin-bottom: 6px;">Compatibility</div>
+            <h2 class="block-title" style="font-size: 1.38rem;">Workstations to Supercomputers</h2>
+            <p style="font-size: 0.88rem; color: var(--text-light-muted); margin: 10px 0 0;">
+              Direct parallel ingestion from major CFD formats — running identically on desktop GPUs and multi-node HPC clusters.
+            </p>
+
+            <div class="format-pills">
+              <span class="format-pill">VTK / VTKHDF / PVD</span>
+              <span class="format-pill">Nek5000 / NekRS</span>
+              <span class="format-pill">OpenFOAM</span>
+              <span class="format-pill">EnSight Gold</span>
+              <span class="format-pill">Tecplot</span>
+            </div>
+
+            <ul class="feature-checklist">
+              <li><span class="check-dot">✓</span><span><strong>Broad NVIDIA GPU support:</strong> Native GPU binaries spanning Turing through Blackwell.</span></li>
+              <li><span class="check-dot">✓</span><span><strong>Low-memory streaming:</strong> 1.44 GiB peak VRAM per GPU on 256³ 3D FTLE.</span></li>
+              <li><span class="check-dot">✓</span><span><strong>GUI + AI + CLI:</strong> Interactive VTK desktop workspace, StreamCodex sidebar, and headless cluster execution.</span></li>
+            </ul>
+
+            <div style="margin-top: auto; padding-top: 22px;">
+              <a href="index.html?product=StreamCenter%2B#access" class="btn btn-glass" style="width:100%;">Request StreamCenter+ Access →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dedicated Solver Page Footer Navigation -->
+        <nav class="solver-pager" aria-label="Adjacent solvers" data-reveal>
+          <a href="index.html" class="pager-card">
+            <span class="pager-dir">← Back to Hub</span>
+            <span class="pager-name">All Five Solvers</span>
+          </a>
+          <a href="index.html#compare" class="pager-card pager-center">
+            <span class="pager-dir">Side-by-Side Matrix</span>
+            <span class="pager-name">Compare All Five</span>
+          </a>
+          <a href="coolbox.html" class="pager-card pager-right">
+            <span class="pager-dir">Next Solver →</span>
+            <span class="pager-name">02 · CoolBox</span>
+          </a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 <strong>COOL-Series Fluids Software by Huanxia Wei</strong> · The University of Manchester.</div>
+      <div class="footer-links">
+        <a href="index.html">Overview</a>
+        <span>·</span>
+        <a href="streamcenter.html" aria-current="page">StreamCenter+</a>
+        <span>·</span>
+        <a href="coolbox.html">CoolBox</a>
+        <span>·</span>
+        <a href="coolpipe.html">CoolPipe</a>
+        <span>·</span>
+        <a href="coollbm.html">CoolLBM</a>
+        <span>·</span>
+        <a href="latticeurbanwind.html">LatticeUrbanWind</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Fullscreen Scientific Visual Abstract Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Expanded visual abstract">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
+    <div class="lightbox-card">
+      <img id="lightboxImg" src="" alt="" />
+      <div class="lightbox-meta">
+        <div>
+          <strong id="lightboxTitle" style="display:block;color:#fff;font-family:var(--font-display);"></strong>
+          <span id="lightboxCaption" style="color:#94a3b8;font-size:0.84rem;"></span>
+        </div>
+        <span style="font-family:var(--font-mono);font-size:0.74rem;color:#64748b;white-space:nowrap;">Press ESC to close</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/main.js?v=20261209a"></script>
+</body>
+</html>

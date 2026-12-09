@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CoolPipe — COOL-Series Fluids Software by Huanxia Wei</title>
+  <meta name="description" content="CoolPipe: Pole-regular cylindrical circular-pipe pseudo-spectral DNS solver uniting Gauss–Radau radial quadrature, seven constitutive laws, and direct Virk Maximum Drag Reduction attainment." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=20261209a" />
+</head>
+<body data-page="coolpipe">
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Floating Frosted-Glass Navigation (Light Polarity Pre-Set) -->
+  <header class="navbar on-light" id="navbar">
+    <a href="index.html" class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round">
+          <path d="M3 8c4-3 7 3 11 0s5-2 7-1" />
+          <path d="M3 13c4-3 7 3 11 0s5-2 7-1" opacity="0.82" />
+          <path d="M3 18c4-3 7 3 11 0s5-2 7-1" opacity="0.58" />
+        </svg>
+      </span>
+      <span class="brand-name">COOL-Series Fluids Software by Huanxia Wei</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary navigation">
+      <div class="nav-dropdown" id="softwareDropdown">
+        <button type="button" class="nav-dropdown-trigger active" id="softwareDropdownTrigger" aria-haspopup="true" aria-expanded="false">
+          <span>Software</span>
+          <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </button>
+        <div class="nav-dropdown-menu" id="softwareDropdownMenu" role="menu">
+          <a href="streamcenter.html" class="nav-drop-item" data-section="streamcenter" style="--item-accent:#38bdf8;" role="menuitem">
+            <span class="nav-drop-dot"></span>
+            <span>
+              <span class="nav-drop-title">StreamCenter+</span>
+              <span class="nav-drop-sub">ROM &amp; Flow Diagnostics</span>
+            </span>
+          </a>
+          <a href="coolbox.html" class="nav-drop-item" data-section="coolbox" style="--item-accent:#e11d48;" role="menuitem">
+            <span class="nav-drop-dot"></span>
+            <span>
+              <span class="nav-drop-title">CoolBox</span>
+              <span class="nav-drop-sub">Cartesian Spectral DNS</span>
+            </span>
+          </a>
+          <a href="coolpipe.html" class="nav-drop-item active" data-section="coolpipe" style="--item-accent:#fb923c;" role="menuitem" aria-current="page">
+            <span class="nav-drop-dot"></span>
+            <span>
+              <span class="nav-drop-title">CoolPipe</span>
+              <span class="nav-drop-sub">Cylindrical Pipe DNS</span>
+            </span>
+          </a>
+          <a href="coollbm.html" class="nav-drop-item" data-section="coollbm" style="--item-accent:#6366f1;" role="menuitem">
+            <span class="nav-drop-dot"></span>
+            <span>
+              <span class="nav-drop-title">CoolLBM</span>
+              <span class="nav-drop-sub">General GPU LBM Solver</span>
+            </span>
+          </a>
+          <a href="latticeurbanwind.html" class="nav-drop-item" data-section="latticeurbanwind" style="--item-accent:#10b981;" role="menuitem">
+            <span class="nav-drop-dot"></span>
+            <span>
+              <span class="nav-drop-title">LatticeUrbanWind</span>
+              <span class="nav-drop-sub">Multi-Scale Urban Wind</span>
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <a href="index.html#compare" data-section="compare">Compare</a>
+      <a href="index.html#access" data-section="access">Publications</a>
+    </nav>
+
+    <a href="index.html?product=CoolPipe#access" class="nav-cta">Request Access</a>
+
+    <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle menu" aria-expanded="false">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <line x1="4" y1="7" x2="20" y2="7" />
+        <line x1="4" y1="12" x2="20" y2="12" />
+        <line x1="4" y1="17" x2="20" y2="17" />
+      </svg>
+    </button>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer">
+    <div class="mobile-drawer-label">Software</div>
+    <a href="streamcenter.html">01 · StreamCenter+</a>
+    <a href="coolbox.html">02 · CoolBox</a>
+    <a href="coolpipe.html" aria-current="page" style="color: #fb923c; font-weight: 700;">03 · CoolPipe</a>
+    <a href="coollbm.html">04 · CoolLBM</a>
+    <a href="latticeurbanwind.html">05 · LatticeUrbanWind</a>
+    <div class="mobile-drawer-label" style="margin-top:6px;">Overview</div>
+    <a href="index.html">Main Showcase</a>
+    <a href="index.html#compare">Compare All Five</a>
+    <a href="index.html#access">Publications</a>
+    <a href="index.html?product=CoolPipe#access" style="color: var(--scp-primary); font-weight: 700;">Request Trial / Code Access →</a>
+  </div>
+
+  <!-- ======================================================================
+       DEDICATED SOLVER PAGE 03: CoolPipe (Tinted Warm Amber-Cobalt Light)
+       ====================================================================== -->
+  <main>
+    <section class="chapter chapter-light solver-page-main" id="coolpipe">
+      <div class="container">
+        <nav class="solver-subnav" aria-label="Solver navigation">
+          <a href="index.html" class="subnav-back">← Overview</a>
+          <div class="subnav-pills">
+            <a href="streamcenter.html" class="subnav-pill" style="--pill-accent:#38bdf8;">01 · StreamCenter+</a>
+            <a href="coolbox.html" class="subnav-pill" style="--pill-accent:#e11d48;">02 · CoolBox</a>
+            <a href="coolpipe.html" class="subnav-pill active" style="--pill-accent:#ea580c;" aria-current="page">03 · CoolPipe</a>
+            <a href="coollbm.html" class="subnav-pill" style="--pill-accent:#6366f1;">04 · CoolLBM</a>
+            <a href="latticeurbanwind.html" class="subnav-pill" style="--pill-accent:#10b981;">05 · LatticeUrbanWind</a>
+          </div>
+        </nav>
+
+        <!-- Asymmetric Split Hero -->
+        <div class="cb-hero-split" data-reveal>
+          <div>
+            <div class="chapter-kicker" style="color: var(--cp-primary);">03 · Pole-Regular Cylindrical Pipe DNS</div>
+            <h1 class="chapter-title" style="color: var(--text-dark);">CoolPipe</h1>
+            <p class="chapter-lead">
+              <strong>Exact circular-pipe spectral DNS — zero centerline singularity.</strong> A GPU-native solver uniting pole-regular Gauss–Radau radial bases, seven constitutive laws, and direct attainment of Virk's Maximum Drag Reduction asymptote.
+            </p>
+
+            <div class="cb-callout-row">
+              <div class="cb-callout">
+                <div class="num" id="cpCalloutSpeedVal">565 step/s</div>
+                <div class="lbl" id="cpCalloutSpeedLbl">1× GH200 FP64 (128×96×32) · <strong>250 step/s</strong> at 192×128×40</div>
+              </div>
+              <div class="cb-callout">
+                <div class="num">69.7% MDR</div>
+                <div class="lbl">Direct Virk MDR asymptote attainment with zero artificial diffusivity</div>
+              </div>
+            </div>
+
+            <div class="cb-cta-row">
+              <a href="index.html?product=CoolPipe#access" class="btn btn-dark">Request CoolPipe Access →</a>
+              <a href="#cp-benchmarks" class="btn btn-outline-dark">Pipe Benchmarks</a>
+            </div>
+          </div>
+
+          <!-- CoolPipe Visual Abstract Gallery (Polymer First, Q-Criterion Second) -->
+          <div class="gallery-stage" data-gallery="coolpipe">
+            <div class="gallery-viewport light-canvas">
+              <span class="zoom-hint">Expand ⤢</span>
+
+              <div class="gallery-slide active"
+                   data-title="CoolPipe — 3D Cutaway Viscoelastic Virk MDR Pipe DNS"
+                   data-caption="<strong>Viscoelastic Virk MDR Cutaway:</strong> Inclined near-wall polymer stretching sheets cradling elongated streamwise core streaks at 69.7% drag reduction.">
+                <img src="assets/images/coolpipe-mdr-3d.png?v=20261209a" alt="CoolPipe 3D cutaway viscoelastic Virk MDR pipe showing polymer sheets and core streaks" />
+              </div>
+
+              <div class="gallery-slide"
+                   data-title="CoolPipe — 3D Newtonian Turbulent Pipe DNS (Re_D = 5,300)"
+                   data-caption="<strong>Newtonian Turbulent Pipe DNS:</strong> 3D Q-criterion coherent vortices colored by streamwise velocity on a 256×192×48 pole-regular spectral grid.">
+                <img src="assets/images/coolpipe-newtonian-3d.png?v=20261209a" alt="CoolPipe 3D Newtonian turbulent pipe DNS Q-criterion vortices inside glass cylinder" />
+              </div>
+
+              <div class="gallery-slide"
+                   data-title="CoolPipe — Newtonian Turbulence vs. Viscoelastic Virk MDR Comparison"
+                   data-caption="<strong>Regime Transformation:</strong> Circular cross-sections and meridional planes contrasting isotropic Newtonian eddies against drag-reduced MDR polymer sheets.">
+                <img src="assets/images/coolpipe-comparison.png?v=20261209a" alt="Side-by-side circular cross-section and meridional comparison of Newtonian and Virk MDR pipe DNS" />
+              </div>
+            </div>
+
+            <div class="gallery-caption-bar">
+              <div class="gallery-caption-text"></div>
+              <div class="gallery-tabs" role="tablist" aria-label="CoolPipe visual abstracts">
+                <button type="button" class="gallery-tab active" role="tab">Virk MDR Cutaway</button>
+                <button type="button" class="gallery-tab" role="tab">3D Pipe Vortices</button>
+                <button type="button" class="gallery-tab" role="tab">Newtonian vs MDR</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Cylindrical Flow Regime & Coordinate Explorer -->
+        <div class="cb-explorer" data-reveal>
+          <div class="domain-svg-wrap">
+            <div class="seg-group" id="cpRegimeTabs" style="margin-bottom:14px;">
+              <button type="button" class="seg-btn active" data-regime="poiseuille" style="--seg-accent:#fb923c;--seg-accent-2:#38bdf8;">Pipe Flow</button>
+              <button type="button" class="seg-btn" data-regime="mdr" style="--seg-accent:#f43f5e;--seg-accent-2:#fb923c;">Virk MDR</button>
+              <button type="button" class="seg-btn" data-regime="rotating" style="--seg-accent:#38bdf8;--seg-accent-2:#818cf8;">Rotating</button>
+              <button type="button" class="seg-btn" data-regime="pulsatile" style="--seg-accent:#2dd4bf;--seg-accent-2:#38bdf8;">Womersley</button>
+            </div>
+            <div id="cpDomainSvg"></div>
+            <div class="domain-legend">
+              <span><i class="legend-swatch" style="background:#38bdf8;"></i>Fourier (z, θ Periodic)</span>
+              <span><i class="legend-swatch" style="background:#fb923c;"></i>Gauss–Radau Radial (r)</span>
+            </div>
+          </div>
+
+          <div class="panel-light" id="cpRegimeInfo" style="justify-content:center;"></div>
+        </div>
+
+        <!-- CoolPipe 3-Card Bento Grid -->
+        <div class="cb-bento" data-reveal>
+          <div class="bento-card-light">
+            <div class="bento-eyebrow">Exact Cylindrical Mathematics</div>
+            <h3>Pole-Regular Spectral Core</h3>
+            <p>
+              Fourier–Galerkin azimuthal and axial modes pair with right Gauss–Radau radial quadrature in <em>s = (r/R)²</em> and a real helical Stokes eigenbasis — eliminating 1/r centerline stiffness and enforcing 10⁻¹⁴ divergence-free flow.
+            </p>
+            <div class="rheo-chips">
+              <span class="rheo-chip highlight">Zero 1/r Pole</span>
+              <span class="rheo-chip">Helical Eigenbasis</span>
+              <span class="rheo-chip">10⁻¹⁴ Div-Free</span>
+              <span class="rheo-chip">Multi-GPU Accelerated</span>
+            </div>
+          </div>
+
+          <div class="bento-card-light">
+            <div class="bento-eyebrow" style="color: var(--cp-secondary);">Constitutive Laws &amp; Adaptivity</div>
+            <h3>Full Rheology &amp; High-Wi Control</h3>
+            <p>
+              Exact M-matrix SPD cylindrical diffusion and zero-artificial-diffusion TVD transport preserve polymer positivity across demanding elastic flows, paired with dynamic CFL timesteps and adaptive grids.
+            </p>
+            <div class="rheo-chips">
+              <span class="rheo-chip">Newtonian</span>
+              <span class="rheo-chip">Carreau</span>
+              <span class="rheo-chip">Herschel–Bulkley</span>
+              <span class="rheo-chip">Power-Law</span>
+              <span class="rheo-chip highlight">Oldroyd-B</span>
+              <span class="rheo-chip highlight">LPTT / EPTT</span>
+              <span class="rheo-chip highlight">FENE-P</span>
+            </div>
+          </div>
+
+          <div class="bento-card-light dark-accent">
+            <div class="bento-eyebrow" style="color: #fb923c;">Validated Physics Spectrum</div>
+            <h3>Exact Laminar to Virk MDR</h3>
+            <p>
+              Continuously verified across analytical solutions, fully turbulent pipe statistics, and high-elasticity drag reduction benchmarks.
+            </p>
+            <div class="agent-steps">
+              <div class="agent-step"><span class="agent-step-idx" style="color:#fb923c;background:rgba(251,146,60,0.16);">01</span><span>Machine-precision laminar FENE-P &amp; Womersley match (~10⁻¹⁴)</span></div>
+              <div class="agent-step"><span class="agent-step-idx" style="color:#fb923c;background:rgba(251,146,60,0.16);">02</span><span>&lt;1.0% profile L₂ accuracy at Re<sub>D</sub> = 5,300 pipe turbulence</span></div>
+              <div class="agent-step"><span class="agent-step-idx" style="color:#fb923c;background:rgba(251,146,60,0.16);">03</span><span>Direct Virk MDR (69.7% DR) &amp; active–hibernating dynamics</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CoolPipe Performance & Validation Explorer -->
+        <div class="panel-light" id="cp-benchmarks" data-reveal>
+          <div class="block-top" style="margin-bottom: 8px;">
+            <div>
+              <div class="chapter-kicker" id="cpBenchKicker" style="color: var(--cp-primary); margin-bottom: 4px;">Arrhenius HPC · NVIDIA GH200 96 GB</div>
+              <h2 class="block-title">Cylindrical Pipe Throughput &amp; Validation</h2>
+            </div>
+            <div class="seg-group" id="cpBenchTabs">
+              <button type="button" class="seg-btn active" data-mode="grid">Grid Scaling (FP64)</button>
+              <button type="button" class="seg-btn" data-mode="rheology">Multi-Rheology</button>
+              <button type="button" class="seg-btn" data-mode="validation">Physics Validation</button>
+            </div>
+          </div>
+          <div class="chart-host" id="cpBenchChart"></div>
+          <div class="chart-footnote" id="cpBenchFootnote"></div>
+        </div>
+
+        <!-- Dedicated Solver Page Footer Navigation -->
+        <nav class="solver-pager" aria-label="Adjacent solvers" data-reveal>
+          <a href="coolbox.html" class="pager-card">
+            <span class="pager-dir">← Previous Solver</span>
+            <span class="pager-name">02 · CoolBox</span>
+          </a>
+          <a href="index.html#compare" class="pager-card pager-center">
+            <span class="pager-dir">Side-by-Side Matrix</span>
+            <span class="pager-name">Compare All Five</span>
+          </a>
+          <a href="coollbm.html" class="pager-card pager-right">
+            <span class="pager-dir">Next Solver →</span>
+            <span class="pager-name">04 · CoolLBM</span>
+          </a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 <strong>COOL-Series Fluids Software by Huanxia Wei</strong> · The University of Manchester.</div>
+      <div class="footer-links">
+        <a href="index.html">Overview</a>
+        <span>·</span>
+        <a href="streamcenter.html">StreamCenter+</a>
+        <span>·</span>
+        <a href="coolbox.html">CoolBox</a>
+        <span>·</span>
+        <a href="coolpipe.html" aria-current="page">CoolPipe</a>
+        <span>·</span>
+        <a href="coollbm.html">CoolLBM</a>
+        <span>·</span>
+        <a href="latticeurbanwind.html">LatticeUrbanWind</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Fullscreen Scientific Visual Abstract Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Expanded visual abstract">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
+    <div class="lightbox-card">
+      <img id="lightboxImg" src="" alt="" />
+      <div class="lightbox-meta">
+        <div>
+          <strong id="lightboxTitle" style="display:block;color:#fff;font-family:var(--font-display);"></strong>
+          <span id="lightboxCaption" style="color:#94a3b8;font-size:0.84rem;"></span>
+        </div>
+        <span style="font-family:var(--font-mono);font-size:0.74rem;color:#64748b;white-space:nowrap;">Press ESC to close</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/main.js?v=20261209a"></script>
+</body>
+</html>

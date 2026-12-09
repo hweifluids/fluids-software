@@ -68,8 +68,27 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. Navbar Software Dropdown, Scroll-Spy, Polarity & Mobile Drawer
+     2. Multi-Page Legacy Hash Redirect, Navbar Dropdown, Scroll-Spy & Drawer
      ------------------------------------------------------------------------ */
+  const currentPage = (document.body && document.body.dataset.page) || 'home';
+  const legacyHashRedirects = {
+    streamcenter: 'streamcenter.html',
+    coolbox: 'coolbox.html',
+    'cb-benchmarks': 'coolbox.html#cb-benchmarks',
+    coolpipe: 'coolpipe.html',
+    'cp-benchmarks': 'coolpipe.html#cp-benchmarks',
+    coollbm: 'coollbm.html',
+    latticeurbanwind: 'latticeurbanwind.html',
+  };
+
+  if (currentPage === 'home') {
+    const initHash = (window.location.hash || '').replace('#', '').toLowerCase();
+    if (legacyHashRedirects[initHash]) {
+      window.location.replace(legacyHashRedirects[initHash]);
+      return;
+    }
+  }
+
   const navbar = document.getElementById('navbar');
   const progressBar = document.getElementById('scrollProgress');
   const navDropdown = document.getElementById('softwareDropdown');
@@ -77,12 +96,11 @@
   const navDropItems = Array.from(document.querySelectorAll('.nav-drop-item[data-section]'));
   const topNavLinks = Array.from(document.querySelectorAll('.nav-links > a[data-section]'));
   const softwareIds = new Set(['streamcenter', 'coolbox', 'coolpipe', 'coollbm', 'latticeurbanwind']);
-  const allTrackedIds = ['streamcenter', 'coolbox', 'coollbm', 'latticeurbanwind', 'compare', 'access'];
+  const allTrackedIds = ['streamcenter', 'coolbox', 'coolpipe', 'coollbm', 'latticeurbanwind', 'compare', 'access'];
   const trackedSections = allTrackedIds
     .map((id) => document.getElementById(id))
     .filter(Boolean);
   const lightSections = Array.from(document.querySelectorAll('.chapter-light, .chapter-titanium'));
-  let activeCh2Solver = 'coolbox';
 
   function setSoftwareMenu(open) {
     if (!navDropdown || !navDropdownTrigger) return;
@@ -133,17 +151,23 @@
       navbar.classList.toggle('on-light', isOnLight);
     }
 
+    if (softwareIds.has(currentPage)) {
+      if (navDropdownTrigger) navDropdownTrigger.classList.add('active');
+      navDropItems.forEach((a) => a.classList.toggle('active', a.dataset.section === currentPage));
+      topNavLinks.forEach((a) => a.classList.remove('active'));
+      return;
+    }
+
     const probeY = scrollTop + window.innerHeight * 0.28;
     let activeId = '';
     for (const sec of trackedSections) {
       if (sec.offsetTop <= probeY) activeId = sec.id;
     }
-    const displayActiveId = activeId === 'coolbox' ? activeCh2Solver : activeId;
 
     if (navDropdownTrigger) {
-      navDropdownTrigger.classList.toggle('active', softwareIds.has(displayActiveId));
+      navDropdownTrigger.classList.toggle('active', softwareIds.has(activeId));
     }
-    navDropItems.forEach((a) => a.classList.toggle('active', a.dataset.section === displayActiveId));
+    navDropItems.forEach((a) => a.classList.toggle('active', a.dataset.section === activeId));
     topNavLinks.forEach((a) => a.classList.toggle('active', a.dataset.section === activeId));
   }
 
@@ -608,25 +632,27 @@
     }
   }
 
-  scpFilters.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      if (btn.dataset.cat === selectedSolverCat) return;
-      scpFilters.forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      renderScpSolvers(btn.dataset.cat, true);
+  if (scpGrid) {
+    scpFilters.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (btn.dataset.cat === selectedSolverCat) return;
+        scpFilters.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderScpSolvers(btn.dataset.cat, true);
+      });
     });
-  });
-  renderScpSolvers('all', false);
+    renderScpSolvers('all', false);
 
-  registerHeightLock(() => {
-    if (scpGridWrap) scpGridWrap.style.height = 'auto';
-    measureMaxHeight(
-      scpDetail,
-      SCP_SOLVERS,
-      (s) => renderScpDetail(s),
-      () => renderScpDetail(SCP_SOLVERS.find((x) => x.code === selectedSolverCode) || SCP_SOLVERS[0])
-    );
-  });
+    registerHeightLock(() => {
+      if (scpGridWrap) scpGridWrap.style.height = 'auto';
+      measureMaxHeight(
+        scpDetail,
+        SCP_SOLVERS,
+        (s) => renderScpDetail(s),
+        () => renderScpDetail(SCP_SOLVERS.find((x) => x.code === selectedSolverCode) || SCP_SOLVERS[0])
+      );
+    });
+  }
 
   /* ------------------------------------------------------------------------
      6. Animated Bar Chart Renderer (Synchronous Reflow + Smooth Auto-Height)
@@ -677,6 +703,7 @@
   }
 
   function wireBenchChart(tabsSelector, chartEl, footnoteEl, configMap, defaultKey) {
+    if (!chartEl) return;
     let activeKey = defaultKey;
     const tabs = document.querySelectorAll(tabsSelector);
     tabs.forEach((btn) => {
@@ -954,24 +981,26 @@
     }
   }
 
-  cbFamilyTabs.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      cbFamilyTabs.forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      selectCbFamily(btn.dataset.family);
+  if (cbDomainSvg || cbFamilyInfo) {
+    cbFamilyTabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        cbFamilyTabs.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectCbFamily(btn.dataset.family);
+      });
     });
-  });
-  selectCbFamily('FCF');
+    selectCbFamily('FCF');
 
-  registerHeightLock(() => {
-    const saved = activeCbFamily;
-    measureMaxHeight(
-      cbFamilyInfo,
-      Object.keys(CB_FAMILIES),
-      (k) => selectCbFamily(k),
-      () => selectCbFamily(saved)
-    );
-  });
+    registerHeightLock(() => {
+      const saved = activeCbFamily;
+      measureMaxHeight(
+        cbFamilyInfo,
+        Object.keys(CB_FAMILIES),
+        (k) => selectCbFamily(k),
+        () => selectCbFamily(saved)
+      );
+    });
+  }
 
   /* ------------------------------------------------------------------------
      9. CoolBox Benchmarks (NVIDIA GH200 96 GB)
@@ -1125,61 +1154,8 @@
   );
 
   /* ------------------------------------------------------------------------
-     9B. Chapter 02 Dual-Solver Switcher (CoolBox ↔ CoolPipe) & CoolPipe Modules
+     9B. CoolPipe — Cylindrical Regime Explorer & GH200 Benchmarks
      ------------------------------------------------------------------------ */
-  const ch2Tabs = Array.from(document.querySelectorAll('#ch2SolverSwitcher .solver-tab-btn'));
-  const paneCoolBox = document.getElementById('pane-coolbox');
-  const paneCoolPipe = document.getElementById('pane-coolpipe');
-
-  function activateCh2Solver(solverName, opts = {}) {
-    const target = solverName === 'coolpipe' ? 'coolpipe' : 'coolbox';
-    activeCh2Solver = target;
-    ch2Tabs.forEach((btn) => {
-      const isAct = btn.dataset.solverPanel === target;
-      btn.classList.toggle('active', isAct);
-      btn.setAttribute('aria-selected', String(isAct));
-    });
-    if (paneCoolBox) paneCoolBox.classList.toggle('active', target === 'coolbox');
-    if (paneCoolPipe) paneCoolPipe.classList.toggle('active', target === 'coolpipe');
-    updateScrollUI();
-    requestAnimationFrame(() => {
-      runAllHeightLocks();
-    });
-    if (opts.scrollTo) {
-      const anchor = document.getElementById(opts.scrollTo) || document.getElementById('coolbox');
-      if (anchor) anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  }
-
-  ch2Tabs.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      activateCh2Solver(btn.dataset.solverPanel);
-    });
-  });
-
-  document.querySelectorAll('[data-solver-tab]').forEach((link) => {
-    link.addEventListener('click', (e) => {
-      const targetTab = link.dataset.solverTab;
-      if (targetTab === 'coolbox' || targetTab === 'coolpipe') {
-        e.preventDefault();
-        activateCh2Solver(targetTab, { scrollTo: 'coolbox' });
-        if (history.replaceState) {
-          history.replaceState(null, '', `#${targetTab}`);
-        }
-      }
-    });
-  });
-
-  function syncSolverFromHash() {
-    const h = (window.location.hash || '').replace('#', '').toLowerCase();
-    if (h === 'coolpipe' || h === 'cp-benchmarks') {
-      activateCh2Solver('coolpipe');
-    } else if (h === 'coolbox' || h === 'cb-benchmarks') {
-      activateCh2Solver('coolbox');
-    }
-  }
-  window.addEventListener('hashchange', syncSolverFromHash);
-
   const CP_REGIMES = {
     poiseuille: {
       badge: 'Constant Mass Flux · Constant Pressure Gradient',
@@ -1207,7 +1183,7 @@
       mode: 'rotating',
       basis: 'Pole-regular cylindrical spectral operators with exact radial-azimuthal Coriolis coupling',
       physics: 'Captures solid-body rotation drag suppression, helical swirl modes & destabilized shear layers',
-      integrators: 'All 6 IMEX/ETD integrators with full FP64 CPU and multi-GPU CUDA execution',
+      integrators: 'All 6 IMEX/ETD integrators with full FP64 CPU and multi-GPU execution',
       rheology: 'Newtonian, generalized-Newtonian, and viscoelastic rotating pipe turbulence',
       desc: 'Investigates swirling flow relaminarization, secondary centrifugal instabilities, and turbulent momentum transfer in rotating pipes.',
     },
@@ -1305,24 +1281,26 @@
     }
   }
 
-  cpRegimeTabs.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      cpRegimeTabs.forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      selectCpRegime(btn.dataset.regime);
+  if (cpDomainSvg || cpRegimeInfo) {
+    cpRegimeTabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        cpRegimeTabs.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectCpRegime(btn.dataset.regime);
+      });
     });
-  });
-  selectCpRegime('poiseuille');
+    selectCpRegime('poiseuille');
 
-  registerHeightLock(() => {
-    const saved = activeCpRegime;
-    measureMaxHeight(
-      cpRegimeInfo,
-      Object.keys(CP_REGIMES),
-      (k) => selectCpRegime(k),
-      () => selectCpRegime(saved)
-    );
-  });
+    registerHeightLock(() => {
+      const saved = activeCpRegime;
+      measureMaxHeight(
+        cpRegimeInfo,
+        Object.keys(CP_REGIMES),
+        (k) => selectCpRegime(k),
+        () => selectCpRegime(saved)
+      );
+    });
+  }
 
   const CP_BENCH = {
     grid: {
@@ -1479,8 +1457,6 @@
     'grid'
   );
 
-  syncSolverFromHash();
-
   /* ------------------------------------------------------------------------
      10. LatticeUrbanWind — 3-Mode Switcher & GH200 Peer LES Benchmark
      ------------------------------------------------------------------------ */
@@ -1543,24 +1519,26 @@
     `;
   }
 
-  luwModeTabs.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      luwModeTabs.forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      selectLuwMode(btn.dataset.mode);
+  if (luwModePanel) {
+    luwModeTabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        luwModeTabs.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectLuwMode(btn.dataset.mode);
+      });
     });
-  });
-  selectLuwMode('nwp');
+    selectLuwMode('nwp');
 
-  registerHeightLock(() => {
-    const saved = activeLuwMode;
-    measureMaxHeight(
-      luwModePanel,
-      Object.keys(LUW_MODES),
-      (k) => selectLuwMode(k),
-      () => selectLuwMode(saved)
-    );
-  });
+    registerHeightLock(() => {
+      const saved = activeLuwMode;
+      measureMaxHeight(
+        luwModePanel,
+        Object.keys(LUW_MODES),
+        (k) => selectLuwMode(k),
+        () => selectLuwMode(saved)
+      );
+    });
+  }
 
   // LatticeUrbanWind Peer Urban LES Benchmark (Moved from CoolLBM)
   const LUW_PEER_LES = {
@@ -1879,6 +1857,16 @@
       const { subject, body } = buildRequestDraft();
       copyText(`To: huanxia.wei@manchester.ac.uk\nSubject: ${subject}\n\n${body}`, 'Copied full inquiry email draft');
     });
+  }
+
+  const requestedProductParam = new URLSearchParams(window.location.search).get('product');
+  if (requestedProductParam) {
+    const checkboxes = Array.from(document.querySelectorAll('.access-check input'));
+    if (checkboxes.some((chk) => chk.value === requestedProductParam)) {
+      checkboxes.forEach((chk) => {
+        chk.checked = chk.value === requestedProductParam;
+      });
+    }
   }
 
   document.querySelectorAll('[data-request-product]').forEach((btn) => {
