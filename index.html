@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>COOL-Series Fluids Software — GPU-Native CFD, DNS &amp; Flow Analysis</title>
-  <meta name="description" content="COOL-Series Fluids Software by Huanxia Wei: StreamCenter+, CoolBox, CoolPipe, CoolLBM, and LatticeUrbanWind — Superfast GPU-native/resident engines for flow diagnostics, Cartesian and cylindrical pseudo-spectral DNS with extreme rheology, lattice Boltzmann CFD, and megacity wind modeling." />
+  <meta name="description" content="COOL-Series Fluids Software by Huanxia Wei: CoolLBM, LatticeUrbanWind, StreamCenter+, CoolBox, and CoolPipe — Superfast GPU-native/resident engines for flow diagnostics, Cartesian and cylindrical pseudo-spectral DNS with extreme rheology, lattice Boltzmann CFD, and megacity wind modeling." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -35,6 +35,20 @@
           </svg>
         </button>
         <div class="nav-dropdown-menu" id="softwareDropdownMenu" role="menu">
+          <a href="coollbm.html" class="nav-drop-item" data-section="coollbm" style="--item-accent:#6366f1;" role="menuitem">
+            <span class="nav-drop-dot"></span>
+            <span>
+              <span class="nav-drop-title">CoolLBM</span>
+              <span class="nav-drop-sub">General GPU LBM Solver</span>
+            </span>
+          </a>
+          <a href="latticeurbanwind.html" class="nav-drop-item" data-section="latticeurbanwind" style="--item-accent:#10b981;" role="menuitem">
+            <span class="nav-drop-dot"></span>
+            <span>
+              <span class="nav-drop-title">LatticeUrbanWind</span>
+              <span class="nav-drop-sub">Multi-Scale Urban Wind</span>
+            </span>
+          </a>
           <a href="streamcenter.html" class="nav-drop-item" data-section="streamcenter" style="--item-accent:#38bdf8;" role="menuitem">
             <span class="nav-drop-dot"></span>
             <span>
@@ -54,20 +68,6 @@
             <span>
               <span class="nav-drop-title">CoolPipe</span>
               <span class="nav-drop-sub">Cylindrical Pipe DNS</span>
-            </span>
-          </a>
-          <a href="coollbm.html" class="nav-drop-item" data-section="coollbm" style="--item-accent:#6366f1;" role="menuitem">
-            <span class="nav-drop-dot"></span>
-            <span>
-              <span class="nav-drop-title">CoolLBM</span>
-              <span class="nav-drop-sub">General GPU LBM Solver</span>
-            </span>
-          </a>
-          <a href="latticeurbanwind.html" class="nav-drop-item" data-section="latticeurbanwind" style="--item-accent:#10b981;" role="menuitem">
-            <span class="nav-drop-dot"></span>
-            <span>
-              <span class="nav-drop-title">LatticeUrbanWind</span>
-              <span class="nav-drop-sub">Multi-Scale Urban Wind</span>
             </span>
           </a>
         </div>
@@ -90,11 +90,11 @@
 
   <div class="mobile-drawer" id="mobileDrawer">
     <div class="mobile-drawer-label">Software</div>
-    <a href="streamcenter.html">01 · StreamCenter+</a>
-    <a href="coolbox.html">02 · CoolBox</a>
-    <a href="coolpipe.html">03 · CoolPipe</a>
-    <a href="coollbm.html">04 · CoolLBM</a>
-    <a href="latticeurbanwind.html">05 · LatticeUrbanWind</a>
+    <a href="coollbm.html">01 · CoolLBM</a>
+    <a href="latticeurbanwind.html">02 · LatticeUrbanWind</a>
+    <a href="streamcenter.html">03 · StreamCenter+</a>
+    <a href="coolbox.html">04 · CoolBox</a>
+    <a href="coolpipe.html">05 · CoolPipe</a>
     <div class="mobile-drawer-label" style="margin-top:6px;">Overview</div>
     <a href="#compare">Compare All Five</a>
     <a href="#access">Publications</a>
@@ -131,63 +131,6 @@
       <div class="hero-showcase-grid" id="solvers" data-reveal style="--reveal-delay: 220ms;">
         <div class="hero-product-col">
           <div class="metric-pill">
-            <div class="metric-val" data-count="95.2" data-decimals="1" data-suffix="%">95.2%</div>
-            <div class="metric-label">32-GPU strong scaling on 1B+ seeds</div>
-            <div class="metric-tag" style="color: #38bdf8;">StreamCenter+ · ROM &amp; LCS</div>
-          </div>
-          <a href="streamcenter.html" class="dock-card" style="--card-accent: #38bdf8;">
-            <div>
-              <div class="dock-thumb">
-                <img src="assets/images/scp-gui-streamcodex.png" alt="StreamCenter+ GUI with 3D Carreau FTLE and StreamCodex AI sidebar" loading="eager" />
-              </div>
-              <div class="dock-badge">01 · ROM &amp; Flow Analysis</div>
-              <h3>StreamCenter+</h3>
-              <p>14 GPU modal, Lagrangian, vortex &amp; nonlinear solvers with OSPRay ray tracing and StreamCodex AI.</p>
-            </div>
-            <div class="dock-foot"><span>Explore →</span></div>
-          </a>
-        </div>
-
-        <div class="hero-product-col">
-          <div class="metric-pill">
-            <div class="metric-val" data-count="1000000" data-prefix=">" data-suffix="">&gt;1,000,000</div>
-            <div class="metric-label">DNS steps per GPU-hour (192×134×416)</div>
-            <div class="metric-tag" style="color: #fb7185;">CoolBox · Cartesian DNS</div>
-          </div>
-          <a href="coolbox.html" class="dock-card" style="--card-accent: #e11d48;">
-            <div>
-              <div class="dock-thumb" style="background:#fff;">
-                <img src="assets/images/coolbox-viscoelastic-3d.png?v=20261209a" alt="CoolBox 3D viscoelastic FENE-P channel DNS polymer stretching sheets and core streaks" loading="eager" />
-              </div>
-              <div class="dock-badge">02 · Cartesian Spectral DNS</div>
-              <h3>CoolBox</h3>
-              <p>All 8 Fourier–Chebyshev geometries, rich non-Newtonian &amp; high-Wi rheology, and agent-ready workflows.</p>
-            </div>
-            <div class="dock-foot"><span>Explore →</span></div>
-          </a>
-        </div>
-
-        <div class="hero-product-col">
-          <div class="metric-pill">
-            <div class="metric-val" id="heroCoolPipeVal" data-count="565" data-suffix=" step/s">565 step/s</div>
-            <div class="metric-label" id="heroCoolPipeLbl">1× GH200 FP64 pipe DNS (128×96×32)</div>
-            <div class="metric-tag" style="color: #fb923c;">CoolPipe · Pipe DNS</div>
-          </div>
-          <a href="coolpipe.html" class="dock-card" style="--card-accent: #fb923c;">
-            <div>
-              <div class="dock-thumb" style="background:#fff;">
-                <img src="assets/images/coolpipe-mdr-3d.png?v=20261209a" alt="CoolPipe 3D viscoelastic Virk MDR pipe DNS polymer sheets and core streaks" loading="eager" />
-              </div>
-              <div class="dock-badge">03 · Cylindrical Pipe DNS</div>
-              <h3>CoolPipe</h3>
-              <p>Pole-regular circular pipe DNS spanning Newtonian, generalized-Newtonian, and high-Wi Virk MDR flows.</p>
-            </div>
-            <div class="dock-foot"><span>Explore →</span></div>
-          </a>
-        </div>
-
-        <div class="hero-product-col">
-          <div class="metric-pill">
             <div class="metric-val" data-count="37800" data-suffix=" MLUPS">37,800 MLUPS</div>
             <div class="metric-label">Single-GPU peak (NVIDIA GH200)</div>
             <div class="metric-tag" style="color: #a5b4fc;">CoolLBM · GPU LBM/IBM</div>
@@ -197,7 +140,7 @@
               <div class="dock-thumb">
                 <img src="assets/images/coollbm-sphere-hairpin-3d.png?v=20261209a" alt="CoolLBM 3D periodic hairpin vortex street behind a metallic sphere colored by streamwise vorticity" loading="eager" />
               </div>
-              <div class="dock-badge">04 · General LBM Solver</div>
+              <div class="dock-badge">01 · General LBM Solver</div>
               <h3>CoolLBM</h3>
               <p>GPU-resident D3Q19/D3Q27 solver with FP16C compression, SurfaceIBM, thermal buoyancy, nesting &amp; MPI.</p>
             </div>
@@ -216,9 +159,66 @@
               <div class="dock-thumb">
                 <img src="assets/images/luw-shanghai-3d.jpg" alt="LatticeUrbanWind 3D Shanghai urban wind field around skyscrapers" loading="eager" />
               </div>
-              <div class="dock-badge">05 · Multi-Scale Urban Wind</div>
+              <div class="dock-badge">02 · Multi-Scale Urban Wind</div>
               <h3>LatticeUrbanWind</h3>
               <p>Integrated platform coupling NWP, ERA5, and Doppler LiDAR to meter-scale urban LBM-LES via CoolLBM.</p>
+            </div>
+            <div class="dock-foot"><span>Explore →</span></div>
+          </a>
+        </div>
+
+        <div class="hero-product-col">
+          <div class="metric-pill">
+            <div class="metric-val" data-count="95.2" data-decimals="1" data-suffix="%">95.2%</div>
+            <div class="metric-label">32-GPU strong scaling on 1B+ seeds</div>
+            <div class="metric-tag" style="color: #38bdf8;">StreamCenter+ · ROM &amp; LCS</div>
+          </div>
+          <a href="streamcenter.html" class="dock-card" style="--card-accent: #38bdf8;">
+            <div>
+              <div class="dock-thumb">
+                <img src="assets/images/scp-gui-streamcodex.png" alt="StreamCenter+ GUI with 3D Carreau FTLE and StreamCodex AI sidebar" loading="eager" />
+              </div>
+              <div class="dock-badge">03 · ROM &amp; Flow Analysis</div>
+              <h3>StreamCenter+</h3>
+              <p>14 GPU modal, Lagrangian, vortex &amp; nonlinear solvers with OSPRay ray tracing and StreamCodex AI.</p>
+            </div>
+            <div class="dock-foot"><span>Explore →</span></div>
+          </a>
+        </div>
+
+        <div class="hero-product-col">
+          <div class="metric-pill">
+            <div class="metric-val" data-count="1000000" data-prefix=">" data-suffix="">&gt;1,000,000</div>
+            <div class="metric-label">DNS steps per GPU-hour (192×134×416)</div>
+            <div class="metric-tag" style="color: #fb7185;">CoolBox · Cartesian DNS</div>
+          </div>
+          <a href="coolbox.html" class="dock-card" style="--card-accent: #e11d48;">
+            <div>
+              <div class="dock-thumb" style="background:#fff;">
+                <img src="assets/images/coolbox-viscoelastic-3d.png?v=20261209a" alt="CoolBox 3D viscoelastic FENE-P channel DNS polymer stretching sheets and core streaks" loading="eager" />
+              </div>
+              <div class="dock-badge">04 · Cartesian Spectral DNS</div>
+              <h3>CoolBox</h3>
+              <p>All 8 Fourier–Chebyshev geometries, rich non-Newtonian &amp; high-Wi rheology, and agent-ready workflows.</p>
+            </div>
+            <div class="dock-foot"><span>Explore →</span></div>
+          </a>
+        </div>
+
+        <div class="hero-product-col">
+          <div class="metric-pill">
+            <div class="metric-val" id="heroCoolPipeVal" data-count="565" data-suffix=" step/s">565 step/s</div>
+            <div class="metric-label" id="heroCoolPipeLbl">1× GH200 FP64 pipe DNS (128×96×32)</div>
+            <div class="metric-tag" style="color: #fb923c;">CoolPipe · Pipe DNS</div>
+          </div>
+          <a href="coolpipe.html" class="dock-card" style="--card-accent: #fb923c;">
+            <div>
+              <div class="dock-thumb" style="background:#fff;">
+                <img src="assets/images/coolpipe-mdr-3d.png?v=20261209a" alt="CoolPipe 3D viscoelastic Virk MDR pipe DNS polymer sheets and core streaks" loading="eager" />
+              </div>
+              <div class="dock-badge">05 · Cylindrical Pipe DNS</div>
+              <h3>CoolPipe</h3>
+              <p>Pole-regular circular pipe DNS spanning Newtonian, generalized-Newtonian, and high-Wi Virk MDR flows.</p>
             </div>
             <div class="dock-foot"><span>Explore →</span></div>
           </a>
@@ -240,11 +240,11 @@
         </div>
         <div class="seg-group" id="compareFilter">
           <button type="button" class="seg-btn active" data-col="all">All Five</button>
+          <button type="button" class="seg-btn" data-col="lbm">CoolLBM</button>
+          <button type="button" class="seg-btn" data-col="luw">LatticeUrbanWind</button>
           <button type="button" class="seg-btn" data-col="scp">StreamCenter+</button>
           <button type="button" class="seg-btn" data-col="cb">CoolBox</button>
           <button type="button" class="seg-btn" data-col="cp">CoolPipe</button>
-          <button type="button" class="seg-btn" data-col="lbm">CoolLBM</button>
-          <button type="button" class="seg-btn" data-col="luw">LatticeUrbanWind</button>
         </div>
       </div>
 
@@ -253,69 +253,69 @@
           <thead>
             <tr>
               <th>Specification</th>
+              <th data-col-id="lbm"><a href="coollbm.html" class="compare-head-link">CoolLBM ↗ <span style="color:#a5b4fc;">General LBM Solver</span></a></th>
+              <th data-col-id="luw"><a href="latticeurbanwind.html" class="compare-head-link">LatticeUrbanWind ↗ <span style="color:var(--luw-primary);">Urban Wind Platform</span></a></th>
               <th data-col-id="scp"><a href="streamcenter.html" class="compare-head-link">StreamCenter+ ↗ <span style="color:var(--scp-primary);">ROM &amp; Flow Analysis</span></a></th>
               <th data-col-id="cb"><a href="coolbox.html" class="compare-head-link">CoolBox ↗ <span style="color:#fb7185;">Cartesian Spectral DNS</span></a></th>
               <th data-col-id="cp"><a href="coolpipe.html" class="compare-head-link">CoolPipe ↗ <span style="color:#fb923c;">Cylindrical Pipe DNS</span></a></th>
-              <th data-col-id="lbm"><a href="coollbm.html" class="compare-head-link">CoolLBM ↗ <span style="color:#a5b4fc;">General LBM Solver</span></a></th>
-              <th data-col-id="luw"><a href="latticeurbanwind.html" class="compare-head-link">LatticeUrbanWind ↗ <span style="color:var(--luw-primary);">Urban Wind Platform</span></a></th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <th>Core Domain</th>
+              <td data-col-id="lbm">General 3D external/internal CFD, bluff-body wakes, buoyancy &amp; dispersion</td>
+              <td data-col-id="luw">City-scale, airport &amp; complex-terrain 3D atmospheric-to-microscale wind</td>
               <td data-col-id="scp">Post-processing, coherent-structure extraction, ROM &amp; mechanism discovery</td>
               <td data-col-id="cb">High-order DNS of wall-bounded, duct, box &amp; periodic turbulence</td>
               <td data-col-id="cp">High-order DNS of straight, rotating &amp; pulsatile circular pipe turbulence</td>
-              <td data-col-id="lbm">General 3D external/internal CFD, bluff-body wakes, buoyancy &amp; dispersion</td>
-              <td data-col-id="luw">City-scale, airport &amp; complex-terrain 3D atmospheric-to-microscale wind</td>
             </tr>
             <tr>
               <th>Numerical Method</th>
+              <td data-col-id="lbm">Esoteric-Pull D3Q19/D3Q27, Smagorinsky LES, log-law wall models, SurfaceIBM, D3Q7/Q19 thermal</td>
+              <td data-col-id="luw">Multi-source NWP/ERA5/LiDAR downscaling, ellipsoidal UTM, flux-corrected LBM-LES via CoolLBM</td>
               <td data-col-id="scp">FTLE/FSLE (Euler–RK6, WENO5), td/fdSPOD, DMD, mPOD, KPOD, WaveletPOD, TOD, MD, VORT, Liutex, LWHA</td>
               <td data-col-id="cb">8 Fourier–Chebyshev geometries, high-order IMEX/ETD, dynamic CFL &amp; adaptive grids</td>
               <td data-col-id="cp">Pole-regular Gauss–Radau Chebyshev + Fourier (z, θ), helical Stokes basis, IMEX/ETD &amp; zero-diffusion TVD</td>
-              <td data-col-id="lbm">Esoteric-Pull D3Q19/D3Q27, Smagorinsky LES, log-law wall models, SurfaceIBM, D3Q7/Q19 thermal</td>
-              <td data-col-id="luw">Multi-source NWP/ERA5/LiDAR downscaling, ellipsoidal UTM, flux-corrected LBM-LES via CoolLBM</td>
             </tr>
             <tr>
               <th>Fluid &amp; Physics</th>
+              <td data-col-id="lbm">Isothermal &amp; Boussinesq buoyancy, watertight STL geometries, Euler–RK6 passive particles</td>
+              <td data-col-id="luw">Urban buildings, topography, Coriolis, thermal stratification, synthetic turbulence, tracers</td>
               <td data-col-id="scp">Any 2D/3D unsteady velocity, pressure, vorticity or scalar dataset</td>
               <td data-col-id="cb">Newtonian, Carreau, Herschel–Bulkley, Oldroyd-B, LPTT, EPTT &amp; FENE-P (High-Wi capability)</td>
               <td data-col-id="cp">Newtonian, Carreau, Herschel–Bulkley, Power-Law, Oldroyd-B, LPTT, EPTT &amp; FENE-P (Virk MDR &amp; rotation)</td>
-              <td data-col-id="lbm">Isothermal &amp; Boussinesq buoyancy, watertight STL geometries, Euler–RK6 passive particles</td>
-              <td data-col-id="luw">Urban buildings, topography, Coriolis, thermal stratification, synthetic turbulence, tracers</td>
             </tr>
             <tr>
               <th>Precision &amp; Compute</th>
+              <td data-col-id="lbm">Native CUDA C++ + runtime JIT; FP32 &amp; compact FP16C (2.25× speed, 32% less VRAM)</td>
+              <td data-col-id="luw">Pure C++20 native pipeline + CUDA GPU acceleration via CoolLBM</td>
               <td data-col-id="scp">FP64/FP32 multicore CPU + native CUDA (Turing → Blackwell) + cuDNN</td>
               <td data-col-id="cb">FP64 &amp; FP32 CPU/CUDA, cuFFTMp + NVSHMEM, NVIDIA cuDSS direct duct solver</td>
               <td data-col-id="cp">Full FP64 OpenMP CPU &amp; native single/multi-GPU CUDA with cuFFT acceleration</td>
-              <td data-col-id="lbm">Native CUDA C++ + runtime JIT; FP32 &amp; compact FP16C (2.25× speed, 32% less VRAM)</td>
-              <td data-col-id="luw">Pure C++20 native pipeline + CUDA GPU acceleration via CoolLBM</td>
             </tr>
             <tr>
               <th>Parallel Scaling</th>
+              <td data-col-id="lbm">3D Cartesian P2P multi-GPU, multi-node MPI, GPU-resident vertical nesting</td>
+              <td data-col-id="luw">Multi-GPU single node &amp; multi-node MPI; tested &gt;10 billion cells</td>
               <td data-col-id="scp">Multicore CPU, multi-GPU &amp; multi-node MPI (95.2% 32-GPU FSLE efficiency)</td>
               <td data-col-id="cb">Single/multi-GPU wavenumber partitioning &amp; multi-GPU MPI / NVSHMEM</td>
               <td data-col-id="cp">Multicore OpenMP CPU &amp; native single/multi-GPU CUDA (1–4 GPUs per node)</td>
-              <td data-col-id="lbm">3D Cartesian P2P multi-GPU, multi-node MPI, GPU-resident vertical nesting</td>
-              <td data-col-id="luw">Multi-GPU single node &amp; multi-node MPI; tested &gt;10 billion cells</td>
             </tr>
             <tr>
               <th>Headline Speed</th>
+              <td data-col-id="lbm"><strong>37,800 MLUPS</strong> (1× GH200 FP16C) · <strong>12,000 step/s</strong> (128³) · <strong>282 step/s</strong> (512³)</td>
+              <td data-col-id="luw"><strong>14.3×</strong> STAR-CCM+ LES (1× GH200); <strong>~5 min</strong> Guangzhou (116M, 1× A800)</td>
               <td data-col-id="scp"><strong>2.60 ms</strong> 3D 256³ FTLE (4× GH200); <strong>44.5×</strong> vs Aquila-LCS GPU</td>
               <td data-col-id="cb"><strong>&gt;1M steps/GPU-hr</strong>; <strong>350 step/s</strong> (256³ FP64, 4× GH200); 12×–347× peers</td>
               <td data-col-id="cp" id="compareCpSpeed"><strong>565 step/s</strong> (128×96×32) · <strong>250 step/s</strong> (192×128×40, 1× GH200 FP64) · <strong>69.7%</strong> MDR</td>
-              <td data-col-id="lbm"><strong>37,800 MLUPS</strong> (1× GH200 FP16C) · <strong>12,000 step/s</strong> (128³) · <strong>282 step/s</strong> (512³)</td>
-              <td data-col-id="luw"><strong>14.3×</strong> STAR-CCM+ LES (1× GH200); <strong>~5 min</strong> Guangzhou (116M, 1× A800)</td>
             </tr>
             <tr>
               <th>Interface &amp; I/O</th>
+              <td data-col-id="lbm">Standalone C++ API &amp; CLI; STL, VTK/VTKHDF, NetCDF, GPU online statistics &amp; probes</td>
+              <td data-col-id="luw">LUW Studio Qt6/VTK GUI + native CLI; NetCDF, Shapefile, DEM, STL, VTK</td>
               <td data-col-id="scp">Qt6/VTK/OSPRay GUI, StreamCodex AI, CLI; VTK, Nek5000/NekRS, OpenFOAM, EnSight, Tecplot</td>
               <td data-col-id="cb">Unified CLI, optional Qt6 workbench, agent-ready workflow; VTK &amp; reproducible checkpoints</td>
               <td data-col-id="cp">Unified CLI, online radial statistics &amp; budgets, cylindrical/3D VTK &amp; checkpoints</td>
-              <td data-col-id="lbm">Standalone C++ API &amp; CLI; STL, VTK/VTKHDF, NetCDF, GPU online statistics &amp; probes</td>
-              <td data-col-id="luw">LUW Studio Qt6/VTK GUI + native CLI; NetCDF, Shapefile, DEM, STL, VTK</td>
             </tr>
           </tbody>
         </table>
@@ -427,11 +427,11 @@
           <div>
             <span class="form-label">1. Select Software Product(s)</span>
             <div class="checkbox-grid">
-              <label class="access-check"><input type="checkbox" value="StreamCenter+" checked /> StreamCenter+</label>
+              <label class="access-check"><input type="checkbox" value="CoolLBM" checked /> CoolLBM</label>
+              <label class="access-check"><input type="checkbox" value="LatticeUrbanWind" /> LatticeUrbanWind</label>
+              <label class="access-check"><input type="checkbox" value="StreamCenter+" /> StreamCenter+</label>
               <label class="access-check"><input type="checkbox" value="CoolBox" /> CoolBox</label>
               <label class="access-check"><input type="checkbox" value="CoolPipe" /> CoolPipe</label>
-              <label class="access-check"><input type="checkbox" value="CoolLBM" /> CoolLBM</label>
-              <label class="access-check"><input type="checkbox" value="LatticeUrbanWind" /> LatticeUrbanWind</label>
             </div>
           </div>
 
@@ -486,15 +486,15 @@
     <div class="container footer-inner">
       <div>© 2026 <strong>COOL-Series Fluids Software by Huanxia Wei</strong> · The University of Manchester.</div>
       <div class="footer-links">
+        <a href="coollbm.html">CoolLBM</a>
+        <span>·</span>
+        <a href="latticeurbanwind.html">LatticeUrbanWind</a>
+        <span>·</span>
         <a href="streamcenter.html">StreamCenter+</a>
         <span>·</span>
         <a href="coolbox.html">CoolBox</a>
         <span>·</span>
         <a href="coolpipe.html">CoolPipe</a>
-        <span>·</span>
-        <a href="coollbm.html">CoolLBM</a>
-        <span>·</span>
-        <a href="latticeurbanwind.html">LatticeUrbanWind</a>
       </div>
     </div>
   </footer>

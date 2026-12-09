@@ -35,6 +35,20 @@
           </svg>
         </button>
         <div class="nav-dropdown-menu" id="softwareDropdownMenu" role="menu">
+          <a href="coollbm.html" class="nav-drop-item active" data-section="coollbm" style="--item-accent:#6366f1;" role="menuitem" aria-current="page">
+            <span class="nav-drop-dot"></span>
+            <span>
+              <span class="nav-drop-title">CoolLBM</span>
+              <span class="nav-drop-sub">General GPU LBM Solver</span>
+            </span>
+          </a>
+          <a href="latticeurbanwind.html" class="nav-drop-item" data-section="latticeurbanwind" style="--item-accent:#10b981;" role="menuitem">
+            <span class="nav-drop-dot"></span>
+            <span>
+              <span class="nav-drop-title">LatticeUrbanWind</span>
+              <span class="nav-drop-sub">Multi-Scale Urban Wind</span>
+            </span>
+          </a>
           <a href="streamcenter.html" class="nav-drop-item" data-section="streamcenter" style="--item-accent:#38bdf8;" role="menuitem">
             <span class="nav-drop-dot"></span>
             <span>
@@ -54,20 +68,6 @@
             <span>
               <span class="nav-drop-title">CoolPipe</span>
               <span class="nav-drop-sub">Cylindrical Pipe DNS</span>
-            </span>
-          </a>
-          <a href="coollbm.html" class="nav-drop-item active" data-section="coollbm" style="--item-accent:#6366f1;" role="menuitem" aria-current="page">
-            <span class="nav-drop-dot"></span>
-            <span>
-              <span class="nav-drop-title">CoolLBM</span>
-              <span class="nav-drop-sub">General GPU LBM Solver</span>
-            </span>
-          </a>
-          <a href="latticeurbanwind.html" class="nav-drop-item" data-section="latticeurbanwind" style="--item-accent:#10b981;" role="menuitem">
-            <span class="nav-drop-dot"></span>
-            <span>
-              <span class="nav-drop-title">LatticeUrbanWind</span>
-              <span class="nav-drop-sub">Multi-Scale Urban Wind</span>
             </span>
           </a>
         </div>
@@ -90,11 +90,11 @@
 
   <div class="mobile-drawer" id="mobileDrawer">
     <div class="mobile-drawer-label">Software</div>
-    <a href="streamcenter.html">01 · StreamCenter+</a>
-    <a href="coolbox.html">02 · CoolBox</a>
-    <a href="coolpipe.html">03 · CoolPipe</a>
-    <a href="coollbm.html" aria-current="page" style="color: #a5b4fc; font-weight: 700;">04 · CoolLBM</a>
-    <a href="latticeurbanwind.html">05 · LatticeUrbanWind</a>
+    <a href="coollbm.html" aria-current="page" style="color: #a5b4fc; font-weight: 700;">01 · CoolLBM</a>
+    <a href="latticeurbanwind.html">02 · LatticeUrbanWind</a>
+    <a href="streamcenter.html">03 · StreamCenter+</a>
+    <a href="coolbox.html">04 · CoolBox</a>
+    <a href="coolpipe.html">05 · CoolPipe</a>
     <div class="mobile-drawer-label" style="margin-top:6px;">Overview</div>
     <a href="index.html">Main Showcase</a>
     <a href="index.html#compare">Compare All Five</a>
@@ -114,16 +114,16 @@
         <nav class="solver-subnav" aria-label="Solver navigation">
           <a href="index.html" class="subnav-back">← Overview</a>
           <div class="subnav-pills">
-            <a href="streamcenter.html" class="subnav-pill" style="--pill-accent:#38bdf8;">01 · StreamCenter+</a>
-            <a href="coolbox.html" class="subnav-pill" style="--pill-accent:#e11d48;">02 · CoolBox</a>
-            <a href="coolpipe.html" class="subnav-pill" style="--pill-accent:#fb923c;">03 · CoolPipe</a>
-            <a href="coollbm.html" class="subnav-pill active" style="--pill-accent:#6366f1;" aria-current="page">04 · CoolLBM</a>
-            <a href="latticeurbanwind.html" class="subnav-pill" style="--pill-accent:#10b981;">05 · LatticeUrbanWind</a>
+            <a href="coollbm.html" class="subnav-pill active" style="--pill-accent:#6366f1;" aria-current="page">01 · CoolLBM</a>
+            <a href="latticeurbanwind.html" class="subnav-pill" style="--pill-accent:#10b981;">02 · LatticeUrbanWind</a>
+            <a href="streamcenter.html" class="subnav-pill" style="--pill-accent:#38bdf8;">03 · StreamCenter+</a>
+            <a href="coolbox.html" class="subnav-pill" style="--pill-accent:#e11d48;">04 · CoolBox</a>
+            <a href="coolpipe.html" class="subnav-pill" style="--pill-accent:#fb923c;">05 · CoolPipe</a>
           </div>
         </nav>
 
         <div class="section-header-center" data-reveal>
-          <div class="chapter-kicker" style="color: #a5b4fc;">04 · General-Purpose GPU Lattice Boltzmann Solver</div>
+          <div class="chapter-kicker" style="color: #a5b4fc;">01 · General-Purpose GPU Lattice Boltzmann Solver</div>
           <h1 class="chapter-title">CoolLBM</h1>
           <p class="chapter-lead">
             GPU-resident lattice physics — a standalone 3D LBM/LES/IBM solver and the high-throughput core behind LatticeUrbanWind. Up to <strong>37.8 billion updates per second</strong> on a single NVIDIA GH200.
@@ -243,9 +243,9 @@
 
         <!-- Dedicated Solver Page Footer Navigation -->
         <nav class="solver-pager" aria-label="Adjacent solvers" data-reveal>
-          <a href="coolpipe.html" class="pager-card">
-            <span class="pager-dir">← Previous Solver</span>
-            <span class="pager-name">03 · CoolPipe</span>
+          <a href="index.html" class="pager-card">
+            <span class="pager-dir">← Back to Hub</span>
+            <span class="pager-name">All Five Solvers</span>
           </a>
           <a href="index.html#compare" class="pager-card pager-center">
             <span class="pager-dir">Side-by-Side Matrix</span>
@@ -253,7 +253,7 @@
           </a>
           <a href="latticeurbanwind.html" class="pager-card pager-right">
             <span class="pager-dir">Next Solver →</span>
-            <span class="pager-name">05 · LatticeUrbanWind</span>
+            <span class="pager-name">02 · LatticeUrbanWind</span>
           </a>
         </nav>
       </div>
@@ -266,15 +266,15 @@
       <div class="footer-links">
         <a href="index.html">Overview</a>
         <span>·</span>
+        <a href="coollbm.html" aria-current="page">CoolLBM</a>
+        <span>·</span>
+        <a href="latticeurbanwind.html">LatticeUrbanWind</a>
+        <span>·</span>
         <a href="streamcenter.html">StreamCenter+</a>
         <span>·</span>
         <a href="coolbox.html">CoolBox</a>
         <span>·</span>
         <a href="coolpipe.html">CoolPipe</a>
-        <span>·</span>
-        <a href="coollbm.html" aria-current="page">CoolLBM</a>
-        <span>·</span>
-        <a href="latticeurbanwind.html">LatticeUrbanWind</a>
       </div>
     </div>
   </footer>
