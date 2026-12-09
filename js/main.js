@@ -1917,283 +1917,792 @@
   );
 
   /* ------------------------------------------------------------------------
-     11A-2. CoolLBM Rotating Machinery — Native Interactive Rotor Validation
+     11A-2. CoolLBM Rotating Machinery — Synchronized SVG Validation Curves
      ------------------------------------------------------------------------ */
-  const rotorValChart = document.getElementById('rotorValChart');
+  const rotorValStage = document.getElementById('rotorValStage');
+  const rotorValLegend = document.getElementById('rotorValLegend');
   const rotorValFootnote = document.getElementById('rotorValFootnote');
   const rotorValTabs = document.querySelectorAll('#rotorValTabs .seg-btn');
-  const rotorRpmWrap = document.getElementById('rotorRpmWrap');
-  const rotorRpmTabs = document.querySelectorAll('#rotorRpmTabs .seg-btn');
-  const rotorMetricTabs = document.querySelectorAll('#rotorMetricTabs .seg-btn');
 
-  if (rotorValChart) {
-    const ROTOR_SWEEP = {
-      thrust: {
-        footnote:
-          'Six-speed NS62 hover thrust (Rev 4–8 steady mean, zero case tuning) vs STAR-CCM+ FVM-LES: 0.82% mean |ΔT| across 1000–2200 RPM. *On the 2 mm grid (470.5M cells), T = 399.8 N matches Aerocae LBM (398.1 N) within +0.41%.',
-        rows: [
-          {
-            label: '1000 RPM · 3 mm',
-            pct: 20.8,
-            valueText: '171.7 N',
-            inside: '+1.49%',
-            gradient: 'linear-gradient(90deg, #0369a1, #38bdf8)',
-            valColor: '#bae6fd',
-          },
-          {
-            label: '1250 RPM · 3 mm',
-            pct: 32.4,
-            valueText: '267.8 N',
-            inside: '+0.31%',
-            gradient: 'linear-gradient(90deg, #0284c7, #38bdf8)',
-            valColor: '#bae6fd',
-          },
-          {
-            label: '1500 RPM · 3 mm',
-            pct: 46.6,
-            valueText: '385.1 N',
-            inside: '+0.15%',
-            gradient: 'linear-gradient(90deg, #0284c7, #38bdf8, #818cf8)',
-            valColor: '#7dd3fc',
-          },
-          {
-            label: '1500 RPM · 2 mm',
-            pct: 48.4,
-            valueText: '399.8 N',
-            inside: '+0.41%*',
-            gradient: 'linear-gradient(90deg, #059669, #34d399)',
-            valColor: '#6ee7b7',
-          },
-          {
-            label: '1750 RPM · 3 mm',
-            pct: 63.3,
-            valueText: '523.4 N',
-            inside: '−0.23%',
-            gradient: 'linear-gradient(90deg, #4f46e5, #818cf8)',
-            valColor: '#c7d2fe',
-          },
-          {
-            label: '2000 RPM · 3 mm',
-            pct: 82.7,
-            valueText: '683.4 N',
-            inside: '−0.87%',
-            gradient: 'linear-gradient(90deg, #4f46e5, #6366f1, #38bdf8)',
-            valColor: '#c7d2fe',
-          },
-          {
-            label: '2200 RPM · 3 mm',
-            pct: 100,
-            valueText: '826.7 N',
-            inside: '−1.88%',
-            gradient: 'linear-gradient(90deg, #0284c7, #38bdf8, #818cf8)',
-            valColor: '#7dd3fc',
-          },
-        ],
-      },
-      torque: {
-        footnote:
-          'Six-speed NS62 hover torque (Rev 4–8 steady mean) vs STAR-CCM+ FVM-LES. Hover Figure of Merit stays uniform at FM = 0.696–0.709 (3 mm) and reaches 0.740 on the 2 mm grid.',
-        rows: [
-          {
-            label: '1000 RPM · 3 mm',
-            pct: 21.2,
-            valueText: '14.38 N·m',
-            inside: '+4.5%',
-            gradient: 'linear-gradient(90deg, #0369a1, #38bdf8)',
-            valColor: '#bae6fd',
-          },
-          {
-            label: '1250 RPM · 3 mm',
-            pct: 32.8,
-            valueText: '22.22 N·m',
-            inside: '+3.0%',
-            gradient: 'linear-gradient(90deg, #0284c7, #38bdf8)',
-            valColor: '#bae6fd',
-          },
-          {
-            label: '1500 RPM · 3 mm',
-            pct: 47.0,
-            valueText: '31.80 N·m',
-            inside: '+1.3%',
-            gradient: 'linear-gradient(90deg, #0284c7, #38bdf8, #818cf8)',
-            valColor: '#7dd3fc',
-          },
-          {
-            label: '1500 RPM · 2 mm',
-            pct: 47.2,
-            valueText: '32.00 N·m',
-            inside: '+2.0%',
-            gradient: 'linear-gradient(90deg, #059669, #34d399)',
-            valColor: '#6ee7b7',
-          },
-          {
-            label: '1750 RPM · 3 mm',
-            pct: 63.6,
-            valueText: '43.08 N·m',
-            inside: '−3.5%',
-            gradient: 'linear-gradient(90deg, #4f46e5, #818cf8)',
-            valColor: '#c7d2fe',
-          },
-          {
-            label: '2000 RPM · 3 mm',
-            pct: 82.8,
-            valueText: '56.08 N·m',
-            inside: '−5.4%',
-            gradient: 'linear-gradient(90deg, #4f46e5, #6366f1, #38bdf8)',
-            valColor: '#c7d2fe',
-          },
-          {
-            label: '2200 RPM · 3 mm',
-            pct: 100,
-            valueText: '67.73 N·m',
-            inside: '−6.6%',
-            gradient: 'linear-gradient(90deg, #0284c7, #38bdf8, #818cf8)',
-            valColor: '#7dd3fc',
-          },
-        ],
-      },
-    };
+  if (rotorValStage) {
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+    const SURFACE = '#0b1224';
 
-    const ROTOR_BY_RPM = {
-      1000: {
-        T: { cb3: 171.7, fvm: 169.17, aero: 182.67, exp: 169.71, dFvm: '+1.49%' },
-        Q: { cb3: 14.38, fvm: 13.76, aero: 12.33, exp: 12.94, dFvm: '+4.52%' },
-        fm: '0.696',
-        note: '1000 RPM hover (3 mm, Rev 4–8, FM = 0.696): CoolLBM matches STAR-CCM+ FVM-LES within +1.49% and PoF experiment within +1.17%.',
+    const ROTOR_SERIES = [
+      {
+        id: 'cb3',
+        label: 'CoolLBM (3 mm)',
+        short: 'CoolLBM 3 mm',
+        color: '#3987e5',
+        shape: 'circle',
+        dash: '',
+        strokeWidth: 2.4,
+        pointOnly: false,
       },
-      1250: {
-        T: { cb3: 267.81, fvm: 266.98, aero: 282.78, exp: 266.52, dFvm: '+0.31%' },
-        Q: { cb3: 22.22, fvm: 21.58, aero: 20.37, exp: 20.33, dFvm: '+3.00%' },
-        fm: '0.702',
-        note: '1250 RPM hover (3 mm, Rev 4–8, FM = 0.702): CoolLBM agrees with both STAR-CCM+ (+0.31%) and PoF experiment (+0.48%).',
+      {
+        id: 'cb2',
+        label: 'CoolLBM (2 mm)',
+        short: 'CoolLBM 2 mm',
+        color: '#3987e5',
+        shape: 'diamond',
+        dash: '',
+        strokeWidth: 2,
+        pointOnly: true,
       },
-      1500: {
-        T: { cb3: 385.12, cb2: 399.77, fvm: 384.54, aero: 398.14, exp: 388.92, dFvm: '+0.15%', dAero2: '+0.41%' },
-        Q: { cb3: 31.8, cb2: 32.0, fvm: 31.38, aero: 29.92, exp: 29.71, dFvm: '+1.31%', dFvm2: '+1.98%' },
-        fm: '0.705 (3 mm) · 0.740 (2 mm)',
-        note: '1500 RPM nominal hover (FM = 0.705 at 3 mm; 0.740 at 2 mm): 3 mm matches STAR-CCM+ within +0.15% (+0.02% over 10 rev); 2 mm matches Aerocae LBM within +0.41%.',
+      {
+        id: 'fvm',
+        label: 'STAR-CCM+ (FVM-LES)',
+        short: 'STAR-CCM+',
+        color: '#d95926',
+        shape: 'square',
+        dash: '6 4',
+        strokeWidth: 2,
+        pointOnly: false,
       },
-      1750: {
-        T: { cb3: 523.36, fvm: 524.57, aero: 545.47, exp: 544.87, dFvm: '−0.23%' },
-        Q: { cb3: 43.08, fvm: 44.66, aero: 43.14, exp: 41.84, dFvm: '−3.54%' },
-        fm: '0.706',
-        note: '1750 RPM hover (3 mm, Rev 4–8, FM = 0.706): CoolLBM tracks STAR-CCM+ rigid-blade FVM-LES within −0.23% in thrust and Aerocae within −0.16% in torque.',
+      {
+        id: 'aero',
+        label: 'Aerocae (LBM)',
+        short: 'Aerocae LBM',
+        color: '#199e70',
+        shape: 'triangle',
+        dash: '2.5 3.5',
+        strokeWidth: 2,
+        pointOnly: false,
       },
-      2000: {
-        T: { cb3: 683.4, fvm: 689.41, aero: 707.96, exp: 742.3, dFvm: '−0.87%' },
-        Q: { cb3: 56.08, fvm: 59.28, aero: 56.94, exp: 57.45, dFvm: '−5.39%' },
-        fm: '0.708',
-        elastic: true,
-        note: '2000 RPM hover (3 mm, Rev 4–8, FM = 0.708): CoolLBM matches STAR-CCM+ within −0.87% while experiment rises above all rigid-blade CFD solvers due to blade aeroelastic pitch-up.',
+      {
+        id: 'exp',
+        label: 'PoF Experiment',
+        short: 'PoF Exp',
+        color: '#e2e8f0',
+        shape: 'hollow',
+        dash: '',
+        strokeWidth: 1.5,
+        lineOpacity: 0.5,
+        pointOnly: false,
       },
-      2200: {
-        T: { cb3: 826.73, fvm: 842.6, aero: 862.67, exp: 935.47, dFvm: '−1.88%' },
-        Q: { cb3: 67.73, fvm: 72.54, aero: 69.83, exp: 72.95, dFvm: '−6.63%' },
-        fm: '0.709',
-        elastic: true,
-        note: '2200 RPM peak speed (3 mm, Rev 4–8, FM = 0.709): CoolLBM stays within −1.88% of STAR-CCM+; experimental thrust reflects physical blade elastic deflection at high tip speed.',
-      },
-    };
+    ];
 
-    let activeRotorMode = 'thrust';
-    let activeRotorRpm = '1500';
-    let activeRotorMetric = 'T';
-    let rpmWrapTimer = null;
+    const ROTOR_RAW = [
+      { rpm: 1000, cb3T: 171.7, cb3Q: 14.38, cb3FM: 0.6957, fvmT: 169.17, fvmQ: 13.756, aeroT: 182.67, aeroQ: 12.328, expT: 169.71, expQ: 12.942 },
+      { rpm: 1250, cb3T: 267.81, cb3Q: 22.22, cb3FM: 0.7015, fvmT: 266.98, fvmQ: 21.575, aeroT: 282.78, aeroQ: 20.374, expT: 266.52, expQ: 20.328 },
+      { rpm: 1500, cb3T: 385.12, cb3Q: 31.8, cb3FM: 0.7046, cb2T: 399.77, cb2Q: 32.0, cb2FM: 0.7403, fvmT: 384.54, fvmQ: 31.384, aeroT: 398.14, aeroQ: 29.922, expT: 388.92, expQ: 29.713 },
+      { rpm: 1750, cb3T: 523.36, cb3Q: 43.08, cb3FM: 0.7062, fvmT: 524.57, fvmQ: 44.655, aeroT: 545.47, aeroQ: 43.143, expT: 544.87, expQ: 41.841 },
+      { rpm: 2000, cb3T: 683.4, cb3Q: 56.08, cb3FM: 0.7082, fvmT: 689.41, fvmQ: 59.278, aeroT: 707.96, aeroQ: 56.937, expT: 742.3, expQ: 57.453, elastic: true },
+      { rpm: 2200, cb3T: 826.73, cb3Q: 67.73, cb3FM: 0.7093, fvmT: 842.6, fvmQ: 72.543, aeroT: 862.67, aeroQ: 69.827, expT: 935.47, expQ: 72.95, elastic: true },
+    ];
 
-    function buildRpmCompareRows(rpmKey, metricKey) {
-      const entry = ROTOR_BY_RPM[rpmKey];
-      const d = entry[metricKey];
-      const isT = metricKey === 'T';
-      const fmt = (v) => (isT ? `${v.toFixed(1)} N` : `${v.toFixed(2)} N·m`);
-      const vals = [d.cb3, d.fvm, d.aero, d.exp];
-      if (d.cb2 !== undefined) vals.push(d.cb2);
-      const maxVal = Math.max(...vals);
-
-      const rows = [
-        {
-          label: 'CoolLBM (3 mm)',
-          pct: (d.cb3 / maxVal) * 100,
-          valueText: fmt(d.cb3),
-          inside: `${d.dFvm} vs STAR`,
-          gradient: 'linear-gradient(90deg, #0284c7, #38bdf8, #818cf8)',
-          valColor: '#7dd3fc',
+    const ROTOR_DATA = ROTOR_RAW.map((r) => {
+      const calcFM = (T, Q) => r.cb3FM * Math.pow(T / r.cb3T, 1.5) * (r.cb3Q / Q);
+      const pct = (v, ref) => ((v - ref) / ref) * 100;
+      return {
+        rpm: r.rpm,
+        elastic: Boolean(r.elastic),
+        T: { cb3: r.cb3T, cb2: r.cb2T, fvm: r.fvmT, aero: r.aeroT, exp: r.expT },
+        Q: { cb3: r.cb3Q, cb2: r.cb2Q, fvm: r.fvmQ, aero: r.aeroQ, exp: r.expQ },
+        dT: {
+          cb3: pct(r.cb3T, r.fvmT),
+          cb2: r.cb2T !== undefined ? pct(r.cb2T, r.fvmT) : undefined,
+          fvm: 0,
+          aero: pct(r.aeroT, r.fvmT),
+          exp: pct(r.expT, r.fvmT),
         },
-      ];
-
-      if (d.cb2 !== undefined) {
-        rows.push({
-          label: 'CoolLBM (2 mm)',
-          pct: (d.cb2 / maxVal) * 100,
-          valueText: fmt(d.cb2),
-          inside: isT ? `${d.dAero2} vs Aero` : `${d.dFvm2} vs STAR`,
-          gradient: 'linear-gradient(90deg, #059669, #34d399)',
-          valColor: '#6ee7b7',
-        });
-      }
-
-      rows.push(
-        {
-          label: 'STAR-CCM+ (FVM-LES)',
-          pct: (d.fvm / maxVal) * 100,
-          valueText: fmt(d.fvm),
-          inside: 'FVM-LES ref',
-          muted: true,
+        dQ: {
+          cb3: pct(r.cb3Q, r.fvmQ),
+          cb2: r.cb2Q !== undefined ? pct(r.cb2Q, r.fvmQ) : undefined,
         },
-        {
-          label: 'Aerocae (LBM)',
-          pct: (d.aero / maxVal) * 100,
-          valueText: fmt(d.aero),
-          inside: 'LBM ref',
-          muted: true,
+        FM: {
+          cb3: r.cb3FM,
+          cb2: r.cb2FM,
+          fvm: calcFM(r.fvmT, r.fvmQ),
+          aero: calcFM(r.aeroT, r.aeroQ),
+          exp: calcFM(r.expT, r.expQ),
         },
-        {
-          label: 'PoF Experiment',
-          pct: (d.exp / maxVal) * 100,
-          valueText: fmt(d.exp),
-          inside: entry.elastic && isT ? 'Aeroelastic' : 'Exp bench',
-          muted: true,
-        }
-      );
+      };
+    });
 
-      return { rows, footnote: entry.note };
+    const visibleSeries = new Set(ROTOR_SERIES.map((s) => s.id));
+    let activeRotorMode = 'curves';
+    let activePlots = [];
+    let activeHoverIdx = null;
+
+    function svgEl(tag, attrs = {}) {
+      const el = document.createElementNS(SVG_NS, tag);
+      Object.entries(attrs).forEach(([k, v]) => {
+        if (v !== undefined && v !== null) el.setAttribute(k, String(v));
+      });
+      return el;
     }
 
-    function setRpmToolbarOpen(open, animate = true) {
-      if (!rotorRpmWrap) return;
-      clearTimeout(rpmWrapTimer);
-      rotorRpmWrap.setAttribute('aria-hidden', String(!open));
+    function createMarkerNode(series, cx, cy, scale = 1) {
+      const g = svgEl('g');
+      const ringW = 2;
+      if (series.shape === 'circle') {
+        g.appendChild(
+          svgEl('circle', {
+            cx,
+            cy,
+            r: (4.5 * scale).toFixed(2),
+            fill: series.color,
+            stroke: SURFACE,
+            'stroke-width': ringW,
+          })
+        );
+      } else if (series.shape === 'diamond') {
+        const d = 6.2 * scale;
+        const pts = `${cx},${(cy - d).toFixed(2)} ${(cx + d).toFixed(2)},${cy} ${cx},${(cy + d).toFixed(2)} ${(cx - d).toFixed(2)},${cy}`;
+        g.appendChild(
+          svgEl('polygon', {
+            points: pts,
+            fill: series.color,
+            stroke: SURFACE,
+            'stroke-width': ringW,
+            'stroke-linejoin': 'round',
+          })
+        );
+        g.appendChild(
+          svgEl('circle', {
+            cx,
+            cy,
+            r: (1.9 * scale).toFixed(2),
+            fill: '#f8fafc',
+          })
+        );
+      } else if (series.shape === 'square') {
+        const half = 3.9 * scale;
+        g.appendChild(
+          svgEl('rect', {
+            x: (cx - half).toFixed(2),
+            y: (cy - half).toFixed(2),
+            width: (half * 2).toFixed(2),
+            height: (half * 2).toFixed(2),
+            rx: 1.2,
+            fill: series.color,
+            stroke: SURFACE,
+            'stroke-width': ringW,
+          })
+        );
+      } else if (series.shape === 'triangle') {
+        const r = 5.2 * scale;
+        const pts = `${cx},${(cy - r).toFixed(2)} ${(cx + r * 0.92).toFixed(2)},${(cy + r * 0.72).toFixed(2)} ${(cx - r * 0.92).toFixed(2)},${(cy + r * 0.72).toFixed(2)}`;
+        g.appendChild(
+          svgEl('polygon', {
+            points: pts,
+            fill: series.color,
+            stroke: SURFACE,
+            'stroke-width': ringW,
+            'stroke-linejoin': 'round',
+          })
+        );
+      } else {
+        g.appendChild(
+          svgEl('circle', {
+            cx,
+            cy,
+            r: (4.4 * scale).toFixed(2),
+            fill: SURFACE,
+            stroke: series.color,
+            'stroke-width': 2.1,
+          })
+        );
+      }
+      return g;
+    }
 
-      if (!animate) {
-        rotorRpmWrap.classList.toggle('is-collapsed', !open);
-        rotorRpmWrap.style.height = open ? 'auto' : '0px';
+    function createSwatchSvg(series, compact = false) {
+      const w = compact ? 16 : 24;
+      const h = compact ? 10 : 12;
+      const svg = svgEl('svg', {
+        viewBox: `0 0 ${w} ${h}`,
+        class: compact ? 'rotor-tt-key' : 'rotor-legend-swatch',
+        'aria-hidden': 'true',
+      });
+      const cy = h / 2;
+      if (!series.pointOnly) {
+        svg.appendChild(
+          svgEl('line', {
+            x1: 1,
+            y1: cy,
+            x2: w - 1,
+            y2: cy,
+            stroke: series.color,
+            'stroke-width': compact ? 2 : series.strokeWidth,
+            'stroke-linecap': 'round',
+            'stroke-dasharray': series.dash || null,
+            'stroke-opacity': series.lineOpacity || 1,
+          })
+        );
+      }
+      svg.appendChild(createMarkerNode(series, w / 2, cy, compact ? 0.62 : 0.72));
+      return svg;
+    }
+
+    function renderLegend() {
+      if (!rotorValLegend) return;
+      rotorValLegend.hidden = activeRotorMode === 'table';
+      rotorValLegend.textContent = '';
+
+      ROTOR_SERIES.forEach((s) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'rotor-legend-btn';
+        btn.dataset.series = s.id;
+        btn.setAttribute('aria-pressed', String(visibleSeries.has(s.id)));
+        btn.appendChild(createSwatchSvg(s, false));
+        const txt = document.createElement('span');
+        txt.textContent = s.label;
+        btn.appendChild(txt);
+
+        btn.addEventListener('click', () => {
+          if (visibleSeries.has(s.id)) {
+            if (visibleSeries.size === 1) {
+              ROTOR_SERIES.forEach((item) => visibleSeries.add(item.id));
+            } else {
+              visibleSeries.delete(s.id);
+            }
+          } else {
+            visibleSeries.add(s.id);
+          }
+          renderLegend();
+          renderRotorStage(false);
+        });
+
+        rotorValLegend.appendChild(btn);
+      });
+    }
+
+    function fmtSigned(v, digits = 2) {
+      const sign = v > 0 ? '+' : v < 0 ? '−' : '';
+      return `${sign}${Math.abs(v).toFixed(digits)}%`;
+    }
+
+    function buildInteractivePlot(cfg) {
+      const W = 540;
+      const H = 310;
+      const padL = 56;
+      const padR = 20;
+      const padT = 16;
+      const padB = 42;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const xMin = 940;
+      const xMax = 2260;
+
+      const xScale = (rpm) => padL + ((rpm - xMin) / (xMax - xMin)) * plotW;
+      const yScale = (val) => padT + (1 - (val - cfg.yMin) / (cfg.yMax - cfg.yMin)) * plotH;
+
+      const card = document.createElement('div');
+      card.className = 'rotor-plot-card';
+
+      const head = document.createElement('div');
+      head.className = 'rotor-plot-head';
+      const titleEl = document.createElement('h4');
+      titleEl.className = 'rotor-plot-title';
+      titleEl.textContent = cfg.title;
+      const metricEl = document.createElement('span');
+      metricEl.className = 'rotor-plot-metric';
+      metricEl.textContent = cfg.metric;
+      head.appendChild(titleEl);
+      head.appendChild(metricEl);
+      card.appendChild(head);
+
+      const wrap = document.createElement('div');
+      wrap.className = 'rotor-svg-wrap';
+
+      const svg = svgEl('svg', {
+        class: 'rotor-svg',
+        viewBox: `0 0 ${W} ${H}`,
+        role: 'img',
+        'aria-label': `${cfg.title} across 1000 to 2200 RPM`,
+      });
+
+      const gradId = `rotorWash_${cfg.key}`;
+      const defs = svgEl('defs');
+      const grad = svgEl('linearGradient', { id: gradId, x1: '0', y1: '0', x2: '0', y2: '1' });
+      grad.appendChild(svgEl('stop', { offset: '0%', 'stop-color': '#3987e5', 'stop-opacity': '0.13' }));
+      grad.appendChild(svgEl('stop', { offset: '100%', 'stop-color': '#3987e5', 'stop-opacity': '0.0' }));
+      defs.appendChild(grad);
+      svg.appendChild(defs);
+
+      // Optional +/-2% validation envelope band (for Deviation plot)
+      if (cfg.band) {
+        const yTop = yScale(cfg.band[1]);
+        const yBot = yScale(cfg.band[0]);
+        svg.appendChild(
+          svgEl('rect', {
+            x: padL,
+            y: yTop.toFixed(2),
+            width: plotW,
+            height: (yBot - yTop).toFixed(2),
+            fill: 'rgba(57, 135, 229, 0.11)',
+          })
+        );
+        const bandTxt = svgEl('text', {
+          x: padL + plotW - 6,
+          y: (yTop + 12).toFixed(2),
+          'text-anchor': 'end',
+          class: 'rotor-band-label',
+        });
+        bandTxt.textContent = cfg.bandLabel || '±2% band';
+        svg.appendChild(bandTxt);
+      }
+
+      // Horizontal solid hairline gridlines + Y ticks
+      cfg.yTicks.forEach((tick) => {
+        const y = yScale(tick);
+        const isZero = cfg.zeroLine && tick === 0;
+        svg.appendChild(
+          svgEl('line', {
+            x1: padL,
+            y1: y.toFixed(2),
+            x2: padL + plotW,
+            y2: y.toFixed(2),
+            stroke: isZero ? 'rgba(148, 163, 184, 0.36)' : 'rgba(148, 163, 184, 0.14)',
+            'stroke-width': 1,
+          })
+        );
+        const t = svgEl('text', {
+          x: padL - 9,
+          y: (y + 3.5).toFixed(2),
+          'text-anchor': 'end',
+          class: 'rotor-tick',
+        });
+        t.textContent = cfg.formatTick(tick);
+        svg.appendChild(t);
+      });
+
+      // X-axis baseline + ticks
+      svg.appendChild(
+        svgEl('line', {
+          x1: padL,
+          y1: padT + plotH,
+          x2: padL + plotW,
+          y2: padT + plotH,
+          stroke: 'rgba(148, 163, 184, 0.28)',
+          'stroke-width': 1,
+        })
+      );
+
+      ROTOR_DATA.forEach((pt) => {
+        const x = xScale(pt.rpm);
+        svg.appendChild(
+          svgEl('line', {
+            x1: x.toFixed(2),
+            y1: padT + plotH,
+            x2: x.toFixed(2),
+            y2: padT + plotH + 4,
+            stroke: 'rgba(148, 163, 184, 0.28)',
+            'stroke-width': 1,
+          })
+        );
+        const lbl = svgEl('text', {
+          x: x.toFixed(2),
+          y: padT + plotH + 17,
+          'text-anchor': 'middle',
+          class: 'rotor-tick',
+        });
+        lbl.textContent = String(pt.rpm);
+        svg.appendChild(lbl);
+      });
+
+      const xAxisTitle = svgEl('text', {
+        x: padL + plotW / 2,
+        y: H - 6,
+        'text-anchor': 'middle',
+        class: 'rotor-axis-title',
+      });
+      xAxisTitle.textContent = 'Rotor speed (RPM)';
+      svg.appendChild(xAxisTitle);
+
+      // Subtle translucent area wash under CoolLBM 3 mm on Thrust & Torque plots
+      if (cfg.areaWash && visibleSeries.has('cb3')) {
+        const pts = ROTOR_DATA.map((pt) => `${xScale(pt.rpm).toFixed(2)},${yScale(pt[cfg.field].cb3).toFixed(2)}`);
+        const baseY = (padT + plotH).toFixed(2);
+        const areaD = `M ${xScale(ROTOR_DATA[0].rpm).toFixed(2)},${baseY} L ${pts.join(' L ')} L ${xScale(ROTOR_DATA[ROTOR_DATA.length - 1].rpm).toFixed(2)},${baseY} Z`;
+        svg.appendChild(svgEl('path', { d: areaD, fill: `url(#${gradId})` }));
+      }
+
+      // Synchronized hover crosshair hairline
+      const crosshair = svgEl('line', {
+        x1: 0,
+        y1: padT,
+        x2: 0,
+        y2: padT + plotH,
+        stroke: 'rgba(148, 163, 184, 0.45)',
+        'stroke-width': 1,
+        visibility: 'hidden',
+      });
+      svg.appendChild(crosshair);
+
+      // Painter's order: Exp -> Aerocae -> STAR-CCM+ -> CoolLBM 3 mm -> CoolLBM 2 mm
+      const drawOrder = ['exp', 'aero', 'fvm', 'cb3', 'cb2'];
+      drawOrder.forEach((sid) => {
+        if (!visibleSeries.has(sid)) return;
+        const series = ROTOR_SERIES.find((s) => s.id === sid);
+        const coords = [];
+        ROTOR_DATA.forEach((pt) => {
+          const val = pt[cfg.field][sid];
+          if (val !== undefined) coords.push({ x: xScale(pt.rpm), y: yScale(val), rpm: pt.rpm, val });
+        });
+        if (!coords.length) return;
+
+        if (!series.pointOnly && coords.length > 1) {
+          const d = coords.map((c, idx) => `${idx === 0 ? 'M' : 'L'} ${c.x.toFixed(2)},${c.y.toFixed(2)}`).join(' ');
+          svg.appendChild(
+            svgEl('path', {
+              d,
+              fill: 'none',
+              stroke: series.color,
+              'stroke-width': series.strokeWidth,
+              'stroke-linecap': 'round',
+              'stroke-linejoin': 'round',
+              'stroke-dasharray': series.dash || null,
+              'stroke-opacity': series.lineOpacity || 1,
+            })
+          );
+        }
+
+        const markerGroup = svgEl('g');
+        coords.forEach((c) => {
+          markerGroup.appendChild(createMarkerNode(series, c.x, c.y, 1));
+        });
+        svg.appendChild(markerGroup);
+      });
+
+      // Active highlight layer (populated dynamically on hover/focus)
+      const activeGroup = svgEl('g');
+      svg.appendChild(activeGroup);
+
+      // Invisible full-height interactive hit columns (accessible keyboard + mouse + touch)
+      const xs = ROTOR_DATA.map((pt) => xScale(pt.rpm));
+      ROTOR_DATA.forEach((pt, idx) => {
+        const left = idx === 0 ? padL : (xs[idx - 1] + xs[idx]) / 2;
+        const right = idx === xs.length - 1 ? padL + plotW : (xs[idx] + xs[idx + 1]) / 2;
+        const hit = svgEl('rect', {
+          x: left.toFixed(2),
+          y: padT,
+          width: (right - left).toFixed(2),
+          height: plotH,
+          class: 'rotor-hit-col',
+          tabindex: '0',
+          role: 'button',
+          'aria-label': `${pt.rpm} RPM — ${cfg.title}: CoolLBM ${cfg.formatVal(pt[cfg.field].cb3)}`,
+        });
+
+        hit.addEventListener('pointerenter', (e) => {
+          if (e.pointerType === 'mouse') setSyncedHover(idx);
+        });
+        hit.addEventListener('focus', () => setSyncedHover(idx));
+        hit.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (e.pointerType === 'mouse') {
+            setSyncedHover(idx);
+          } else {
+            setSyncedHover(activeHoverIdx === idx ? null : idx);
+          }
+        });
+        hit.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight' && idx < ROTOR_DATA.length - 1) {
+            e.preventDefault();
+            const nextCol = svg.querySelectorAll('.rotor-hit-col')[idx + 1];
+            if (nextCol) nextCol.focus();
+          } else if (e.key === 'ArrowLeft' && idx > 0) {
+            e.preventDefault();
+            const prevCol = svg.querySelectorAll('.rotor-hit-col')[idx - 1];
+            if (prevCol) prevCol.focus();
+          } else if (e.key === 'Escape') {
+            setSyncedHover(null);
+            hit.blur();
+          }
+        });
+        svg.appendChild(hit);
+      });
+
+      wrap.addEventListener('pointerleave', (e) => {
+        if (e.pointerType === 'mouse') setSyncedHover(null);
+      });
+      wrap.appendChild(svg);
+
+      const tooltip = document.createElement('div');
+      tooltip.className = 'rotor-tooltip';
+      tooltip.hidden = true;
+      wrap.appendChild(tooltip);
+      card.appendChild(wrap);
+
+      function updateHighlight(idx) {
+        activeGroup.textContent = '';
+        if (idx === null || idx === undefined) {
+          crosshair.setAttribute('visibility', 'hidden');
+          tooltip.hidden = true;
+          return;
+        }
+
+        const pt = ROTOR_DATA[idx];
+        const cx = xScale(pt.rpm);
+        crosshair.setAttribute('x1', cx.toFixed(2));
+        crosshair.setAttribute('x2', cx.toFixed(2));
+        crosshair.setAttribute('visibility', 'visible');
+
+        drawOrder.forEach((sid) => {
+          if (!visibleSeries.has(sid)) return;
+          const series = ROTOR_SERIES.find((s) => s.id === sid);
+          const val = pt[cfg.field][sid];
+          if (val === undefined) return;
+          const cy = yScale(val);
+          activeGroup.appendChild(
+            svgEl('circle', {
+              cx: cx.toFixed(2),
+              cy: cy.toFixed(2),
+              r: 9,
+              fill: series.color,
+              'fill-opacity': 0.22,
+              'pointer-events': 'none',
+            })
+          );
+          activeGroup.appendChild(createMarkerNode(series, cx, cy, 1.24));
+        });
+
+        const activeRows = [];
+        ROTOR_SERIES.forEach((series) => {
+          if (!visibleSeries.has(series.id)) return;
+          const val = pt[cfg.field][series.id];
+          if (val === undefined) return;
+          activeRows.push({ series, val });
+        });
+
+        tooltip.textContent = '';
+        const ttHead = document.createElement('div');
+        ttHead.className = 'rotor-tt-head';
+        const rpmSpan = document.createElement('span');
+        rpmSpan.textContent = `${pt.rpm} RPM`;
+        ttHead.appendChild(rpmSpan);
+        if (pt.elastic && (cfg.field === 'T' || cfg.field === 'dT')) {
+          const tag = document.createElement('span');
+          tag.className = 'rotor-tt-tag';
+          tag.textContent = 'Exp aeroelastic';
+          ttHead.appendChild(tag);
+        }
+        tooltip.appendChild(ttHead);
+
+        const rowsWrap = document.createElement('div');
+        rowsWrap.className = 'rotor-tt-rows';
+        activeRows.forEach(({ series, val }) => {
+          const row = document.createElement('div');
+          row.className = 'rotor-tt-row';
+          row.appendChild(createSwatchSvg(series, true));
+
+          const valEl = document.createElement('span');
+          valEl.className = 'rotor-tt-val';
+          valEl.textContent = cfg.formatVal(val);
+          row.appendChild(valEl);
+
+          const nameEl = document.createElement('span');
+          nameEl.className = 'rotor-tt-name';
+          nameEl.textContent = series.short;
+          row.appendChild(nameEl);
+
+          rowsWrap.appendChild(row);
+        });
+        tooltip.appendChild(rowsWrap);
+
+        tooltip.hidden = false;
+        const wrapW = wrap.clientWidth;
+        if (wrapW > 0 && window.innerWidth > 600) {
+          const tipW = tooltip.offsetWidth || 200;
+          const xPx = (cx / W) * wrapW;
+          const gap = 12;
+          let leftPx = idx <= 2 ? xPx + gap : xPx - tipW - gap;
+          leftPx = Math.max(4, Math.min(leftPx, Math.max(4, wrapW - tipW - 4)));
+          tooltip.style.left = `${Math.round(leftPx)}px`;
+          tooltip.style.right = 'auto';
+        } else {
+          tooltip.style.left = '';
+          tooltip.style.right = '';
+        }
+      }
+
+      return { card, updateHighlight };
+    }
+
+    function setSyncedHover(idx) {
+      activeHoverIdx = idx;
+      activePlots.forEach((p) => p.updateHighlight(idx));
+    }
+
+    function buildTableView() {
+      const wrap = document.createElement('div');
+      wrap.className = 'rotor-table-wrap';
+      const table = document.createElement('table');
+      table.className = 'rotor-val-table';
+
+      const thead = document.createElement('thead');
+      const headRow = document.createElement('tr');
+      const headers = [
+        'Condition',
+        'CoolLBM T (N)',
+        'STAR-CCM+ T',
+        'Aerocae T',
+        'PoF Exp T',
+        'ΔT vs STAR',
+        'CoolLBM Q (N·m)',
+        'STAR-CCM+ Q',
+        'Hover FM',
+      ];
+      headers.forEach((h) => {
+        const th = document.createElement('th');
+        th.scope = 'col';
+        th.textContent = h;
+        headRow.appendChild(th);
+      });
+      thead.appendChild(headRow);
+      table.appendChild(thead);
+
+      const tbody = document.createElement('tbody');
+      const tableRows = [];
+      ROTOR_DATA.forEach((pt) => {
+        tableRows.push({
+          cond: `${pt.rpm} RPM · 3 mm`,
+          cbT: pt.T.cb3.toFixed(1),
+          fvmT: pt.T.fvm.toFixed(1),
+          aeroT: pt.T.aero.toFixed(1),
+          expT: pt.T.exp.toFixed(1),
+          dT: fmtSigned(pt.dT.cb3, 2),
+          cbQ: pt.Q.cb3.toFixed(2),
+          fvmQ: pt.Q.fvm.toFixed(2),
+          fm: pt.FM.cb3.toFixed(3),
+        });
+        if (pt.T.cb2 !== undefined) {
+          tableRows.push({
+            cond: `${pt.rpm} RPM · 2 mm`,
+            cbT: pt.T.cb2.toFixed(1),
+            fvmT: pt.T.fvm.toFixed(1),
+            aeroT: pt.T.aero.toFixed(1),
+            expT: pt.T.exp.toFixed(1),
+            dT: `${fmtSigned(((pt.T.cb2 - pt.T.aero) / pt.T.aero) * 100, 2)}*`,
+            cbQ: pt.Q.cb2.toFixed(2),
+            fvmQ: pt.Q.fvm.toFixed(2),
+            fm: pt.FM.cb2.toFixed(3),
+          });
+        }
+      });
+
+      tableRows.forEach((r) => {
+        const tr = document.createElement('tr');
+        const cells = [
+          { text: r.cond },
+          { text: r.cbT, primary: true },
+          { text: r.fvmT },
+          { text: r.aeroT },
+          { text: r.expT },
+          { text: r.dT, primary: true },
+          { text: r.cbQ, primary: true },
+          { text: r.fvmQ },
+          { text: r.fm },
+        ];
+        cells.forEach((c) => {
+          const td = document.createElement('td');
+          if (c.primary) td.className = 'col-primary';
+          td.textContent = c.text;
+          tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+      });
+
+      table.appendChild(tbody);
+      wrap.appendChild(table);
+      return wrap;
+    }
+
+    function renderRotorStage(animate = true) {
+      rotorValStage.textContent = '';
+      activePlots = [];
+      activeHoverIdx = null;
+
+      if (activeRotorMode === 'table') {
+        const tableWrap = buildTableView();
+        if (!animate) tableWrap.style.animation = 'none';
+        rotorValStage.appendChild(tableWrap);
+        if (rotorValFootnote) {
+          rotorValFootnote.textContent =
+            'Rev 4–8 steady means at 3 mm (157.7M cells) and Rev 3–6 at 2 mm (470.5M cells), zero case-specific tuning. *2 mm ΔT shown vs Aerocae LBM (+3.96% vs STAR-CCM+); 10-rev 1500 RPM steady mean T = 384.6 N (+0.02% vs STAR-CCM+).';
+        }
         return;
       }
 
-      if (open) {
-        rotorRpmWrap.classList.remove('is-collapsed');
-        rotorRpmWrap.style.height = '0px';
-        const targetH = rotorRpmWrap.scrollHeight;
-        void rotorRpmWrap.offsetHeight;
-        rotorRpmWrap.style.height = `${targetH}px`;
-        rpmWrapTimer = setTimeout(() => {
-          rotorRpmWrap.style.height = 'auto';
-        }, 340);
-      } else {
-        const curH = rotorRpmWrap.getBoundingClientRect().height;
-        rotorRpmWrap.style.height = `${curH}px`;
-        void rotorRpmWrap.offsetHeight;
-        rotorRpmWrap.classList.add('is-collapsed');
-        rotorRpmWrap.style.height = '0px';
-      }
-    }
+      const grid = document.createElement('div');
+      grid.className = 'rotor-plot-grid';
+      if (!animate) grid.style.animation = 'none';
 
-    function renderRotorValidation(immediate = false) {
-      if (activeRotorMode === 'compare') {
-        const cfg = buildRpmCompareRows(activeRotorRpm, activeRotorMetric);
-        renderBarChart(rotorValChart, cfg.rows, rotorValFootnote, cfg.footnote, immediate);
-      } else {
-        const cfg = ROTOR_SWEEP[activeRotorMode];
-        renderBarChart(rotorValChart, cfg.rows, rotorValFootnote, cfg.footnote, immediate);
+      const specs =
+        activeRotorMode === 'curves'
+          ? [
+              {
+                key: 'thrust',
+                title: 'Hover Thrust T (N)',
+                metric: 'Mean |ΔT| = 0.82% vs STAR-CCM+',
+                field: 'T',
+                yMin: 0,
+                yMax: 1000,
+                yTicks: [0, 200, 400, 600, 800, 1000],
+                formatTick: (v) => v.toLocaleString('en-US'),
+                formatVal: (v) => `${v.toFixed(1)} N`,
+                areaWash: true,
+              },
+              {
+                key: 'torque',
+                title: 'Hover Torque Q (N·m)',
+                metric: '1500 RPM: +1.31% vs STAR-CCM+',
+                field: 'Q',
+                yMin: 0,
+                yMax: 80,
+                yTicks: [0, 20, 40, 60, 80],
+                formatTick: (v) => String(v),
+                formatVal: (v) => `${v.toFixed(2)} N·m`,
+                areaWash: true,
+              },
+            ]
+          : [
+              {
+                key: 'devT',
+                title: 'Thrust Deviation ΔT vs STAR-CCM+ (%)',
+                metric: 'All 6 speeds inside ±2% band',
+                field: 'dT',
+                yMin: -4,
+                yMax: 12,
+                yTicks: [-4, 0, 4, 8, 12],
+                zeroLine: true,
+                band: [-2, 2],
+                bandLabel: '±2% band',
+                formatTick: (v) => (v > 0 ? `+${v}%` : v < 0 ? `−${Math.abs(v)}%` : '0%'),
+                formatVal: (v) => fmtSigned(v, 2),
+                areaWash: false,
+              },
+              {
+                key: 'fm',
+                title: 'Hover Figure of Merit (FM)',
+                metric: '0.696–0.709 (3 mm) · 0.740 (2 mm)',
+                field: 'FM',
+                yMin: 0.64,
+                yMax: 0.92,
+                yTicks: [0.65, 0.7, 0.75, 0.8, 0.85, 0.9],
+                formatTick: (v) => v.toFixed(2),
+                formatVal: (v) => v.toFixed(3),
+                areaWash: false,
+              },
+            ];
+
+      specs.forEach((spec) => {
+        const plot = buildInteractivePlot(spec);
+        activePlots.push(plot);
+        grid.appendChild(plot.card);
+      });
+
+      rotorValStage.appendChild(grid);
+
+      if (rotorValFootnote) {
+        rotorValFootnote.textContent =
+          activeRotorMode === 'curves'
+            ? 'Hover any RPM column to inspect synchronized solver readouts; click legend chips to isolate curves. Above 1750 RPM, experimental thrust rises above all rigid-blade CFD solvers due to blade aeroelastic pitch-up.'
+            : 'All six CoolLBM 3 mm speeds stay within ±1.9% of STAR-CCM+ FVM-LES (0.82% mean |ΔT|); refining to 2 mm lifts hover Figure of Merit from 0.705 to 0.740 toward experiment (0.765).';
       }
     }
 
@@ -2201,49 +2710,25 @@
       btn.addEventListener('click', () => {
         const nextMode = btn.dataset.mode;
         if (nextMode === activeRotorMode) return;
-        const wasCompare = activeRotorMode === 'compare';
-        const isCompare = nextMode === 'compare';
         activeRotorMode = nextMode;
         rotorValTabs.forEach((b) => {
           const active = b.dataset.mode === activeRotorMode;
           b.classList.toggle('active', active);
           b.setAttribute('aria-selected', String(active));
         });
-        if (wasCompare !== isCompare) setRpmToolbarOpen(isCompare, true);
-        renderRotorValidation(false);
+        renderLegend();
+        renderRotorStage(true);
       });
     });
 
-    rotorRpmTabs.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const nextRpm = btn.dataset.rpm;
-        if (nextRpm === activeRotorRpm) return;
-        activeRotorRpm = nextRpm;
-        rotorRpmTabs.forEach((b) => {
-          const active = b.dataset.rpm === activeRotorRpm;
-          b.classList.toggle('active', active);
-          b.setAttribute('aria-selected', String(active));
-        });
-        if (activeRotorMode === 'compare') renderRotorValidation(false);
-      });
+    document.addEventListener('click', (e) => {
+      if (activeHoverIdx !== null && !rotorValStage.contains(e.target)) {
+        setSyncedHover(null);
+      }
     });
 
-    rotorMetricTabs.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const nextMetric = btn.dataset.metric;
-        if (nextMetric === activeRotorMetric) return;
-        activeRotorMetric = nextMetric;
-        rotorMetricTabs.forEach((b) => {
-          const active = b.dataset.metric === activeRotorMetric;
-          b.classList.toggle('active', active);
-          b.setAttribute('aria-selected', String(active));
-        });
-        if (activeRotorMode === 'compare') renderRotorValidation(false);
-      });
-    });
-
-    setRpmToolbarOpen(false, false);
-    renderRotorValidation(true);
+    renderLegend();
+    renderRotorStage(false);
   }
 
   /* ------------------------------------------------------------------------

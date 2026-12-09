@@ -2338,57 +2338,304 @@ button {
   border-color: rgba(56, 189, 248, 0.34);
 }
 
-/* Native Interactive Rotor Validation Web Control */
+/* Native Interactive Rotor Validation Web Control (Synchronized SVG Curves + Table) */
 .rotor-val-panel {
   margin-top: 22px;
   border-color: rgba(56, 189, 248, 0.26);
 }
 
-.rotor-rpm-collapse {
-  overflow: hidden;
-  transition: height 0.32s var(--ease-out-expo), opacity 0.24s ease, margin-top 0.3s var(--ease-out-expo);
-  will-change: height, opacity;
-  margin-top: 10px;
-  opacity: 1;
-}
-
-.rotor-rpm-collapse.is-collapsed {
-  height: 0;
-  margin-top: 0;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.rotor-rpm-toolbar {
+.rotor-val-legend {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 2px 0 4px;
+  gap: 8px;
+  margin-bottom: 14px;
 }
 
-.rotor-rpm-pills,
-.rotor-metric-pills {
-  padding: 4px;
-  gap: 4px;
+.rotor-val-legend[hidden] {
+  display: none;
+}
+
+.rotor-legend-btn {
+  display: inline-flex;
   align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(11, 18, 36, 0.78);
+  color: #e2e8f0;
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.2;
+  transition: opacity 0.2s ease, border-color 0.2s ease, background 0.2s ease;
 }
 
-.rotor-rpm-unit {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
+.rotor-legend-btn:hover {
+  border-color: rgba(148, 163, 184, 0.48);
+  background: rgba(15, 23, 42, 0.96);
+}
+
+.rotor-legend-btn[aria-pressed="false"] {
+  opacity: 0.36;
+  border-style: dashed;
+}
+
+.rotor-legend-swatch {
+  width: 24px;
+  height: 12px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.rotor-val-stage {
+  width: 100%;
+  min-width: 0;
+}
+
+.rotor-plot-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  animation: rotorStageFade 0.24s var(--ease-out-expo) both;
+}
+
+@keyframes rotorStageFade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rotor-plot-card {
+  position: relative;
+  border-radius: var(--radius-card);
+  background: #0b1224;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  padding: 16px 16px 10px;
+  min-width: 0;
+}
+
+.rotor-plot-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 12px;
+  margin-bottom: 6px;
+}
+
+.rotor-plot-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.94rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  color: #7dd3fc;
-  padding: 0 6px 0 10px;
+  color: #f8fafc;
+  letter-spacing: -0.01em;
+}
+
+.rotor-plot-metric {
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  font-weight: 500;
+  color: #94a3b8;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.rotor-svg-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.rotor-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
   user-select: none;
 }
 
-.rotor-sub-btn {
-  padding: 6px 12px;
-  font-size: 0.78rem;
+.rotor-svg text {
   font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.rotor-svg .rotor-axis-title {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  fill: #94a3b8;
+}
+
+.rotor-svg .rotor-tick {
+  font-size: 10.5px;
+  fill: #94a3b8;
+}
+
+.rotor-svg .rotor-band-label {
+  font-size: 9.5px;
+  font-weight: 600;
+  fill: #94a3b8;
+}
+
+.rotor-svg .rotor-hit-col {
+  fill: transparent;
+  cursor: crosshair;
+  outline: none;
+}
+
+.rotor-svg .rotor-hit-col:focus-visible {
+  fill: rgba(57, 135, 229, 0.08);
+}
+
+.rotor-tooltip {
+  position: absolute;
+  top: 10px;
+  z-index: 6;
+  pointer-events: none;
+  min-width: 192px;
+  max-width: 244px;
+  padding: 9px 11px;
+  border-radius: var(--radius-inner);
+  background: rgba(7, 11, 22, 0.94);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  box-shadow: 0 14px 32px -6px rgba(0, 0, 0, 0.68);
+  backdrop-filter: blur(12px);
+  font-size: 0.74rem;
+  line-height: 1.35;
+}
+
+.rotor-tooltip[hidden] {
+  display: none;
+}
+
+.rotor-tt-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 6px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.74rem;
+  color: #f8fafc;
+}
+
+.rotor-tt-tag {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: #cbd5e1;
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+  background: rgba(148, 163, 184, 0.16);
+}
+
+.rotor-tt-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rotor-tt-row {
+  display: grid;
+  grid-template-columns: 16px auto 1fr;
+  align-items: center;
+  gap: 7px;
+}
+
+.rotor-tt-key {
+  width: 16px;
+  height: 10px;
+  display: block;
+}
+
+.rotor-tt-val {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #f8fafc;
+  white-space: nowrap;
+}
+
+.rotor-tt-name {
+  color: #94a3b8;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Accessible Data Table View Twin */
+.rotor-table-wrap {
+  border-radius: var(--radius-card);
+  background: #0b1224;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  overflow-x: auto;
+  animation: rotorStageFade 0.24s var(--ease-out-expo) both;
+}
+
+.rotor-val-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 720px;
+  font-variant-numeric: tabular-nums;
+}
+
+.rotor-val-table th,
+.rotor-val-table td {
+  padding: 10px 13px;
+  text-align: right;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+  font-size: 0.79rem;
+  white-space: nowrap;
+}
+
+.rotor-val-table th:first-child,
+.rotor-val-table td:first-child {
+  text-align: left;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: #f8fafc;
+}
+
+.rotor-val-table thead th {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #94a3b8;
+  background: rgba(15, 23, 42, 0.78);
+}
+
+.rotor-val-table tbody td {
+  font-family: var(--font-mono);
+  color: #cbd5e1;
+}
+
+.rotor-val-table tbody td.col-primary {
+  background: rgba(57, 135, 229, 0.08);
+  color: #f8fafc;
+  font-weight: 600;
+}
+
+.rotor-val-table tbody tr:hover td {
+  background: rgba(148, 163, 184, 0.06);
+}
+
+.rotor-val-table tbody tr:hover td.col-primary {
+  background: rgba(57, 135, 229, 0.14);
+}
+
+.rotor-val-table tbody tr:last-child td {
+  border-bottom: none;
 }
 
 /* CoolLBM Desktop Interactive Light-Theme Engineering Workbench Showcase */
@@ -3492,12 +3739,34 @@ button {
   .bar-fill:not(:empty) {
     min-width: 60px;
   }
-  .rotor-rpm-toolbar {
-    align-items: flex-start;
+  .rotor-plot-grid {
+    grid-template-columns: 1fr;
   }
-  .rotor-sub-btn {
-    padding: 6px 10px;
-    font-size: 0.74rem;
+  .rotor-plot-card {
+    padding: 14px 12px 8px;
+  }
+  .rotor-legend-btn {
+    padding: 5px 10px;
+    font-size: 0.73rem;
+  }
+  .rotor-tooltip {
+    min-width: 172px;
+    font-size: 0.72rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .rotor-tooltip {
+    position: static;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    margin-top: 8px;
+    box-shadow: none;
+  }
+  .rotor-tt-name {
+    overflow: visible;
+    text-overflow: clip;
   }
 }
 

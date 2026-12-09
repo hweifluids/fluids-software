@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=20261210d" />
+  <link rel="stylesheet" href="css/styles.css?v=20261210g" />
 </head>
 <body data-page="coollbm">
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -267,39 +267,22 @@
             </div>
           </div>
 
-          <!-- Native Interactive Rotor Validation Web Control -->
+          <!-- Native Interactive Rotor Validation Web Control (Synchronized SVG Curves + Data Table) -->
           <div class="panel-dark rotor-val-panel" id="coollbm-rotor-validation" data-reveal>
-            <div class="block-top" style="margin-bottom: 8px;">
+            <div class="block-top" style="margin-bottom: 12px;">
               <div>
                 <div class="chapter-kicker" style="color: #38bdf8; margin-bottom: 4px;">NS62 Hover Validation · 1000–2200 RPM</div>
-                <h3 class="block-title">Six-Speed Hover Thrust &amp; Torque</h3>
+                <h3 class="block-title">Six-Speed Hover Validation</h3>
               </div>
               <div class="seg-group" id="rotorValTabs" role="tablist" aria-label="NS62 rotor validation views">
-                <button type="button" class="seg-btn active" data-mode="thrust" role="tab" aria-selected="true" style="--seg-accent:#38bdf8;--seg-accent-2:#818cf8;">Thrust T (N)</button>
-                <button type="button" class="seg-btn" data-mode="torque" role="tab" aria-selected="false" style="--seg-accent:#38bdf8;--seg-accent-2:#818cf8;">Torque Q (N·m)</button>
-                <button type="button" class="seg-btn" data-mode="compare" role="tab" aria-selected="false" style="--seg-accent:#38bdf8;--seg-accent-2:#34d399;">Compare by RPM</button>
+                <button type="button" class="seg-btn active" data-mode="curves" role="tab" aria-selected="true" style="--seg-accent:#38bdf8;--seg-accent-2:#818cf8;">Thrust &amp; Torque</button>
+                <button type="button" class="seg-btn" data-mode="diagnostics" role="tab" aria-selected="false" style="--seg-accent:#38bdf8;--seg-accent-2:#818cf8;">Deviation &amp; FM</button>
+                <button type="button" class="seg-btn" data-mode="table" role="tab" aria-selected="false" style="--seg-accent:#38bdf8;--seg-accent-2:#34d399;">Data Table</button>
               </div>
             </div>
 
-            <div class="rotor-rpm-collapse is-collapsed" id="rotorRpmWrap" aria-hidden="true">
-              <div class="rotor-rpm-toolbar">
-                <div class="seg-group rotor-rpm-pills" id="rotorRpmTabs" role="tablist" aria-label="Select rotor speed in RPM">
-                  <span class="rotor-rpm-unit" aria-hidden="true">RPM</span>
-                  <button type="button" class="seg-btn rotor-sub-btn" data-rpm="1000" role="tab" aria-selected="false" style="--seg-accent:#38bdf8;--seg-accent-2:#818cf8;">1000</button>
-                  <button type="button" class="seg-btn rotor-sub-btn" data-rpm="1250" role="tab" aria-selected="false" style="--seg-accent:#38bdf8;--seg-accent-2:#818cf8;">1250</button>
-                  <button type="button" class="seg-btn rotor-sub-btn active" data-rpm="1500" role="tab" aria-selected="true" style="--seg-accent:#38bdf8;--seg-accent-2:#818cf8;">1500</button>
-                  <button type="button" class="seg-btn rotor-sub-btn" data-rpm="1750" role="tab" aria-selected="false" style="--seg-accent:#38bdf8;--seg-accent-2:#818cf8;">1750</button>
-                  <button type="button" class="seg-btn rotor-sub-btn" data-rpm="2000" role="tab" aria-selected="false" style="--seg-accent:#38bdf8;--seg-accent-2:#818cf8;">2000</button>
-                  <button type="button" class="seg-btn rotor-sub-btn" data-rpm="2200" role="tab" aria-selected="false" style="--seg-accent:#38bdf8;--seg-accent-2:#818cf8;">2200</button>
-                </div>
-                <div class="seg-group rotor-metric-pills" id="rotorMetricTabs" role="tablist" aria-label="Select aerodynamic load">
-                  <button type="button" class="seg-btn rotor-sub-btn active" data-metric="T" role="tab" aria-selected="true" style="--seg-accent:#38bdf8;--seg-accent-2:#34d399;">Thrust T</button>
-                  <button type="button" class="seg-btn rotor-sub-btn" data-metric="Q" role="tab" aria-selected="false" style="--seg-accent:#38bdf8;--seg-accent-2:#34d399;">Torque Q</button>
-                </div>
-              </div>
-            </div>
-
-            <div class="chart-host" id="rotorValChart"></div>
+            <div class="rotor-val-legend" id="rotorValLegend" aria-label="Toggle validation series"></div>
+            <div class="rotor-val-stage" id="rotorValStage"></div>
             <div class="chart-footnote" id="rotorValFootnote"></div>
           </div>
         </div>
@@ -432,6 +415,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/main.js?v=20261210e"></script>
+  <script src="js/main.js?v=20261210g"></script>
 </body>
 </html>
