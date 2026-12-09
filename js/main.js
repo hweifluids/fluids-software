@@ -1798,6 +1798,60 @@
         },
       ],
     },
+    rotor: {
+      footnote:
+        'NS62 2-blade hovering rotor (dx = 2.0 mm, 470.5M cells across 4-level Sliding-LRF, D3Q27 CM-MRT + WALE + FP16C) strong scaling on NVIDIA GH200 96 GB nodes with 64-bucket sparse routing; single-GPU H100 80 GB completes 6 revolutions in 52.1 min (43.4 GiB lattice VRAM).',
+      rows: [
+        {
+          label: '8× GH200 (2 Nodes · 470.5M)',
+          pct: 100,
+          valueText: '42,137 MLUPS',
+          inside: '4.31× · 53.8%',
+          gradient: 'linear-gradient(90deg, #0284c7, #38bdf8, #818cf8)',
+          valColor: '#7dd3fc',
+        },
+        {
+          label: '4× GH200 (1 Node · 470.5M)',
+          pct: 76,
+          valueText: '31,924 MLUPS',
+          inside: '3.26× · 81.6%',
+          gradient: 'linear-gradient(90deg, #0369a1, #38bdf8)',
+          valColor: '#bae6fd',
+        },
+        {
+          label: '2× GH200 (P2P · 470.5M)',
+          pct: 42,
+          valueText: '17,773 MLUPS',
+          inside: '90.8% eff.',
+          gradient: 'linear-gradient(90deg, #4f46e5, #818cf8)',
+          valColor: '#c7d2fe',
+        },
+        {
+          label: '1× H100 80 GB (3 mm · 157.7M)',
+          pct: 25,
+          valueText: '10,530 MLUPS',
+          inside: '15.2m / 8 rev',
+          gradient: 'linear-gradient(90deg, #059669, #34d399)',
+          valColor: '#6ee7b7',
+        },
+        {
+          label: '1× H100 80 GB (2 mm · 470.5M)',
+          pct: 24,
+          valueText: '10,063 MLUPS',
+          inside: '52.1m / 6 rev',
+          gradient: 'linear-gradient(90deg, #0d9488, #2dd4bf)',
+          valColor: '#99f6e4',
+        },
+        {
+          label: '1× GH200 96 GB (2 mm · 470.5M)',
+          pct: 23,
+          valueText: '9,786 MLUPS',
+          inside: '1.00× base',
+          gradient: 'linear-gradient(90deg, #6366f1, #a5b4fc)',
+          valColor: '#c7d2fe',
+        },
+      ],
+    },
     validation: {
       footnote:
         '34-run 3D sphere benchmark suite against NekRS spectral-element solver (Hegazy et al., 2027), Johnson & Patel (1999), and Clift–Gauvin.',

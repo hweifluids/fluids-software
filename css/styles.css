@@ -2280,6 +2280,69 @@ button {
   line-height: 1.52;
 }
 
+.arch-item p strong {
+  color: #e2e8f0;
+  font-weight: 600;
+}
+
+/* Dedicated Rotating Machinery & Rotor Aerodynamics Subsection (Sliding-LRF) */
+.rotor-showcase-block {
+  margin: 12px 0 46px;
+}
+
+.rotor-gallery-stage {
+  border-color: rgba(56, 189, 248, 0.34);
+  box-shadow: 0 28px 70px -24px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(56, 189, 248, 0.08);
+}
+
+.rotor-viewport {
+  aspect-ratio: 16 / 9;
+  background: #ffffff;
+}
+
+.rotor-viewport img,
+.rotor-viewport video {
+  object-fit: contain;
+  background: #ffffff;
+}
+
+.rotor-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 20px 0 18px;
+}
+
+.rotor-kpi-card {
+  border-color: rgba(56, 189, 248, 0.32);
+}
+
+.rotor-kpi-card::after {
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.28), transparent 70%);
+}
+
+.rotor-method-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.rotor-method-card {
+  height: 100%;
+  border-color: rgba(56, 189, 248, 0.22);
+}
+
+.rotor-method-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(56, 189, 248, 0.56);
+}
+
+.rotor-tag {
+  background: rgba(56, 189, 248, 0.16);
+  color: #7dd3fc;
+  border-color: rgba(56, 189, 248, 0.34);
+}
+
 /* CoolLBM Desktop Interactive Light-Theme Engineering Workbench Showcase */
 .ui-showcase-block {
   margin: 12px 0 42px;
@@ -3316,7 +3379,8 @@ button {
 
 @media (max-width: 1100px) {
   .scp-headline-stats,
-  .silicon-strip {
+  .silicon-strip,
+  .rotor-kpi-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .solver-grid {
@@ -3358,7 +3422,8 @@ button {
     display: grid;
   }
   .pub-grid,
-  .cb-visual-strip {
+  .cb-visual-strip,
+  .rotor-method-grid {
     grid-template-columns: 1fr;
   }
   .ui-thumb-grid {
@@ -3428,6 +3493,7 @@ button {
   }
   .scp-headline-stats,
   .silicon-strip,
+  .rotor-kpi-strip,
   .scale-grid,
   .cb-callout-row,
   .cb-cta-row,
