@@ -2295,6 +2295,15 @@ button {
   box-shadow: 0 28px 70px -24px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(56, 189, 248, 0.08);
 }
 
+.rotor-gallery-stage .gallery-caption-bar {
+  min-height: auto;
+  padding: 16px 24px;
+}
+
+.rotor-gallery-stage .gallery-caption-text {
+  max-width: 96ch;
+}
+
 .rotor-viewport {
   aspect-ratio: 16 / 9;
   background: #ffffff;
@@ -2304,21 +2313,6 @@ button {
 .rotor-viewport video {
   object-fit: contain;
   background: #ffffff;
-}
-
-.rotor-kpi-strip {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-  margin: 20px 0 18px;
-}
-
-.rotor-kpi-card {
-  border-color: rgba(56, 189, 248, 0.32);
-}
-
-.rotor-kpi-card::after {
-  background: radial-gradient(circle, rgba(56, 189, 248, 0.28), transparent 70%);
 }
 
 .rotor-method-grid {
@@ -2342,6 +2336,59 @@ button {
   background: rgba(56, 189, 248, 0.16);
   color: #7dd3fc;
   border-color: rgba(56, 189, 248, 0.34);
+}
+
+/* Native Interactive Rotor Validation Web Control */
+.rotor-val-panel {
+  margin-top: 22px;
+  border-color: rgba(56, 189, 248, 0.26);
+}
+
+.rotor-rpm-collapse {
+  overflow: hidden;
+  transition: height 0.32s var(--ease-out-expo), opacity 0.24s ease, margin-top 0.3s var(--ease-out-expo);
+  will-change: height, opacity;
+  margin-top: 10px;
+  opacity: 1;
+}
+
+.rotor-rpm-collapse.is-collapsed {
+  height: 0;
+  margin-top: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.rotor-rpm-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 2px 0 4px;
+}
+
+.rotor-rpm-pills,
+.rotor-metric-pills {
+  padding: 4px;
+  gap: 4px;
+  align-items: center;
+}
+
+.rotor-rpm-unit {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #7dd3fc;
+  padding: 0 6px 0 10px;
+  user-select: none;
+}
+
+.rotor-sub-btn {
+  padding: 6px 12px;
+  font-size: 0.78rem;
+  font-family: var(--font-mono);
 }
 
 /* CoolLBM Desktop Interactive Light-Theme Engineering Workbench Showcase */
@@ -3380,8 +3427,7 @@ button {
 
 @media (max-width: 1100px) {
   .scp-headline-stats,
-  .silicon-strip,
-  .rotor-kpi-strip {
+  .silicon-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .solver-grid {
@@ -3444,7 +3490,14 @@ button {
     white-space: normal;
   }
   .bar-fill:not(:empty) {
-    min-width: 54px;
+    min-width: 60px;
+  }
+  .rotor-rpm-toolbar {
+    align-items: flex-start;
+  }
+  .rotor-sub-btn {
+    padding: 6px 10px;
+    font-size: 0.74rem;
   }
 }
 
@@ -3494,7 +3547,6 @@ button {
   }
   .scp-headline-stats,
   .silicon-strip,
-  .rotor-kpi-strip,
   .scale-grid,
   .cb-callout-row,
   .cb-cta-row,

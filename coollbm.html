@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=20261210c" />
+  <link rel="stylesheet" href="css/styles.css?v=20261210d" />
 </head>
 <body data-page="coollbm">
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -239,20 +239,10 @@
                    data-caption="<strong>NS62 Hovering Rotor (1500 RPM, 157.7M cells):</strong> Synchronized 3D helical Q-criterion wake, mid-span vorticity slice across the cylindrical sliding interface, and live thrust convergence (T = 384.6 N, +0.02% vs STAR-CCM+ FVM-LES).">
                 <video class="gallery-video" src="assets/videos/coollbm-rotor-sliding-lrf-3d.mp4?v=20261210b" poster="assets/images/coollbm-rotor-poster.webp?v=20261210b" autoplay loop muted playsinline preload="metadata" aria-label="NS62 two-blade hovering rotor 10-revolution 3D helical wake animation solved with CoolLBM Sliding-LRF"></video>
               </div>
-
-              <div class="gallery-slide"
-                   data-title="CoolLBM Sliding-LRF — NS62 Six-Speed Thrust & Torque Validation (1000–2200 RPM)"
-                   data-caption="<strong>Six-Speed Hover Validation (1000–2200 RPM):</strong> Thrust, torque, relative deviation vs STAR-CCM+ FVM-LES (0.82% mean |ΔT|), and hover Figure of Merit across 3 mm and 2 mm nested grids.">
-                <img src="assets/images/coollbm-rotor-validation.webp?v=20261210c" alt="NS62 rotor thrust, torque, relative deviation, and figure of merit validation from 1000 to 2200 RPM" loading="lazy" />
-              </div>
             </div>
 
             <div class="gallery-caption-bar">
               <div class="gallery-caption-text"></div>
-              <div class="gallery-tabs" role="tablist" aria-label="CoolLBM rotating machinery visuals">
-                <button type="button" class="gallery-tab active" role="tab">1500 RPM Hover Wake</button>
-                <button type="button" class="gallery-tab" role="tab">1000–2200 RPM Validation</button>
-              </div>
             </div>
           </div>
 
@@ -275,6 +265,42 @@
                 Combines sub-cell curved-wall reflection with y⁺-blended wall-law shear and closed-body pressure integration for accurate rotor thrust and torque.
               </p>
             </div>
+          </div>
+
+          <!-- Native Interactive Rotor Validation Web Control -->
+          <div class="panel-dark rotor-val-panel" id="coollbm-rotor-validation" data-reveal>
+            <div class="block-top" style="margin-bottom: 8px;">
+              <div>
+                <div class="chapter-kicker" style="color: #38bdf8; margin-bottom: 4px;">NS62 Hover Validation · 1000–2200 RPM</div>
+                <h3 class="block-title">Six-Speed Hover Thrust &amp; Torque</h3>
+              </div>
+              <div class="seg-group" id="rotorValTabs" role="tablist" aria-label="NS62 rotor validation views">
+                <button type="button" class="seg-btn active" data-mode="thrust" role="tab" aria-selected="true" style="--seg-accent:#38bdf8;--seg-accent-2:#818cf8;">Thrust T (N)</button>
+                <button type="button" class="seg-btn" data-mode="torque" role="tab" aria-selected="false" style="--seg-accent:#38bdf8;--seg-accent-2:#818cf8;">Torque Q (N·m)</button>
+                <button type="button" class="seg-btn" data-mode="compare" role="tab" aria-selected="false" style="--seg-accent:#38bdf8;--seg-accent-2:#34d399;">Compare by RPM</button>
+              </div>
+            </div>
+
+            <div class="rotor-rpm-collapse is-collapsed" id="rotorRpmWrap" aria-hidden="true">
+              <div class="rotor-rpm-toolbar">
+                <div class="seg-group rotor-rpm-pills" id="rotorRpmTabs" role="tablist" aria-label="Select rotor speed in RPM">
+                  <span class="rotor-rpm-unit" aria-hidden="true">RPM</span>
+                  <button type="button" class="seg-btn rotor-sub-btn" data-rpm="1000" role="tab" aria-selected="false" style="--seg-accent:#38bdf8;--seg-accent-2:#818cf8;">1000</button>
+                  <button type="button" class="seg-btn rotor-sub-btn" data-rpm="1250" role="tab" aria-selected="false" style="--seg-accent:#38bdf8;--seg-accent-2:#818cf8;">1250</button>
+                  <button type="button" class="seg-btn rotor-sub-btn active" data-rpm="1500" role="tab" aria-selected="true" style="--seg-accent:#38bdf8;--seg-accent-2:#818cf8;">1500</button>
+                  <button type="button" class="seg-btn rotor-sub-btn" data-rpm="1750" role="tab" aria-selected="false" style="--seg-accent:#38bdf8;--seg-accent-2:#818cf8;">1750</button>
+                  <button type="button" class="seg-btn rotor-sub-btn" data-rpm="2000" role="tab" aria-selected="false" style="--seg-accent:#38bdf8;--seg-accent-2:#818cf8;">2000</button>
+                  <button type="button" class="seg-btn rotor-sub-btn" data-rpm="2200" role="tab" aria-selected="false" style="--seg-accent:#38bdf8;--seg-accent-2:#818cf8;">2200</button>
+                </div>
+                <div class="seg-group rotor-metric-pills" id="rotorMetricTabs" role="tablist" aria-label="Select aerodynamic load">
+                  <button type="button" class="seg-btn rotor-sub-btn active" data-metric="T" role="tab" aria-selected="true" style="--seg-accent:#38bdf8;--seg-accent-2:#34d399;">Thrust T</button>
+                  <button type="button" class="seg-btn rotor-sub-btn" data-metric="Q" role="tab" aria-selected="false" style="--seg-accent:#38bdf8;--seg-accent-2:#34d399;">Torque Q</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="chart-host" id="rotorValChart"></div>
+            <div class="chart-footnote" id="rotorValFootnote"></div>
           </div>
         </div>
 
@@ -406,6 +432,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/main.js?v=20261210b"></script>
+  <script src="js/main.js?v=20261210e"></script>
 </body>
 </html>

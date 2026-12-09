@@ -768,7 +768,6 @@
     if (!immediate) {
       clearTimeout(container._heightTimer);
       prevH = Math.round(container.getBoundingClientRect().height);
-      if (prevH > 0) container.style.height = `${prevH}px`;
     }
 
     container.innerHTML = rows
@@ -791,13 +790,22 @@
     if (footnoteEl) footnoteEl.textContent = footnoteText || '';
 
     if (!immediate) {
-      const targetH = Math.ceil(container.scrollHeight);
-      void container.offsetWidth;
-      if (prevH > 0 && targetH > 0) {
+      const prevTransition = container.style.transition;
+      container.style.transition = 'none';
+      container.style.height = 'auto';
+      const targetH = Math.ceil(container.getBoundingClientRect().height);
+      if (prevH > 0 && targetH > 0 && prevH !== targetH) {
+        container.style.height = `${prevH}px`;
+        void container.offsetWidth;
+        container.style.transition = prevTransition;
         container.style.height = `${targetH}px`;
         container._heightTimer = setTimeout(() => {
           container.style.height = 'auto';
         }, 360);
+      } else {
+        container.style.transition = prevTransition;
+        container.style.height = 'auto';
+        void container.offsetWidth;
       }
       container.querySelectorAll('.bar-fill').forEach((bar) => {
         bar.style.width = bar.dataset.targetW;
@@ -1907,6 +1915,336 @@
     LBM_BENCH,
     'throughput'
   );
+
+  /* ------------------------------------------------------------------------
+     11A-2. CoolLBM Rotating Machinery — Native Interactive Rotor Validation
+     ------------------------------------------------------------------------ */
+  const rotorValChart = document.getElementById('rotorValChart');
+  const rotorValFootnote = document.getElementById('rotorValFootnote');
+  const rotorValTabs = document.querySelectorAll('#rotorValTabs .seg-btn');
+  const rotorRpmWrap = document.getElementById('rotorRpmWrap');
+  const rotorRpmTabs = document.querySelectorAll('#rotorRpmTabs .seg-btn');
+  const rotorMetricTabs = document.querySelectorAll('#rotorMetricTabs .seg-btn');
+
+  if (rotorValChart) {
+    const ROTOR_SWEEP = {
+      thrust: {
+        footnote:
+          'Six-speed NS62 hover thrust (Rev 4–8 steady mean, zero case tuning) vs STAR-CCM+ FVM-LES: 0.82% mean |ΔT| across 1000–2200 RPM. *On the 2 mm grid (470.5M cells), T = 399.8 N matches Aerocae LBM (398.1 N) within +0.41%.',
+        rows: [
+          {
+            label: '1000 RPM · 3 mm',
+            pct: 20.8,
+            valueText: '171.7 N',
+            inside: '+1.49%',
+            gradient: 'linear-gradient(90deg, #0369a1, #38bdf8)',
+            valColor: '#bae6fd',
+          },
+          {
+            label: '1250 RPM · 3 mm',
+            pct: 32.4,
+            valueText: '267.8 N',
+            inside: '+0.31%',
+            gradient: 'linear-gradient(90deg, #0284c7, #38bdf8)',
+            valColor: '#bae6fd',
+          },
+          {
+            label: '1500 RPM · 3 mm',
+            pct: 46.6,
+            valueText: '385.1 N',
+            inside: '+0.15%',
+            gradient: 'linear-gradient(90deg, #0284c7, #38bdf8, #818cf8)',
+            valColor: '#7dd3fc',
+          },
+          {
+            label: '1500 RPM · 2 mm',
+            pct: 48.4,
+            valueText: '399.8 N',
+            inside: '+0.41%*',
+            gradient: 'linear-gradient(90deg, #059669, #34d399)',
+            valColor: '#6ee7b7',
+          },
+          {
+            label: '1750 RPM · 3 mm',
+            pct: 63.3,
+            valueText: '523.4 N',
+            inside: '−0.23%',
+            gradient: 'linear-gradient(90deg, #4f46e5, #818cf8)',
+            valColor: '#c7d2fe',
+          },
+          {
+            label: '2000 RPM · 3 mm',
+            pct: 82.7,
+            valueText: '683.4 N',
+            inside: '−0.87%',
+            gradient: 'linear-gradient(90deg, #4f46e5, #6366f1, #38bdf8)',
+            valColor: '#c7d2fe',
+          },
+          {
+            label: '2200 RPM · 3 mm',
+            pct: 100,
+            valueText: '826.7 N',
+            inside: '−1.88%',
+            gradient: 'linear-gradient(90deg, #0284c7, #38bdf8, #818cf8)',
+            valColor: '#7dd3fc',
+          },
+        ],
+      },
+      torque: {
+        footnote:
+          'Six-speed NS62 hover torque (Rev 4–8 steady mean) vs STAR-CCM+ FVM-LES. Hover Figure of Merit stays uniform at FM = 0.696–0.709 (3 mm) and reaches 0.740 on the 2 mm grid.',
+        rows: [
+          {
+            label: '1000 RPM · 3 mm',
+            pct: 21.2,
+            valueText: '14.38 N·m',
+            inside: '+4.5%',
+            gradient: 'linear-gradient(90deg, #0369a1, #38bdf8)',
+            valColor: '#bae6fd',
+          },
+          {
+            label: '1250 RPM · 3 mm',
+            pct: 32.8,
+            valueText: '22.22 N·m',
+            inside: '+3.0%',
+            gradient: 'linear-gradient(90deg, #0284c7, #38bdf8)',
+            valColor: '#bae6fd',
+          },
+          {
+            label: '1500 RPM · 3 mm',
+            pct: 47.0,
+            valueText: '31.80 N·m',
+            inside: '+1.3%',
+            gradient: 'linear-gradient(90deg, #0284c7, #38bdf8, #818cf8)',
+            valColor: '#7dd3fc',
+          },
+          {
+            label: '1500 RPM · 2 mm',
+            pct: 47.2,
+            valueText: '32.00 N·m',
+            inside: '+2.0%',
+            gradient: 'linear-gradient(90deg, #059669, #34d399)',
+            valColor: '#6ee7b7',
+          },
+          {
+            label: '1750 RPM · 3 mm',
+            pct: 63.6,
+            valueText: '43.08 N·m',
+            inside: '−3.5%',
+            gradient: 'linear-gradient(90deg, #4f46e5, #818cf8)',
+            valColor: '#c7d2fe',
+          },
+          {
+            label: '2000 RPM · 3 mm',
+            pct: 82.8,
+            valueText: '56.08 N·m',
+            inside: '−5.4%',
+            gradient: 'linear-gradient(90deg, #4f46e5, #6366f1, #38bdf8)',
+            valColor: '#c7d2fe',
+          },
+          {
+            label: '2200 RPM · 3 mm',
+            pct: 100,
+            valueText: '67.73 N·m',
+            inside: '−6.6%',
+            gradient: 'linear-gradient(90deg, #0284c7, #38bdf8, #818cf8)',
+            valColor: '#7dd3fc',
+          },
+        ],
+      },
+    };
+
+    const ROTOR_BY_RPM = {
+      1000: {
+        T: { cb3: 171.7, fvm: 169.17, aero: 182.67, exp: 169.71, dFvm: '+1.49%' },
+        Q: { cb3: 14.38, fvm: 13.76, aero: 12.33, exp: 12.94, dFvm: '+4.52%' },
+        fm: '0.696',
+        note: '1000 RPM hover (3 mm, Rev 4–8, FM = 0.696): CoolLBM matches STAR-CCM+ FVM-LES within +1.49% and PoF experiment within +1.17%.',
+      },
+      1250: {
+        T: { cb3: 267.81, fvm: 266.98, aero: 282.78, exp: 266.52, dFvm: '+0.31%' },
+        Q: { cb3: 22.22, fvm: 21.58, aero: 20.37, exp: 20.33, dFvm: '+3.00%' },
+        fm: '0.702',
+        note: '1250 RPM hover (3 mm, Rev 4–8, FM = 0.702): CoolLBM agrees with both STAR-CCM+ (+0.31%) and PoF experiment (+0.48%).',
+      },
+      1500: {
+        T: { cb3: 385.12, cb2: 399.77, fvm: 384.54, aero: 398.14, exp: 388.92, dFvm: '+0.15%', dAero2: '+0.41%' },
+        Q: { cb3: 31.8, cb2: 32.0, fvm: 31.38, aero: 29.92, exp: 29.71, dFvm: '+1.31%', dFvm2: '+1.98%' },
+        fm: '0.705 (3 mm) · 0.740 (2 mm)',
+        note: '1500 RPM nominal hover (FM = 0.705 at 3 mm; 0.740 at 2 mm): 3 mm matches STAR-CCM+ within +0.15% (+0.02% over 10 rev); 2 mm matches Aerocae LBM within +0.41%.',
+      },
+      1750: {
+        T: { cb3: 523.36, fvm: 524.57, aero: 545.47, exp: 544.87, dFvm: '−0.23%' },
+        Q: { cb3: 43.08, fvm: 44.66, aero: 43.14, exp: 41.84, dFvm: '−3.54%' },
+        fm: '0.706',
+        note: '1750 RPM hover (3 mm, Rev 4–8, FM = 0.706): CoolLBM tracks STAR-CCM+ rigid-blade FVM-LES within −0.23% in thrust and Aerocae within −0.16% in torque.',
+      },
+      2000: {
+        T: { cb3: 683.4, fvm: 689.41, aero: 707.96, exp: 742.3, dFvm: '−0.87%' },
+        Q: { cb3: 56.08, fvm: 59.28, aero: 56.94, exp: 57.45, dFvm: '−5.39%' },
+        fm: '0.708',
+        elastic: true,
+        note: '2000 RPM hover (3 mm, Rev 4–8, FM = 0.708): CoolLBM matches STAR-CCM+ within −0.87% while experiment rises above all rigid-blade CFD solvers due to blade aeroelastic pitch-up.',
+      },
+      2200: {
+        T: { cb3: 826.73, fvm: 842.6, aero: 862.67, exp: 935.47, dFvm: '−1.88%' },
+        Q: { cb3: 67.73, fvm: 72.54, aero: 69.83, exp: 72.95, dFvm: '−6.63%' },
+        fm: '0.709',
+        elastic: true,
+        note: '2200 RPM peak speed (3 mm, Rev 4–8, FM = 0.709): CoolLBM stays within −1.88% of STAR-CCM+; experimental thrust reflects physical blade elastic deflection at high tip speed.',
+      },
+    };
+
+    let activeRotorMode = 'thrust';
+    let activeRotorRpm = '1500';
+    let activeRotorMetric = 'T';
+    let rpmWrapTimer = null;
+
+    function buildRpmCompareRows(rpmKey, metricKey) {
+      const entry = ROTOR_BY_RPM[rpmKey];
+      const d = entry[metricKey];
+      const isT = metricKey === 'T';
+      const fmt = (v) => (isT ? `${v.toFixed(1)} N` : `${v.toFixed(2)} N·m`);
+      const vals = [d.cb3, d.fvm, d.aero, d.exp];
+      if (d.cb2 !== undefined) vals.push(d.cb2);
+      const maxVal = Math.max(...vals);
+
+      const rows = [
+        {
+          label: 'CoolLBM (3 mm)',
+          pct: (d.cb3 / maxVal) * 100,
+          valueText: fmt(d.cb3),
+          inside: `${d.dFvm} vs STAR`,
+          gradient: 'linear-gradient(90deg, #0284c7, #38bdf8, #818cf8)',
+          valColor: '#7dd3fc',
+        },
+      ];
+
+      if (d.cb2 !== undefined) {
+        rows.push({
+          label: 'CoolLBM (2 mm)',
+          pct: (d.cb2 / maxVal) * 100,
+          valueText: fmt(d.cb2),
+          inside: isT ? `${d.dAero2} vs Aero` : `${d.dFvm2} vs STAR`,
+          gradient: 'linear-gradient(90deg, #059669, #34d399)',
+          valColor: '#6ee7b7',
+        });
+      }
+
+      rows.push(
+        {
+          label: 'STAR-CCM+ (FVM-LES)',
+          pct: (d.fvm / maxVal) * 100,
+          valueText: fmt(d.fvm),
+          inside: 'FVM-LES ref',
+          muted: true,
+        },
+        {
+          label: 'Aerocae (LBM)',
+          pct: (d.aero / maxVal) * 100,
+          valueText: fmt(d.aero),
+          inside: 'LBM ref',
+          muted: true,
+        },
+        {
+          label: 'PoF Experiment',
+          pct: (d.exp / maxVal) * 100,
+          valueText: fmt(d.exp),
+          inside: entry.elastic && isT ? 'Aeroelastic' : 'Exp bench',
+          muted: true,
+        }
+      );
+
+      return { rows, footnote: entry.note };
+    }
+
+    function setRpmToolbarOpen(open, animate = true) {
+      if (!rotorRpmWrap) return;
+      clearTimeout(rpmWrapTimer);
+      rotorRpmWrap.setAttribute('aria-hidden', String(!open));
+
+      if (!animate) {
+        rotorRpmWrap.classList.toggle('is-collapsed', !open);
+        rotorRpmWrap.style.height = open ? 'auto' : '0px';
+        return;
+      }
+
+      if (open) {
+        rotorRpmWrap.classList.remove('is-collapsed');
+        rotorRpmWrap.style.height = '0px';
+        const targetH = rotorRpmWrap.scrollHeight;
+        void rotorRpmWrap.offsetHeight;
+        rotorRpmWrap.style.height = `${targetH}px`;
+        rpmWrapTimer = setTimeout(() => {
+          rotorRpmWrap.style.height = 'auto';
+        }, 340);
+      } else {
+        const curH = rotorRpmWrap.getBoundingClientRect().height;
+        rotorRpmWrap.style.height = `${curH}px`;
+        void rotorRpmWrap.offsetHeight;
+        rotorRpmWrap.classList.add('is-collapsed');
+        rotorRpmWrap.style.height = '0px';
+      }
+    }
+
+    function renderRotorValidation(immediate = false) {
+      if (activeRotorMode === 'compare') {
+        const cfg = buildRpmCompareRows(activeRotorRpm, activeRotorMetric);
+        renderBarChart(rotorValChart, cfg.rows, rotorValFootnote, cfg.footnote, immediate);
+      } else {
+        const cfg = ROTOR_SWEEP[activeRotorMode];
+        renderBarChart(rotorValChart, cfg.rows, rotorValFootnote, cfg.footnote, immediate);
+      }
+    }
+
+    rotorValTabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextMode = btn.dataset.mode;
+        if (nextMode === activeRotorMode) return;
+        const wasCompare = activeRotorMode === 'compare';
+        const isCompare = nextMode === 'compare';
+        activeRotorMode = nextMode;
+        rotorValTabs.forEach((b) => {
+          const active = b.dataset.mode === activeRotorMode;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        if (wasCompare !== isCompare) setRpmToolbarOpen(isCompare, true);
+        renderRotorValidation(false);
+      });
+    });
+
+    rotorRpmTabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextRpm = btn.dataset.rpm;
+        if (nextRpm === activeRotorRpm) return;
+        activeRotorRpm = nextRpm;
+        rotorRpmTabs.forEach((b) => {
+          const active = b.dataset.rpm === activeRotorRpm;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        if (activeRotorMode === 'compare') renderRotorValidation(false);
+      });
+    });
+
+    rotorMetricTabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextMetric = btn.dataset.metric;
+        if (nextMetric === activeRotorMetric) return;
+        activeRotorMetric = nextMetric;
+        rotorMetricTabs.forEach((b) => {
+          const active = b.dataset.metric === activeRotorMetric;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        if (activeRotorMode === 'compare') renderRotorValidation(false);
+      });
+    });
+
+    setRpmToolbarOpen(false, false);
+    renderRotorValidation(true);
+  }
 
   /* ------------------------------------------------------------------------
      11B. CoolLBM Desktop Interactive Light-Theme Workbench Showcase (12 Views)
