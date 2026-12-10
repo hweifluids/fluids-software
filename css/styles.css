@@ -2296,23 +2296,23 @@ button {
 }
 
 .rotor-gallery-stage .gallery-caption-bar {
-  min-height: auto;
+  min-height: 76px;
   padding: 16px 24px;
 }
 
 .rotor-gallery-stage .gallery-caption-text {
-  max-width: 96ch;
+  max-width: 68ch;
 }
 
 .rotor-viewport {
   aspect-ratio: 16 / 9;
-  background: #ffffff;
+  background: #060b18;
 }
 
 .rotor-viewport img,
 .rotor-viewport video {
-  object-fit: contain;
-  background: #ffffff;
+  object-fit: cover;
+  background: #060b18;
 }
 
 .rotor-method-grid {
