@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CoolLBM — COOL-Series Fluids Software by Huanxia Wei</title>
-  <meta name="description" content="CoolLBM: GPU-resident D3Q19/D3Q27 lattice Boltzmann multiphysics solver scaling to 1.023 TLUPS on 64× NVIDIA GH200 with linearized cumulant-separated CM-MRT, volumetric 2:1 nesting, matched D3Q19 thermal ABL, RK6 nested particles, full-envelope Sliding-LRF rotors, combustion, 1000:1 multiphase, FSI, MHD, and extreme rheology." />
+  <meta name="description" content="CoolLBM: GPU-resident D3Q19/D3Q27 lattice Boltzmann multiphysics solver scaling to 1.023 TLUPS on 64× NVIDIA GH200 with linearized cumulant-separated CM-MRT, volumetric 2:1 nesting, matched D3Q19 thermal ABL, RK6 nested particles, full-envelope Sliding-LRF rotors, GPU aeroacoustics (FW-H 1A/1C), combustion, 1000:1 multiphase, FSI, MHD, and extreme rheology." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -135,7 +135,7 @@
           <div class="chapter-kicker" style="color: #a5b4fc;">01 · General-Purpose GPU Lattice Boltzmann Solver</div>
           <h1 class="chapter-title">CoolLBM</h1>
           <p class="chapter-lead">
-            GPU-resident lattice multiphysics paired with the <strong>CoolLBM Desktop</strong> engineering workbench — scaling from <strong>37.8 GLUPS</strong> single-GPU aerodynamics to <strong>1.023 TLUPS</strong> on 64× GH200 across volumetric 2:1 nesting, matched D3Q19 thermal ABL, RK6 nested particles, full-envelope rotors, combustion, 1000:1 multiphase, extreme-Wi rheology, FSI, and 3D MHD.
+            GPU-resident lattice multiphysics paired with the <strong>CoolLBM Desktop</strong> engineering workbench — scaling from <strong>37.8 GLUPS</strong> single-GPU aerodynamics to <strong>1.023 TLUPS</strong> on 64× GH200 across volumetric 2:1 nesting, matched D3Q19 thermal ABL, RK6 nested particles, full-envelope rotors, in-situ rotating FW-H aeroacoustics, combustion, 1000:1 multiphase, extreme-Wi rheology, FSI, and 3D MHD.
           </p>
         </div>
 
@@ -165,12 +165,13 @@
 
         <!-- Compact Multiphysics Capability Jump Ribbon -->
         <div class="mp-capability-ribbon" data-reveal>
-          <a href="#coollbm-multiphysics" class="mp-ribbon-pill cta-pill">14 Multiphysics Modules ↓</a>
+          <a href="#coollbm-multiphysics" class="mp-ribbon-pill cta-pill">15 Multiphysics Modules ↓</a>
           <a href="#coollbm-multiphysics" class="mp-ribbon-pill"><strong>Sandia Flame D</strong> 144M Re=22.4k</a>
           <a href="#coollbm-multiphysics" class="mp-ribbon-pill"><strong>1000:1</strong> Multiphase &amp; VOF</a>
           <a href="#coollbm-multiphysics" class="mp-ribbon-pill"><strong>Wi = 10,000</strong> (κ=0) Rheology</a>
           <a href="#coollbm-multiphysics" class="mp-ribbon-pill"><strong>m* = 0.02</strong> Hyperelastic FSI</a>
           <a href="#coollbm-multiphysics" class="mp-ribbon-pill"><strong>Ha = 1,000</strong> Div-Free MHD</a>
+          <a href="#coollbm-multiphysics" class="mp-ribbon-pill"><strong>FW-H 1A/1C</strong> Rotating Acoustics</a>
         </div>
 
         <!-- Visual Abstract + Architecture Deep-Dive Split -->
@@ -354,7 +355,7 @@
               <div class="chapter-kicker" style="color: #a5b4fc; margin-bottom: 6px;">Multiphysics Capabilities · Full-GPU Coupled Engines</div>
               <h2 class="block-title">From Reacting Jets &amp; 1000:1 Interfaces to Extreme Rheology, FSI &amp; 3D MHD</h2>
               <p class="ui-showcase-sub">
-                Fourteen GPU-resident multiphysics and advanced numerical modules sharing CoolLBM's Esoteric-Pull multi-GPU core — verified against analytical theory and nonlinear 3D benchmarks across extreme dimensionless regimes.
+                Fifteen GPU-resident multiphysics and advanced numerical modules sharing CoolLBM's Esoteric-Pull multi-GPU core — verified against analytical theory and nonlinear 3D benchmarks across extreme dimensionless regimes.
               </p>
             </div>
           </div>
@@ -399,6 +400,12 @@
                    data-caption="<strong>Actuator-Line Wind LES &amp; FW-H Acoustics:</strong> Spectral-radius-stabilized filtered lifting-line and helical smeared-vorticity ALM with WALE SGS resolving yawed helical tip vortices, counter-rotating wake steering, and permeable FW-H acoustics.">
                 <video class="gallery-video" src="assets/videos/coollbm-mp-actuator-3d.mp4?v=20261229b" poster="assets/images/coollbm-mp-actuator-poster.webp?v=20261229b" autoplay loop muted playsinline preload="metadata" aria-label="CoolLBM 3D yawed NREL 5 MW wind turbine actuator-line helical tip vortices and deflected wake"></video>
               </div>
+
+              <div class="gallery-slide"
+                   data-title="CoolLBM Aeroacoustics — 3D Aeolian-Tone Dipole Radiation &amp; Permeable FW-H (Re = 180, Ma = 0.15)"
+                   data-caption="<strong>GPU-Resident Aeroacoustics &amp; Rotating FW-H:</strong> Direct near-field pressure resolution (3D/ROI OASPL + 24-mic ring) coupled to an open-wake permeable convective Form 1C FW-H surface (10,475 panels, 36 far-field observers) and moving Farassat 1A + Casalino machinery coupling (r = 0.999999, +2.1% 2-GPU overhead).">
+                <video class="gallery-video" src="assets/videos/coollbm-mp-acoustics-3d.mp4?v=20261229d" poster="assets/images/coollbm-mp-acoustics-poster.webp?v=20261229d" autoplay loop muted playsinline preload="metadata" aria-label="CoolLBM 3D cylinder Aeolian-tone dipole acoustic pressure waves, Karman vortex tubes, open-wake permeable FW-H box, and 24-microphone ring"></video>
+              </div>
             </div>
 
             <div class="gallery-caption-bar">
@@ -410,6 +417,7 @@
                 <button type="button" class="gallery-tab" role="tab">Hyperelastic FSI</button>
                 <button type="button" class="gallery-tab" role="tab">3D MHD</button>
                 <button type="button" class="gallery-tab" role="tab">Wind ALM</button>
+                <button type="button" class="gallery-tab" role="tab">Aeroacoustics FW-H</button>
               </div>
             </div>
           </div>
@@ -459,15 +467,15 @@
             </div>
           </div>
 
-          <!-- Interactive 14-Module Multiphysics Catalog -->
+          <!-- Interactive 15-Module Multiphysics Catalog -->
           <div class="solver-block" id="lbmPhysicsCatalog" data-reveal>
             <div class="block-top">
               <div>
-                <div class="chapter-kicker" style="color: #a5b4fc; margin-bottom: 6px;">Interactive Physics Catalog · 14 GPU Modules</div>
+                <div class="chapter-kicker" style="color: #a5b4fc; margin-bottom: 6px;">Interactive Physics Catalog · 15 GPU Modules</div>
                 <h3 class="block-title">Explore Every Multiphysics &amp; Numerical Engine</h3>
               </div>
               <div class="seg-group" id="lbmMpFilters" role="tablist" aria-label="CoolLBM multiphysics categories">
-                <button type="button" class="seg-btn active" data-cat="all" style="--seg-accent:#818cf8;--seg-accent-2:#38bdf8;">All (14)</button>
+                <button type="button" class="seg-btn active" data-cat="all" style="--seg-accent:#818cf8;--seg-accent-2:#38bdf8;">All (15)</button>
                 <button type="button" class="seg-btn" data-cat="reacting" style="--seg-accent:#f59e0b;--seg-accent-2:#fb7185;">Reacting &amp; Multiphase</button>
                 <button type="button" class="seg-btn" data-cat="thermal" style="--seg-accent:#38bdf8;--seg-accent-2:#34d399;">Thermal &amp; Porous</button>
                 <button type="button" class="seg-btn" data-cat="complex" style="--seg-accent:#a78bfa;--seg-accent-2:#ec4899;">Rheology, FSI &amp; MHD</button>
@@ -507,11 +515,11 @@
               <div class="chapter-kicker" style="color: #a5b4fc; margin-bottom: 6px;">CoolLBM Desktop · Engineering Workbench</div>
               <h2 class="block-title">Full-Stack CFD GUI — CAD Setup to HPC Clusters</h2>
               <p class="ui-showcase-sub">
-                Light-theme four-zone desktop environment showcased on a 25° Ahmed body WMLES with SurfaceIBM and 2-level vertical nesting (1920×1080 OpenGL 4× MSAA).
+                Light-theme four-zone desktop environment showcased on a 25° Ahmed body WMLES with SurfaceIBM and 2-level nesting plus live aeroacoustics &amp; rotating FW-H workflows (1920×1080 OpenGL 4× MSAA).
               </p>
             </div>
             <div class="seg-group" id="lbmUiFilters" role="tablist" aria-label="CoolLBM Desktop UI categories">
-              <button type="button" class="seg-btn active" data-cat="all" style="--seg-accent:#818cf8;--seg-accent-2:#38bdf8;">All (12)</button>
+              <button type="button" class="seg-btn active" data-cat="all" style="--seg-accent:#818cf8;--seg-accent-2:#38bdf8;">All (14)</button>
               <button type="button" class="seg-btn" data-cat="setup" style="--seg-accent:#818cf8;--seg-accent-2:#38bdf8;">Setup &amp; Physics</button>
               <button type="button" class="seg-btn" data-cat="viz" style="--seg-accent:#818cf8;--seg-accent-2:#38bdf8;">3D Fields &amp; Reports</button>
               <button type="button" class="seg-btn" data-cat="plots" style="--seg-accent:#818cf8;--seg-accent-2:#38bdf8;">Plots &amp; Spectral</button>
@@ -533,7 +541,7 @@
             </div>
             <div class="ui-stage-bar">
               <div class="ui-stage-copy">
-                <div class="ui-stage-meta" id="lbmUiHeroMeta">01 / 12 · Setup &amp; Physics</div>
+                <div class="ui-stage-meta" id="lbmUiHeroMeta">01 / 14 · Setup &amp; Physics</div>
                 <h3 class="ui-stage-title" id="lbmUiHeroTitle">Desktop Workbench Panorama</h3>
                 <p class="ui-stage-desc" id="lbmUiHeroDesc">Four-zone workspace uniting Simulation Tree, property inspector, live 3D Ahmed body wake streamlines, engineering reports, and CPU/RAM/GPU/VRAM/Disk telemetry.</p>
               </div>
@@ -541,7 +549,7 @@
                 <button type="button" class="ui-nav-btn" id="lbmUiPrevBtn" aria-label="Previous view">← Prev</button>
                 <button type="button" class="ui-nav-btn" id="lbmUiNextBtn" aria-label="Next view">Next →</button>
                 <button type="button" class="ui-nav-btn ui-toggle-btn" id="lbmUiToggleBtn" aria-expanded="false" aria-controls="lbmUiGridWrap">
-                  <span id="lbmUiToggleLabel">Browse All 12 Views</span>
+                  <span id="lbmUiToggleLabel">Browse All 14 Views</span>
                   <svg class="ui-toggle-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <polyline points="6 9 12 15 18 9" />
                   </svg>

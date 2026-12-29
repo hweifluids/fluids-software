@@ -150,7 +150,7 @@
               </div>
               <div class="dock-badge">01 · General LBM Solver</div>
               <h3>CoolLBM</h3>
-              <p>GPU-resident D3Q19/D3Q27 solver with Desktop GUI, volumetric 2:1 nesting, matched D3Q19 thermal ABL, RK6 particles, IGE+FF rotors, combustion, 1000:1 multiphase, FSI, MHD &amp; MPI.</p>
+              <p>GPU-resident D3Q19/D3Q27 solver with Desktop GUI, volumetric 2:1 nesting, matched D3Q19 thermal ABL, RK6 particles, IGE+FF rotors, rotating FW-H aeroacoustics, combustion, 1000:1 multiphase, FSI &amp; MHD.</p>
             </div>
             <div class="dock-foot"><span>Explore →</span></div>
           </a>
@@ -292,7 +292,7 @@
           <tbody>
             <tr>
               <th>Core Domain</th>
-              <td data-col-id="lbm">General 3D CFD &amp; multiphysics: aerodynamics, rotors, combustion, 1000:1 multiphase, FSI, MHD &amp; heat transfer</td>
+              <td data-col-id="lbm">General 3D CFD &amp; multiphysics: aerodynamics, rotors, aeroacoustics (FW-H), combustion, 1000:1 multiphase, FSI, MHD &amp; heat transfer</td>
               <td data-col-id="luw">City-scale, airport &amp; complex-terrain 3D atmospheric-to-microscale wind</td>
               <td data-col-id="scp">Post-processing, coherent-structure extraction, ROM &amp; mechanism discovery</td>
               <td data-col-id="cb">High-order DNS of wall-bounded, duct, box &amp; periodic turbulence</td>
@@ -301,7 +301,7 @@
             </tr>
             <tr>
               <th>Numerical Method</th>
-              <td data-col-id="lbm">Esoteric-Pull D3Q19/D3Q27 linearized cumulant CM-MRT, volumetric 2:1 nesting, matched D3Q19 thermal, SurfaceIBM, Sliding-LRF, dynamic moving AMR, R-WENO5Z, Yee-CT MHD, HFE-IMEX CHT &amp; 3D NSCBC</td>
+              <td data-col-id="lbm">Esoteric-Pull D3Q19/D3Q27 linearized cumulant CM-MRT, volumetric 2:1 nesting, matched D3Q19 thermal, SurfaceIBM, Sliding-LRF, rotating Farassat 1A/1C FW-H, dynamic moving AMR, R-WENO5Z, Yee-CT MHD, HFE-IMEX CHT &amp; 3D NSCBC</td>
               <td data-col-id="luw">Multi-source NWP/ERA5/LiDAR downscaling, ellipsoidal UTM, volumetric 2:1 population-coupled LBM-LES via CoolLBM</td>
               <td data-col-id="scp">FTLE/FSLE (Euler–RK6, WENO5), td/fdSPOD, DMD, mPOD, KPOD, WaveletPOD, TOD, MD, VORT, Liutex, LWHA</td>
               <td data-col-id="cb">8 Fourier–Chebyshev geometries, high-order IMEX/ETD, dynamic CFL &amp; adaptive grids</td>
@@ -310,7 +310,7 @@
             </tr>
             <tr>
               <th>Fluid &amp; Physics</th>
-              <td data-col-id="lbm">WMLES, BFER combustion, 1000:1 CAC &amp; PLIC VOF, two-way evaporating DPM, CHT/radiation, hyperelastic FSI, Wi=10⁴/Bn=500 rheology, porous LTNE, ALM &amp; MHD</td>
+              <td data-col-id="lbm">WMLES, near-field &amp; rotating FW-H aeroacoustics, BFER combustion, 1000:1 CAC &amp; PLIC VOF, two-way evaporating DPM, CHT/radiation, hyperelastic FSI, Wi=10⁴/Bn=500 rheology, porous LTNE, ALM &amp; MHD</td>
               <td data-col-id="luw">Urban buildings, topography, Coriolis, thermal stratification, synthetic turbulence, tracers</td>
               <td data-col-id="scp">Any 2D/3D unsteady velocity, pressure, vorticity or scalar dataset</td>
               <td data-col-id="cb">Newtonian, Carreau, Herschel–Bulkley, Oldroyd-B, LPTT, EPTT &amp; FENE-P (High-Wi capability)</td>

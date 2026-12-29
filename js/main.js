@@ -2007,7 +2007,7 @@
     },
     multiphysics: {
       footnote:
-        'Measured FP32 single-GPU throughput & overhead on NVIDIA RTX 2080 Ti (VOF, Viscoplastic, Porous, ALM, NSCBC, MHD) and NVIDIA A100-SXM4 40 GB (144M-cell 6-species Sandia Flame D reacting jet).',
+        'Measured single-/dual-GPU throughput & overhead on NVIDIA RTX 2080 Ti (VOF, Viscoplastic, Porous, ALM, NSCBC, MHD; in-situ Aeroacoustics + FW-H 5,775 MLUPS 1-GPU FP16C [+15.6%] & 5,043 MLUPS 2-GPU [+2.1%]) and NVIDIA A100-SXM4 40 GB (144M-cell 6-species Sandia Flame D reacting jet).',
       rows: [
         {
           label: 'Free-Surface VOF (128³ · 30% fill)',
@@ -2048,6 +2048,14 @@
           inside: '∇·B ~ 10⁻¹⁴',
           gradient: 'linear-gradient(90deg, #7c3aed, #a78bfa)',
           valColor: '#ddd6fe',
+        },
+        {
+          label: 'In-Situ Aeroacoustics + FW-H (2× GPU)',
+          pct: 24,
+          valueText: '1.02× step',
+          inside: '+2.1% ovhd',
+          gradient: 'linear-gradient(90deg, #0ea5e9, #fbbf24)',
+          valColor: '#fde68a',
         },
         {
           label: '3D Corner-Coupled NSCBC (128³)',
@@ -3171,6 +3179,24 @@
       src: 'assets/images/coollbm-ui-12-case-hpc-export.webp?v=20261209d',
       desc: 'Bi-directionally synchronized simulation configuration editor paired with one-click Slurm/PBS/MPI cluster job bundling and asset packaging.',
     },
+    {
+      id: '13',
+      cat: 'viz',
+      catLabel: '3D Fields & Reports',
+      title: 'Aeroacoustics: Open-Wake Permeable FW-H & Directivity',
+      shortTitle: 'Aeroacoustics FW-H',
+      src: 'assets/images/coollbm-ui-13-acoustics-fwh.webp?v=20261229d',
+      desc: 'GPU source-time-dominant convective Form 1C FW-H control surface with wake-crossing face omission, near-field 24-microphone ring, 36-observer far-field directivity ring, and automated Welch PSD / 1/3-octave / OASPL post-processing.',
+    },
+    {
+      id: '14',
+      cat: 'setup',
+      catLabel: 'Setup & Physics',
+      title: 'Rotating Machinery Aeroacoustics (Moving Farassat 1A)',
+      shortTitle: 'Rotating FW-H & LRF',
+      src: 'assets/images/coollbm-ui-14-rotating-fwh.webp?v=20261229d',
+      desc: 'Direct LRF zone and rotating-body linking with automatic RPM, axis, and spin-up ramp inheritance, 3D rotation-axis overlay, co-rotating cylindrical permeable FW-H surface, and static/co-rotating near-field probes.',
+    },
   ];
 
   const lbmUiGrid = document.getElementById('lbmUiGrid');
@@ -4288,6 +4314,20 @@
       summary: 'Delivers wind-farm-scale wake steering and far-field aeroacoustics on Cartesian GPU grids with mathematically stabilized tip-load recovery.',
     },
     {
+      code: 'FWH',
+      shortTitle: 'Aeroacoustics FW-H',
+      name: 'GPU-Resident Aeroacoustics & Rotating Machinery FW-H',
+      cat: 'mesh',
+      catLabel: 'AMR, Wind & Acoustics',
+      metric: 'r=0.999999 · +2.1%',
+      badgeClass: 'mp-gold',
+      method: 'Deduplicated 16-step batched near-field direct sampling (mics + 3D/ROI Welford OASPL), permeable/impermeable Farassat 1A & convective Form 1C, and moving-surface Casalino advanced-time interpolation with GPU-resident analytic kinematics (Production · Desktop GUI Integrated)',
+      frontier: 'Rotating sphere M_tip = 0.166 (r = 0.999999, 0.151% peak Δ) · 9,600 panels × 32 obs at +2.1% 2-GPU / +15.6% 1-GPU overhead',
+      guarantee: 'Conservative startup-capped Casalino binning, zero host–device DMA race via shared-memory GPU kinematics, strict inertial-vs-LRF binding isolation & native Welch FFT / 1/3-octave / OASPL output',
+      benchmarks: '3D acoustic pulse static & rotating (M_tip=0.166) equivalence, Form 1C Doppler asymmetry (1.444), compressible KBC D3Q27, Re=180 Aeolian cylinder dipole, rotating SurfaceIBM blade & 2-level Sliding-Mesh LRF full coupling (1–2 GPUs)',
+      summary: 'Production-integrated GPU aeroacoustics engine uniting direct near-field resolution and exact moving-surface Farassat Form 1A/1C across stationary bodies, RotatingVoxel, rotating SurfaceIBM, and cylindrical Sliding-Mesh LRF with full CoolLBM Desktop GUI support.',
+    },
+    {
       code: 'NSCBC',
       shortTitle: '3D Characteristic',
       name: '3D Corner-Coupled Characteristic BC',
@@ -4419,6 +4459,7 @@
       { name: 'Turbulent Reacting Jet (Sandia D)', sub: '416×416×832 (144M) · 6-species BFER', pct: 66, val: 'Re<sub>D</sub> = 22,400', tag: 'Δx = 75 μm', grad: 'linear-gradient(90deg, #ea580c, #fbbf24)' },
       { name: '3D Viscoplastic Yield Stress', sub: 'Zero-extra-halo implicit · 384³ cavity', pct: 48, val: 'Bn = 500', tag: '98.7% base speed', grad: 'linear-gradient(90deg, #6366f1, #a78bfa)' },
       { name: 'Low-Mass-Ratio Hyperelastic FSI', sub: 'Matrix-free Hex8-SRI + QR-IQN-ILS', pct: 38, val: 'm* = 0.02', tag: 'ν<sub>s</sub> = 0.499', grad: 'linear-gradient(90deg, #d97706, #fde047)' },
+      { name: 'Rotating FW-H Aeroacoustics', sub: 'Moving 1A/1C + Casalino · LRF & SurfaceIBM', pct: 94, val: 'r = 0.999999', tag: '0.15% Δ · +2.1% 2-GPU', grad: 'linear-gradient(90deg, #0ea5e9, #fbbf24)' },
     ];
 
     const fmtPow10 = (v) => {
@@ -4605,6 +4646,40 @@
           },
         ],
       },
+      acoustics: {
+        label: 'Aeroacoustics FW-H',
+        dual: true,
+        footnote: 'Left: Exact 3D Gaussian pulse equivalence across Direct LBM, Static Permeable FW-H, and Spinning Permeable Farassat 1A (M_tip = 0.166, r = 0.999999, 0.151% peak error, bitwise 1- vs 2-GPU parity). Right: Re = 180, Ma = 0.15 3D cylinder Aeolian-tone far-field Form 1C directivity (R = 8 m, 10,475 open-wake panels, 57.4 Hz crossflow dipole lobes vs 114.9 Hz 2× drag harmonic).',
+        panels: [
+          {
+            title: 'Moving Farassat 1A (M_tip = 0.166) vs Static FW-H & Direct LBM',
+            xLabel: 'Observer Time t (lu)',
+            yLabel: 'Acoustic Pressure p′ (×10⁻⁵ lu)',
+            xMin: 26, xMax: 62, yMin: -10.5, yMax: 10.5,
+            xTicks: [26, 35, 44, 53, 62],
+            yTicks: [-10, -5, 0, 5, 10],
+            zeroY: 0,
+            series: [
+              { name: 'Rotating FW-H 1A (M_tip=0.166 · r=0.999999)', color: '#fbbf24', width: 2.9, pts: [[26.0,2.593],[28.0,4.492],[30.0,6.466],[32.0,7.990],[34.0,8.519],[36.0,7.576],[38.0,5.041],[40.0,1.320],[42.0,-2.740],[44.0,-6.261],[46.0,-8.465],[48.0,-9.106],[50.0,-8.391],[52.0,-6.769],[54.0,-4.896],[56.0,-3.183],[58.0,-1.858],[60.0,-0.978],[62.0,-0.438]] },
+              { name: 'Static Permeable FW-H (Ref)', color: '#38bdf8', width: 2.2, dashed: true, pts: [[26.0,2.591],[28.0,4.502],[30.0,6.490],[32.0,8.008],[34.0,8.531],[36.0,7.584],[38.0,5.056],[40.0,1.342],[42.0,-2.732],[44.0,-6.259],[46.0,-8.457],[48.0,-9.109],[50.0,-8.404],[52.0,-6.776],[54.0,-4.891],[56.0,-3.177],[58.0,-1.860],[60.0,-0.977],[62.0,-0.438]] },
+              { name: 'Direct Near-Field LBM Mic', color: '#34d399', width: 2.1, dashed: true, pts: [[26.0,3.186],[28.0,4.753],[30.0,6.413],[32.0,7.713],[34.0,8.121],[36.0,7.245],[38.0,4.911],[40.0,1.493],[42.0,-2.310],[44.0,-5.648],[46.0,-7.752],[48.0,-8.395],[50.0,-7.710],[52.0,-6.160],[54.0,-4.357],[56.0,-2.712],[58.0,-1.523],[60.0,-0.760],[62.0,-0.304]] },
+            ],
+          },
+          {
+            title: '3D Cylinder Aeolian-Tone Far-Field FW-H Directivity (R = 8 m)',
+            xLabel: 'Observer Azimuth Angle θ (deg)',
+            yLabel: 'Sound Pressure Level (dB re 20 μPa)',
+            xMin: 0, xMax: 360, yMin: 77, yMax: 93,
+            xTicks: [0, 60, 120, 180, 240, 300, 360],
+            yTicks: [78, 82, 86, 90, 92],
+            yFmt: (v) => `${v}`,
+            series: [
+              { name: 'Far-Field OASPL (Form 1C · 10,475 panels)', color: '#38bdf8', width: 2.8, pts: [[0,86.78],[20,88.50],[40,90.46],[60,90.79],[80,89.46],[100,87.04],[120,84.79],[140,83.70],[160,83.02],[180,82.60],[200,82.86],[220,83.66],[240,85.11],[260,87.51],[280,89.89],[300,91.01],[320,90.53],[340,88.44],[360,86.78]] },
+              { name: 'Peak Tone SPL (57.4 Hz Lift / 114.9 Hz Drag)', color: '#fbbf24', width: 2.4, dashed: true, pts: [[0,83.79],[20,83.49],[40,86.78],[60,87.73],[80,86.46],[100,83.31],[120,79.94],[140,79.10],[160,78.97],[180,78.92],[200,79.07],[220,79.19],[240,79.48],[260,82.27],[280,85.65],[300,87.08],[320,86.14],[340,83.51],[360,83.79]] },
+            ],
+          },
+        ],
+      },
     };
 
     let activeMpDataMode = 'envelope';
@@ -4699,7 +4774,7 @@
         </tr>`).join('')}</tbody>
       </table></div>`;
       if (mpDataFootnote) {
-        mpDataFootnote.textContent = 'Summary of all 14 GPU-resident CoolLBM multiphysics and advanced numerical engines verified across analytical solutions and nonlinear 3D benchmarks.';
+        mpDataFootnote.textContent = 'Summary of all 15 GPU-resident CoolLBM multiphysics and advanced numerical engines verified across analytical solutions and nonlinear 3D benchmarks.';
       }
     }
 
