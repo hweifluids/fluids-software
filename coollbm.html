@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=20261229e" />
+  <link rel="stylesheet" href="css/styles.css?v=20261229f" />
 </head>
 <body data-page="coollbm">
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -123,7 +123,7 @@
           <div class="chapter-kicker" style="color: #a5b4fc;">01 · General-Purpose GPU Lattice Boltzmann Solver</div>
           <h1 class="chapter-title">CoolLBM</h1>
           <p class="chapter-lead">
-            GPU-resident lattice multiphysics paired with the <strong>CoolLBM Desktop</strong> engineering workbench — scaling from <strong>37.8 GLUPS</strong> single-GPU aerodynamics to <strong>1.023 TLUPS</strong> on 64× GH200 across volumetric 2:1 nesting, matched D3Q19 thermal ABL, RK6 nested particles, full-envelope rotors, in-situ rotating FW-H aeroacoustics, combustion, 1000:1 multiphase, extreme-Wi rheology, FSI, and 3D MHD.
+            GPU-resident lattice multiphysics paired with <strong>CoolLBM Desktop</strong> — scaling from <strong>37.8 GLUPS</strong> on one GPU to <strong>1.023 TLUPS</strong> across 64× GH200.
           </p>
         </div>
 
@@ -170,31 +170,31 @@
 
               <div class="gallery-slide active"
                    data-title="CoolLBM — 3D Asymmetric Hairpin Vortex Street (Re = 300)"
-                   data-caption="<strong>3D Hairpin Vortex Shedding (Re = 300):</strong> SurfaceIBM resolves periodic 3D counter-rotating hairpin arches colored by streamwise vorticity around an immersed STL sphere.">
+                   data-caption="<strong>3D Hairpin Vortex Street (Re = 300):</strong> SurfaceIBM resolves periodic counter-rotating hairpin arches behind an immersed STL sphere.">
                 <video class="gallery-video" src="assets/videos/coollbm-sphere-hairpin-3d.mp4?v=20261210a" poster="assets/images/coollbm-sphere-hairpin-3d.png?v=20261209a" autoplay loop muted playsinline preload="auto" aria-label="CoolLBM 3D periodic hairpin vortex street behind a metallic sphere colored by streamwise vorticity"></video>
               </div>
 
               <div class="gallery-slide"
                    data-title="CoolLBM — 3D Rotating Atmospheric Convective Boundary Layer (Matched D3Q19+D3Q19)"
-                   data-caption="<strong>Matched D3Q19+D3Q19 Rotating CBL:</strong> Coupled dual-D3Q19 thermal LBM resolving 3D polygonal convective updraft plumes beneath a sharp capping inversion — extending oblique thermal stability 21×–30× over D3Q7 without eroding entrainment.">
+                   data-caption="<strong>Matched D3Q19 Rotating CBL:</strong> Polygonal thermal updrafts beneath a sharp capping inversion with 21×–30× wider oblique stability than D3Q7.">
                 <video class="gallery-video" src="assets/videos/coollbm-abl-cbl-3d.mp4?v=20261229c" poster="assets/images/coollbm-abl-cbl-poster.webp?v=20261229c" autoplay loop muted playsinline preload="metadata" aria-label="CoolLBM 3D rotating atmospheric convective boundary layer rising thermal updraft plumes beneath a capping inversion"></video>
               </div>
 
               <div class="gallery-slide"
                    data-title="CoolLBM — 3D Turbulent Sphere Wake LES (Re = 3,000)"
-                   data-caption="<strong>3D Sphere Wake LES (Re = 3,000):</strong> SurfaceIBM + Smagorinsky–Lilly LES in compact FP16C capturing 3D separated shear-layer roll-up, vortex rings, and turbulent wake streamlines.">
+                   data-caption="<strong>3D Sphere Wake LES (Re = 3,000):</strong> SurfaceIBM + Smagorinsky LES in FP16C capturing shear-layer roll-up and turbulent wake streamlines.">
                 <video class="gallery-video" src="assets/videos/coollbm-sphere-les-3d.mp4?v=20261210a" poster="assets/images/coollbm-sphere-les-3d.png?v=20261209a" autoplay loop muted playsinline preload="metadata" aria-label="CoolLBM 3D turbulent sphere wake LES with metallic sphere, glowing Q-criterion vortices, and wake streamlines"></video>
               </div>
 
               <div class="gallery-slide"
                    data-title="CoolLBM — 2:1 Nested-Grid GPU Lagrangian Particle Transport (RK4–RK6)"
-                   data-caption="<strong>Nested-Grid GPU Lagrangian Particles:</strong> High-order RK4–RK6 advection weaving seamlessly across the z = 24 m 2:1 grid interface with zero lost/duplicated particles (0/0/0), bitwise multi-GPU RK6 parity, and 3.72B particle-substeps/s on 2× H100.">
+                   data-caption="<strong>Nested GPU Lagrangian Particles:</strong> RK4–RK6 transport across a 2:1 grid interface with zero lost particles and 3.72B p-sub/s on 2× H100.">
                 <video class="gallery-video" src="assets/videos/coollbm-nested-particles-3d.mp4?v=20261229c" poster="assets/images/coollbm-nested-particles-poster.webp?v=20261229c" autoplay loop muted playsinline preload="metadata" aria-label="CoolLBM 3D 2-to-1 nested-grid GPU Lagrangian aerosol particle cloud weaving through urban towers across the z=24m nesting interface"></video>
               </div>
 
               <div class="gallery-slide"
                    data-title="CoolLBM — Volumetric 2:1 Population Coupling vs Macroscopic Bridge (AIJ Case E)"
-                   data-caption="<strong>Volumetric 2:1 Population Coupling:</strong> Direct AIJ Case E split comparison showing how exact Rohde population coupling eliminates macroscopic interface acoustic resonance (&gt;10⁷× reduction at 1.4–1.8 Hz) and lowers cross-interface TKE jump from 17–20% to under 3%.">
+                   data-caption="<strong>Volumetric 2:1 Coupling (AIJ Case E):</strong> Exact Rohde coupling suppresses interface acoustic resonance by &gt;10⁷× and cuts TKE jump below 3%.">
                 <video class="gallery-video" src="assets/videos/coollbm-nested-split-3d.mp4?v=20261229c" poster="assets/images/coollbm-nested-split-poster.webp?v=20261229c" autoplay loop muted playsinline preload="metadata" aria-label="CoolLBM split-screen 3D urban comparison contrasting spurious macroscopic 2-to-1 interface rolls against clean volumetric population coupling"></video>
               </div>
             </div>
@@ -216,25 +216,25 @@
             <div class="arch-item">
               <h3>Linearized Cumulant-Separated CM-MRT <span class="arch-tag">GPU-Native</span></h3>
               <p>
-                Exact 6th-order separable equilibrium with linearized cumulant-separated central-moment collision — suppressing wall short-wave oscillations and coarse-grid instability with zero extra VRAM in Esoteric-Pull FP16C (~71–83 B/cell).
+                Linearized cumulant-separated collision suppresses coarse-grid wall oscillations with zero extra VRAM in FP16C (~71–83 B/cell).
               </p>
             </div>
             <div class="arch-item">
               <h3>Curved-Wall WMLES &amp; SurfaceIBM <span class="arch-tag">&gt;200× Voxel</span></h3>
               <p>
-                GPU-voxelized exact-STL SurfaceIBM paired with 2nd-order sub-cell Bouzidi curved-wall reflection and C<sup>∞</sup> Reichardt smooth/rough wall models.
+                GPU-voxelized exact-STL SurfaceIBM paired with 2nd-order Bouzidi curved walls and smooth/rough Reichardt wall models.
               </p>
             </div>
             <div class="arch-item">
               <h3>WALE &amp; Smagorinsky LES + Matched Thermal <span class="arch-tag">D3Q19 / D3Q27</span></h3>
               <p>
-                Nicoud–Ducros WALE SGS (proper near-wall y³ scaling), Smagorinsky–Lilly LES, and matched D3Q19 / D3Q7 DDF thermal LBM — extending oblique stability 21×–30× for rotating CBL and Ekman SBL flows.
+                WALE and Smagorinsky LES coupled with matched D3Q19 thermal LBM — 21×–30× wider oblique thermal stability than D3Q7.
               </p>
             </div>
             <div class="arch-item">
               <h3>Volumetric 2:1 Nesting, RK6 &amp; Multi-Node <span class="arch-tag">1.023 TLUPS</span></h3>
               <p>
-                Artifact-free Rohde 2:1 volumetric nesting (&gt;7-order resonance cure), Euler–RK6 nested Lagrangian particles (3.72B p-sub/s, 0/0/0 parity), and multi-node MPI scaling to 1.023 TLUPS on 64× GH200.
+                Artifact-free 2:1 volumetric nesting, Euler–RK6 nested particles (3.72B p-sub/s), and multi-node MPI scaling to 1.023 TLUPS.
               </p>
             </div>
           </div>
@@ -247,7 +247,7 @@
               <div class="chapter-kicker" style="color: #38bdf8; margin-bottom: 6px;">Rotating Machinery · Cylindrical Sliding-LRF</div>
               <h2 class="block-title">Full-Envelope Rotor Aerodynamics — Hover, IGE &amp; Forward Flight</h2>
               <p class="ui-showcase-sub">
-                Body-fixed rotating-zone architecture for hovering, ground-effect, and forward-flight eVTOL propulsion — exact-STL blades voxelized once with zero per-step re-voxelization across OGE, IGE (h/R = 0.50–2.00), and advance ratios up to μ = 0.20.
+                Body-fixed rotating zone for hover, ground-effect (h/R = 0.50–2.00), and forward-flight eVTOL rotors — voxelized once with zero re-meshing.
               </p>
             </div>
           </div>
@@ -258,25 +258,25 @@
 
               <div class="gallery-slide active"
                    data-title="CoolLBM Sliding-LRF — NS62 3D Helical Tip-Vortex Wake (1500 RPM, 10 Revolutions)"
-                   data-caption="<strong>NS62 3D Helical Wake (1500 RPM, 10 Revolutions):</strong> Q-criterion tip vortices colored by flow speed from spin-up through 6 steady-hover revolutions across the cylindrical Sliding-LRF interface (R = 0.855 m).">
+                   data-caption="<strong>NS62 3D Helical Wake (1500 RPM):</strong> Tip vortices shed across the cylindrical Sliding-LRF interface over 10 revolutions.">
                 <video class="gallery-video" src="assets/videos/coollbm-rotor-sliding-lrf-3d.mp4?v=20261210j" poster="assets/images/coollbm-rotor-poster.webp?v=20261210j" autoplay loop muted playsinline preload="metadata" aria-label="Dark-obsidian 10-revolution 3D helical tip-vortex wake animation of the NS62 hovering rotor solved with CoolLBM Sliding-LRF"></video>
               </div>
 
               <div class="gallery-slide"
                    data-title="CoolLBM Sliding-LRF — NS62 Mid-Span Vorticity Slice (y = 0, 10 Revolutions)"
-                   data-caption="<strong>Mid-Span Vorticity Slice (y = 0, 10 Revolutions):</strong> Spanwise vorticity ω_y across the cylindrical Sliding-LRF interface (dashed box) showing clean tip-vortex passage without staircase artifacts.">
+                   data-caption="<strong>Mid-Span Vorticity Slice (y = 0):</strong> Clean tip-vortex passage across the cylindrical Sliding-LRF boundary without staircase artifacts.">
                 <video class="gallery-video" src="assets/videos/coollbm-rotor-vorticity-2d.mp4?v=20261210j" poster="assets/images/coollbm-rotor-vorticity-poster.webp?v=20261210j" autoplay loop muted playsinline preload="metadata" aria-label="Dark-obsidian 2D mid-span vorticity slice animation across the NS62 cylindrical Sliding-LRF interface over 10 revolutions"></video>
               </div>
 
               <div class="gallery-slide"
                    data-title="CoolLBM Sliding-LRF — Severe In-Ground-Effect Hover (h/R = 0.50, 1500 RPM)"
-                   data-caption="<strong>In-Ground-Effect Hover (h/R = 0.50):</strong> 3D Q-isosurface colored by vertical velocity u<sub>z</sub>/v<sub>h</sub> resolving downwash impingement, outward radial wall-jet vortex rings, and central fountain recirculation (T/T<sub>0</sub> = 1.169, FM = 0.858–0.924).">
+                   data-caption="<strong>In-Ground-Effect Hover (h/R = 0.50):</strong> Radial wall-jet vortex rings and central fountain recirculation (T/T<sub>0</sub> = 1.169, FM up to 0.924).">
                 <video class="gallery-video" src="assets/videos/coollbm-rotor-ige-3d.mp4?v=20261229c" poster="assets/images/coollbm-rotor-ige-poster.webp?v=20261229c" autoplay loop muted playsinline preload="metadata" aria-label="Dark-obsidian 3D in-ground-effect hover rotor wake at h/R=0.50 showing radial wall-jet rings and central fountain flow"></video>
               </div>
 
               <div class="gallery-slide"
                    data-title="CoolLBM Sliding-LRF — Coupled Ground-Effect Forward Flight (h/R = 0.75, μ = 0.10)"
-                   data-caption="<strong>Coupled IGE + Forward Flight (h/R = 0.75, μ = 0.10):</strong> 3D Q-isosurface resolving upstream ground-vortex roll-up, skewed advancing/retreating wake impingement, and non-monotonic pitching-moment transition (T = 448.8 N, M<sub>y</sub> = +33.0 N·m).">
+                   data-caption="<strong>Coupled IGE + Forward Flight (h/R = 0.75, μ = 0.10):</strong> Upstream ground-vortex roll-up and skewed wake impingement (T = 448.8 N).">
                 <video class="gallery-video" src="assets/videos/coollbm-rotor-ff-ige-3d.mp4?v=20261229c" poster="assets/images/coollbm-rotor-ff-ige-poster.webp?v=20261229c" autoplay loop muted playsinline preload="metadata" aria-label="Dark-obsidian 3D coupled ground-effect forward-flight rotor wake at h/R=0.75 and advance ratio 0.10 showing ground vortex roll-up"></video>
               </div>
             </div>
@@ -296,19 +296,19 @@
             <div class="arch-item rotor-method-card">
               <h3>Cylindrical Sliding-LRF <span class="arch-tag rotor-tag">Body-Fixed</span></h3>
               <p>
-                Solves rotating blades in a stationary co-rotating cylindrical lattice with implicit Coriolis and inertial forcing — zero per-step re-voxelization.
+                Solves blades in a co-rotating cylindrical lattice with implicit Coriolis forcing and zero per-step re-voxelization.
               </p>
             </div>
             <div class="arch-item rotor-method-card">
               <h3>Higher-Order Moment Coupling <span class="arch-tag rotor-tag">Interface</span></h3>
               <p>
-                Reconstructs sliding-boundary populations via 6th-order equilibrium and 3D inverse central-moment stress transforms, suppressing staircase interface artifacts.
+                Reconstructs sliding-boundary populations via 6th-order equilibrium and 3D central-moment stress transforms.
               </p>
             </div>
             <div class="arch-item rotor-method-card">
               <h3>Stress-Consistent WMLES <span class="arch-tag rotor-tag">Thin Blades</span></h3>
               <p>
-                Combines sub-cell curved-wall reflection with y⁺-blended wall-law shear and closed-body pressure integration for accurate rotor thrust and torque.
+                Pairs sub-cell curved-wall reflection with y⁺-blended wall shear for accurate thin-blade thrust and torque.
               </p>
             </div>
           </div>
@@ -343,55 +343,55 @@
               <div class="chapter-kicker" style="color: #a5b4fc; margin-bottom: 6px;">Multiphysics Capabilities · Full-GPU Coupled Engines</div>
               <h2 class="block-title">From Reacting Jets &amp; 1000:1 Interfaces to Extreme Rheology, FSI &amp; 3D MHD</h2>
               <p class="ui-showcase-sub">
-                Fifteen GPU-resident multiphysics and advanced numerical modules sharing CoolLBM's Esoteric-Pull multi-GPU core — verified against analytical theory and nonlinear 3D benchmarks across extreme dimensionless regimes.
+                Fifteen GPU-resident multiphysics engines sharing one Esoteric-Pull core across extreme dimensionless regimes.
               </p>
             </div>
           </div>
 
-          <!-- 6-Slide Flagship Dark-Cinema 3D Multiphysics Gallery -->
+          <!-- 7-Slide Flagship Dark-Cinema 3D Multiphysics Gallery -->
           <div class="gallery-stage mp-gallery-stage" data-gallery="coollbm-multiphysics" data-autoplay="5000" data-reveal>
             <div class="gallery-viewport">
               <span class="zoom-hint">Expand ⤢</span>
 
               <div class="gallery-slide active"
                    data-title="CoolLBM Multiphysics — 3D Piloted Turbulent CH₄/Air Reacting Jet"
-                   data-caption="<strong>Compressible Combustion &amp; Reacting Flow:</strong> Multi-species finite-rate BFER 2-step CH₄/Air chemistry with NASA-7 c<sub>p</sub>(T), Sutherland viscosity, WALE SGS, and TENO5/SSP-RK2 scalar transport (validated up to 144M-cell Re<sub>D</sub> = 22,400 Sandia Flame D).">
+                   data-caption="<strong>Compressible Combustion:</strong> Multi-species BFER CH₄/Air chemistry with TENO5 scalar transport, validated up to 144M-cell Sandia Flame D (Re<sub>D</sub> = 22,400).">
                 <video class="gallery-video" src="assets/videos/coollbm-mp-combustion-3d.mp4?v=20261229b" poster="assets/images/coollbm-mp-combustion-poster.webp?v=20261229b" autoplay loop muted playsinline preload="metadata" aria-label="CoolLBM 3D turbulent piloted methane-air reacting jet flame temperature shells and shear-layer vortices"></video>
               </div>
 
               <div class="gallery-slide"
                    data-title="CoolLBM Multiphysics — 1000:1 Density-Ratio 3D Rayleigh–Taylor Instability"
-                   data-caption="<strong>1000:1 High-Density-Ratio Multiphase:</strong> Well-balanced direct-pressure R-MRT conservative Allen–Cahn LBM resolving sharp 3D Rayleigh–Taylor mushroom spikes (machine-zero flat equilibrium up to 10,000:1, paired with analytic-PLIC free-surface VOF).">
+                   data-caption="<strong>1000:1 Multiphase:</strong> Well-balanced conservative Allen–Cahn LBM resolving 3D Rayleigh–Taylor plumes, paired with single-phase analytic-PLIC VOF.">
                 <video class="gallery-video" src="assets/videos/coollbm-mp-multiphase-3d.mp4?v=20261229b" poster="assets/images/coollbm-mp-multiphase-poster.webp?v=20261229b" autoplay loop muted playsinline preload="metadata" aria-label="CoolLBM 3D 1000-to-1 density-ratio Rayleigh-Taylor multiphase mushroom plumes"></video>
               </div>
 
               <div class="gallery-slide"
                    data-title="CoolLBM Multiphysics — Zero-Diffusivity Wi = 10,000 Viscoelastic Cylinder Wake"
-                   data-caption="<strong>Extreme-Wi Viscoelasticity (κ = 0):</strong> Structure-preserving Riemannian conformation-tensor LBM (FENE-P, L² = 500, R-WENO5Z) capturing glowing birefringent polymer wake strands around a curved Bouzidi cylinder at Wi = 10,000 with strictly positive-definite C ≻ 0.">
+                   data-caption="<strong>Extreme-Wi Viscoelasticity (κ = 0):</strong> Riemannian FENE-P conformation-tensor LBM resolving birefringent wake strands at Wi = 10,000 with C ≻ 0.">
                 <video class="gallery-video" src="assets/videos/coollbm-mp-viscoelastic-3d.mp4?v=20261229b" poster="assets/images/coollbm-mp-viscoelastic-poster.webp?v=20261229b" autoplay loop muted playsinline preload="metadata" aria-label="CoolLBM 3D zero-diffusivity Wi=10000 viscoelastic FENE-P polymer strands behind curved cylinder"></video>
               </div>
 
               <div class="gallery-slide"
                    data-title="CoolLBM Multiphysics — 3D Hyperelastic Finite-Element Flapping Plate FSI"
-                   data-caption="<strong>Large-Deformation Hyperelastic FSI &amp; Moving AMR:</strong> Matrix-free Total Lagrangian SVK / Neo-Hookean Hex8-SRI solid coupled via deformable multi-direct-forcing IBM and QR-filtered IQN-ILS (stable down to m* = 0.02 and paired with conservative dynamic moving 2:1 AMR).">
+                   data-caption="<strong>Hyperelastic FSI &amp; Moving AMR:</strong> Matrix-free Total Lagrangian FEM with deformable IBM and QR-IQN-ILS, stable down to m* = 0.02.">
                 <video class="gallery-video" src="assets/videos/coollbm-mp-fsi-3d.mp4?v=20261229b" poster="assets/images/coollbm-mp-fsi-poster.webp?v=20261229b" autoplay loop muted playsinline preload="metadata" aria-label="CoolLBM 3D large-deformation hyperelastic finite-element flapping plate behind a rigid cylinder with shed vortices"></video>
               </div>
 
               <div class="gallery-slide"
                    data-title="CoolLBM Multiphysics — 3D Resistive Orszag–Tang MHD Turbulence (Re_m = 10,000)"
-                   data-caption="<strong>Divergence-Free 3D Resistive MHD:</strong> Hybrid Yee Constrained-Transport + TENO5/RKL2 super-time-stepping resolving thin magnetic reconnection current sheets |J| and magnetic field lines while preserving discrete ∇·B = 0 to machine precision (Re<sub>m</sub> = 10,000).">
+                   data-caption="<strong>Divergence-Free 3D MHD:</strong> Hybrid Yee Constrained-Transport + RKL2 resolving reconnection current sheets at Re<sub>m</sub> = 10,000 with ∇·B ~ 10⁻¹⁴.">
                 <video class="gallery-video" src="assets/videos/coollbm-mp-mhd-3d.mp4?v=20261229b" poster="assets/images/coollbm-mp-mhd-poster.webp?v=20261229b" autoplay loop muted playsinline preload="metadata" aria-label="CoolLBM 3D Orszag-Tang resistive MHD current sheets and magnetic field lines at Re_m = 10000"></video>
               </div>
 
               <div class="gallery-slide"
                    data-title="CoolLBM Multiphysics — Yawed NREL 5 MW Wind-Turbine Wake Steering (γ = 25°)"
-                   data-caption="<strong>Actuator-Line Wind LES &amp; FW-H Acoustics:</strong> Spectral-radius-stabilized filtered lifting-line and helical smeared-vorticity ALM with WALE SGS resolving yawed helical tip vortices, counter-rotating wake steering, and permeable FW-H acoustics.">
+                   data-caption="<strong>Wind-Turbine ALM:</strong> Filtered lifting-line and smeared-vorticity ALM with WALE SGS capturing yawed tip vortices and wake deflection at +2.5% cost.">
                 <video class="gallery-video" src="assets/videos/coollbm-mp-actuator-3d.mp4?v=20261229b" poster="assets/images/coollbm-mp-actuator-poster.webp?v=20261229b" autoplay loop muted playsinline preload="metadata" aria-label="CoolLBM 3D yawed NREL 5 MW wind turbine actuator-line helical tip vortices and deflected wake"></video>
               </div>
 
               <div class="gallery-slide"
                    data-title="CoolLBM Aeroacoustics — 3D Aeolian-Tone Dipole Radiation &amp; Permeable FW-H (Re = 180, Ma = 0.15)"
-                   data-caption="<strong>GPU-Resident Aeroacoustics &amp; Rotating FW-H:</strong> Direct near-field pressure resolution (3D/ROI OASPL + 24-mic ring) coupled to an open-wake permeable convective Form 1C FW-H surface (10,475 panels, 36 far-field observers) and moving Farassat 1A + Casalino machinery coupling (r = 0.999999, +2.1% 2-GPU overhead).">
+                   data-caption="<strong>GPU Aeroacoustics &amp; Rotating FW-H:</strong> Direct near-field probes, open-wake Form 1C FW-H, and moving Farassat 1A coupling (r = 0.999999, +2.1% 2-GPU cost).">
                 <video class="gallery-video" src="assets/videos/coollbm-mp-acoustics-3d.mp4?v=20261229d" poster="assets/images/coollbm-mp-acoustics-poster.webp?v=20261229d" autoplay loop muted playsinline preload="metadata" aria-label="CoolLBM 3D cylinder Aeolian-tone dipole acoustic pressure waves, Karman vortex tubes, open-wake permeable FW-H box, and 24-microphone ring"></video>
               </div>
             </div>
@@ -503,7 +503,7 @@
               <div class="chapter-kicker" style="color: #a5b4fc; margin-bottom: 6px;">CoolLBM Desktop · Engineering Workbench</div>
               <h2 class="block-title">Full-Stack CFD GUI — CAD Setup to HPC Clusters</h2>
               <p class="ui-showcase-sub">
-                Light-theme four-zone desktop environment showcased on a 25° Ahmed body WMLES with SurfaceIBM and 2-level nesting plus live aeroacoustics &amp; rotating FW-H workflows (1920×1080 OpenGL 4× MSAA).
+                Four-zone light-theme CFD workbench spanning CAD setup, live 3D fields, aeroacoustics, and HPC export.
               </p>
             </div>
             <div class="seg-group" id="lbmUiFilters" role="tablist" aria-label="CoolLBM Desktop UI categories">
@@ -531,7 +531,7 @@
               <div class="ui-stage-copy">
                 <div class="ui-stage-meta" id="lbmUiHeroMeta">01 / 14 · Setup &amp; Physics</div>
                 <h3 class="ui-stage-title" id="lbmUiHeroTitle">Desktop Workbench Panorama</h3>
-                <p class="ui-stage-desc" id="lbmUiHeroDesc">Four-zone workspace uniting Simulation Tree, property inspector, live 3D Ahmed body wake streamlines, engineering reports, and CPU/RAM/GPU/VRAM/Disk telemetry.</p>
+                <p class="ui-stage-desc" id="lbmUiHeroDesc">Four-zone workspace uniting Simulation Tree, inspector, live 3D wake streamlines, reports, and system telemetry.</p>
               </div>
               <div class="ui-stage-nav">
                 <button type="button" class="ui-nav-btn" id="lbmUiPrevBtn" aria-label="Previous view">← Prev</button>
@@ -635,6 +635,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/main.js?v=20261229e"></script>
+  <script src="js/main.js?v=20261229f"></script>
 </body>
 </html>

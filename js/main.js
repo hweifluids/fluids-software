@@ -1918,7 +1918,7 @@
     },
     multinode: {
       footnote:
-        'Measured multi-node MPI scaling up to 64× NVIDIA GH200 96 GB GPUs (16 InfiniBand nodes) reaching 1.023 TLUPS (1,023.14 GLUPS, 78.8 TB/s effective bandwidth) on 2.15B cells and 998.54 GLUPS FP16C on 2.79B cells (1408³), vs published 64-GPU OpenLB (H100) and waLBerla (A100) scaling.',
+        'Multi-node MPI scaling up to 64× GH200 (2.15B–2.79B cells, 1.023 TLUPS) vs published 64-GPU OpenLB and waLBerla benchmarks.',
       rows: [
         {
           label: '64× GH200 (2.15B · FP16S)',
@@ -2027,7 +2027,7 @@
     },
     rotor: {
       footnote:
-        'NS62 2-blade hovering rotor (dx = 2.0 mm, 470.5M cells across 4-level Sliding-LRF, D3Q27 CM-MRT + WALE + FP16C) strong scaling on NVIDIA GH200 96 GB nodes with 64-bucket sparse routing; single-GPU H100 80 GB completes 6 revolutions in 52.1 min (43.4 GiB lattice VRAM).',
+        'NS62 2-blade rotor (2 mm, 470.5M cells, 4-level Sliding-LRF FP16C) on GH200 nodes; 1× H100 finishes 6 revolutions in 52.1 min.',
       rows: [
         {
           label: '8× GH200 (2 Nodes · 470.5M)',
@@ -2081,7 +2081,7 @@
     },
     multiphysics: {
       footnote:
-        'Measured single-/dual-GPU throughput & overhead on NVIDIA RTX 2080 Ti (VOF, Viscoplastic, Porous, ALM, NSCBC, MHD; in-situ Aeroacoustics + FW-H 5,775 MLUPS 1-GPU FP16C [+15.6%] & 5,043 MLUPS 2-GPU [+2.1%]) and NVIDIA A100-SXM4 40 GB (144M-cell 6-species Sandia Flame D reacting jet).',
+        'Measured on RTX 2080 Ti (Aeroacoustics + FW-H: 5,775 MLUPS 1-GPU / 5,043 MLUPS 2-GPU) and A100 40 GB (144M Sandia Flame D).',
       rows: [
         {
           label: 'Free-Surface VOF (128³ · 30% fill)',
@@ -3022,7 +3022,7 @@
         rotorValStage.appendChild(igeGrid);
         if (rotorValFootnote) {
           rotorValFootnote.textContent =
-            '19-case NS62 full-envelope campaign (1500 RPM, H100 + GH200): IGE constant-power thrust augmentation tracks Cheeseman–Bennett closely while resolving fountain recirculation at h/R = 0.50 (2 mm fine: FM = 0.924); in coupled IGE+FF (h/R = 0.75), horseshoe-vortex impingement suppresses nose-up pitch M_y to +7.66 N·m at μ = 0.05 before recovering to +32.95 N·m at μ = 0.10.';
+            '19-case NS62 campaign (1500 RPM, H100 + GH200): IGE thrust tracks Cheeseman–Bennett (2 mm FM = 0.924 at h/R = 0.50); coupled IGE+FF captures non-monotonic pitch recovery.';
         }
         return;
       }
@@ -3033,7 +3033,7 @@
         rotorValStage.appendChild(tableWrap);
         if (rotorValFootnote) {
           rotorValFootnote.textContent =
-            'Rev 4–8 steady means at 3 mm (157.7M cells) and Rev 3–6 at 2 mm (470.5M cells), zero case-specific tuning. *2 mm ΔT shown vs Aerocae LBM (+3.96% vs STAR-CCM+); 10-rev 1500 RPM steady mean T = 384.6 N (+0.02% vs STAR-CCM+).';
+            'Steady means at 3 mm (157.7M cells) and 2 mm (470.5M cells) with zero case tuning. *2 mm ΔT vs Aerocae LBM; 10-rev 1500 RPM mean T = 384.6 N (+0.02% vs STAR-CCM+).';
         }
         return;
       }
@@ -3152,7 +3152,7 @@
       title: 'Desktop Workbench Panorama',
       shortTitle: 'Workbench Panorama',
       src: 'assets/images/coollbm-ui-01-workbench.webp?v=20261209d',
-      desc: 'Four-zone workspace uniting Simulation Tree, property inspector, live 3D Ahmed body wake streamlines, engineering reports, and CPU/RAM/GPU/VRAM/Disk telemetry.',
+      desc: 'Four-zone workspace uniting Simulation Tree, inspector, live 3D wake streamlines, reports, and system telemetry.',
     },
     {
       id: '02',
@@ -3161,7 +3161,7 @@
       title: 'Physics Model Selector',
       shortTitle: 'Physics Models',
       src: 'assets/images/coollbm-ui-02-physics-models.webp?v=20261209d',
-      desc: 'Unified continuum configuration for D3Q19/D3Q27 lattices, MRT/TRT/SRT collision, compact FP16C storage, Smagorinsky–Lilly LES, wall models, SurfaceIBM, and 2:1 vertical nesting.',
+      desc: 'Unified setup for D3Q19/D3Q27 lattices, MRT/TRT/KBC collision, FP16C storage, LES, wall models, SurfaceIBM, and nesting.',
     },
     {
       id: '03',
@@ -3170,7 +3170,7 @@
       title: 'Geometry, Nesting & Pre-Solve Diagnostics',
       shortTitle: 'Geometry & Nesting',
       src: 'assets/images/coollbm-ui-03-geometry-nesting.webp?v=20261209d',
-      desc: '3D domain boundaries, 2-level nesting interface, CAD surface, and probe array paired with real-time grid, timestep, Reynolds, lattice Mach, and per-GPU VRAM estimates.',
+      desc: '3D domain, 2-level nesting box, CAD geometry, and live grid, Reynolds, Mach, and per-GPU VRAM estimates.',
     },
     {
       id: '04',
@@ -3179,7 +3179,7 @@
       title: 'On-the-Fly Pressure Coefficient (Cp)',
       shortTitle: 'Derived Pressure Cp',
       src: 'assets/images/coollbm-ui-04-pressure-cp.webp?v=20261209d',
-      desc: 'Built-in aerodynamic field derivation rendering symmetry-plane Pressure Coefficient contours with diverging colormaps directly from saved flow states — no re-run required.',
+      desc: 'Instant symmetry-plane Cp contours derived directly from saved flow states — no re-run required.',
     },
     {
       id: '05',
@@ -3188,7 +3188,7 @@
       title: 'Camera-Linked Split Compare View',
       shortTitle: 'Split Compare View',
       src: 'assets/images/coollbm-ui-05-split-compare.webp?v=20261209d',
-      desc: 'Synchronized dual 3D viewports contrasting instantaneous wake streamlines (Step 4000) side by side with time-averaged turbulent kinetic energy (TKE).',
+      desc: 'Synchronized dual 3D viewports contrasting instantaneous streamlines beside time-averaged TKE.',
     },
     {
       id: '06',
@@ -3197,7 +3197,7 @@
       title: 'Reports & Custom Field Functions',
       shortTitle: 'Reports & Field Functions',
       src: 'assets/images/coollbm-ui-06-reports-field-fn.webp?v=20261209d',
-      desc: 'Live mass-flux, surface-average, and volume-average engineering reports paired with a syntax-checked no-code custom field expression editor.',
+      desc: 'Live mass-flux and surface/volume reports paired with a syntax-checked custom field expression editor.',
     },
     {
       id: '07',
@@ -3206,7 +3206,7 @@
       title: 'Unsteady Multi-Probe Monitors',
       shortTitle: 'Probe Monitors',
       src: 'assets/images/coollbm-ui-07-probe-monitors.webp?v=20261209d',
-      desc: 'Native 2D scientific plotting engine tracking time-resolved velocity histories across slant and wake monitoring probes.',
+      desc: 'Native 2D plotting engine tracking time-resolved velocity histories across wake monitoring probes.',
     },
     {
       id: '08',
@@ -3215,7 +3215,7 @@
       title: 'Real-Time FFT & Strouhal Spectral Analysis',
       shortTitle: 'FFT & Strouhal PSD',
       src: 'assets/images/coollbm-ui-08-spectral-fft.webp?v=20261209d',
-      desc: 'Instant power spectral density (PSD) analysis directly on probe time series, reporting peak shedding frequency, Strouhal number, RMS, and Hann window controls.',
+      desc: 'Instant probe PSD analysis reporting peak shedding frequency, Strouhal number, RMS, and Hann windowing.',
     },
     {
       id: '09',
@@ -3224,7 +3224,7 @@
       title: '3D Spatial XY Line Profile Sampling',
       shortTitle: 'Spatial XY Profile',
       src: 'assets/images/coollbm-ui-09-xy-line-profile.webp?v=20261209d',
-      desc: 'Extract 1D centerline wake-recovery profiles along arbitrary 3D start and end coordinates directly from a 15.5M-cell solution.',
+      desc: 'Extract 1D centerline wake-recovery profiles along arbitrary 3D coordinates from multi-million-cell fields.',
     },
     {
       id: '10',
@@ -3233,7 +3233,7 @@
       title: 'Interactive 3D Bounding-Box ROI Export',
       shortTitle: '3D ROI Export',
       src: 'assets/images/coollbm-ui-10-roi-export.webp?v=20261209d',
-      desc: 'Live 3D region-of-interest box preview with VTK/CSV export, stride downsampling, field selection, derived vorticity/Q-criterion, and real-time file size estimation.',
+      desc: 'Live 3D ROI box with VTK/CSV export, stride downsampling, derived Q-criterion, and file-size estimation.',
     },
     {
       id: '11',
@@ -3242,7 +3242,7 @@
       title: 'Parametric Design Manager',
       shortTitle: 'Design Manager',
       src: 'assets/images/coollbm-ui-11-design-manager.webp?v=20261209d',
-      desc: 'Multi-point yaw sweep table summarizing residuals, peak speed, Cd/Cl, and kinetic energy alongside live parametric sensitivity curves.',
+      desc: 'Multi-point yaw sweep table summarizing residuals, Cd/Cl, and peak speed with live sensitivity curves.',
     },
     {
       id: '12',
@@ -3251,7 +3251,7 @@
       title: 'Synced Case Input & HPC Cluster Bundle',
       shortTitle: 'Case Input & HPC',
       src: 'assets/images/coollbm-ui-12-case-hpc-export.webp?v=20261209d',
-      desc: 'Bi-directionally synchronized simulation configuration editor paired with one-click Slurm/PBS/MPI cluster job bundling and asset packaging.',
+      desc: 'Synced configuration editor paired with one-click Slurm/PBS/MPI job bundling and asset packaging.',
     },
     {
       id: '13',
@@ -3260,7 +3260,7 @@
       title: 'Aeroacoustics: Open-Wake Permeable FW-H & Directivity',
       shortTitle: 'Aeroacoustics FW-H',
       src: 'assets/images/coollbm-ui-13-acoustics-fwh.webp?v=20261229d',
-      desc: 'GPU source-time-dominant convective Form 1C FW-H control surface with wake-crossing face omission, near-field 24-microphone ring, 36-observer far-field directivity ring, and automated Welch PSD / 1/3-octave / OASPL post-processing.',
+      desc: 'Open-wake convective Form 1C FW-H surface with near-field mic ring, 36-point far-field ring, and Welch PSD/OASPL plots.',
     },
     {
       id: '14',
@@ -3269,7 +3269,7 @@
       title: 'Rotating Machinery Aeroacoustics (Moving Farassat 1A)',
       shortTitle: 'Rotating FW-H & LRF',
       src: 'assets/images/coollbm-ui-14-rotating-fwh.webp?v=20261229d',
-      desc: 'Direct LRF zone and rotating-body linking with automatic RPM, axis, and spin-up ramp inheritance, 3D rotation-axis overlay, co-rotating cylindrical permeable FW-H surface, and static/co-rotating near-field probes.',
+      desc: 'One-click LRF/body linking inheriting RPM, axis, and ramp with 3D rotation-axis overlay and co-rotating FW-H cylinder.',
     },
   ];
 
@@ -4272,11 +4272,11 @@
       catLabel: 'Reacting & Multiphase',
       metric: '144M · Re=22.4k',
       badgeClass: 'mp-gold',
-      method: 'Multi-species finite-rate Arrhenius (BFER 2-step & 4-step CH₄/Air), NASA-7 c_p(T), Sutherland viscosity, DDF compressible thermal LBM & TENO5/WENO5 scalar advection',
-      frontier: 'Sandia Flame D Re_D = 22,400 · dx = 75 μm (416×416×832)',
-      guarantee: 'Exact species mass conservation, differential diffusion V_c & sparse active-flame chemistry acceleration (~220 MLUPS on 1× A100)',
-      benchmarks: '1D laminar flame speed, 3D expanding spherical flame, 3-grid 33.5M–144M piloted CH₄/Air turbulent reacting jets',
-      summary: 'GPU-resident reacting-flow engine resolving turbulence–chemistry interaction, differential diffusion, and strong variable-density thermal expansion without splitting the momentum lattice.',
+      method: 'Multi-species BFER CH₄/Air Arrhenius chemistry, NASA-7 c_p(T), compressible thermal LBM & TENO5 scalars',
+      frontier: 'Sandia Flame D Re_D = 22,400 · dx = 75 μm (144M cells)',
+      guarantee: 'Exact species mass conservation, differential diffusion & sparse active-flame speedup (~220 MLUPS, A100)',
+      benchmarks: '1D laminar flames, 3D spherical flames & 33.5M–144M piloted CH₄/Air turbulent jets',
+      summary: 'Resolves turbulence–chemistry interaction and variable-density expansion directly on the GPU lattice.',
     },
     {
       code: 'AC-MP',
@@ -4286,11 +4286,11 @@
       catLabel: 'Reacting & Multiphase',
       metric: '1000:1 3D · 10⁴ WB',
       badgeClass: 'mp-metric',
-      method: 'Well-balanced direct-pressure regularized-MRT conservative Allen–Cahn phase-field LBM with harmonic viscosity blending',
+      method: 'Well-balanced direct-pressure R-MRT conservative Allen–Cahn LBM with harmonic viscosity blending',
       frontier: '10,000:1 flat equilibrium · 1,000:1 3D nonlinear multiphase',
-      guarantee: 'Machine-zero flat-interface parasitic currents at 10,000:1 density ratio & strict global phase volume conservation',
-      benchmarks: 'Young–Laplace droplets, 3D Rayleigh–Taylor (1,000:1, W=192), Bhaga–Weber rising bubbles, droplet impact & binary coalescence',
-      summary: 'Eliminates pressure–density force amplification in extreme density-ratio two-phase flows while preserving sharp interfaces and clean multi-GPU scaling.',
+      guarantee: 'Machine-zero parasitic currents at 10,000:1 ratio & strict global phase volume conservation',
+      benchmarks: 'Young–Laplace droplets, 1,000:1 3D Rayleigh–Taylor, rising bubbles & binary coalescence',
+      summary: 'Eliminates pressure–density force amplification in extreme density-ratio two-phase flows.',
     },
     {
       code: 'VOF',
@@ -4300,11 +4300,11 @@
       catLabel: 'Reacting & Multiphase',
       metric: 'Exact Mass · 1-Phase',
       badgeClass: 'mp-metric',
-      method: 'Single-phase mass-conserving double-buffered analytic-PLIC free-surface VOF LBM with capillary curvature & contact-angle wetting',
+      method: 'Single-phase double-buffered analytic-PLIC free-surface VOF LBM with capillarity & contact-angle wetting',
       frontier: '4,243 MLUPS (30% fill) · 7,052 MLUPS (140M, 2× GPU)',
-      guarantee: 'Zero air-phase compute cost, exact double-buffered liquid mass conservation & orphan-cell elimination across impacts',
-      benchmarks: '3D Kleefsman dam-break pillar impact, 3D tank sloshing roof slamming, capillary wetting (30°–120°), cylinder water entry (Fr = 1–100)',
-      summary: 'Restricts updates strictly to liquid and interface cells for violent marine, coastal, and splashing free-surface impacts without solving the negligible gas phase.',
+      guarantee: 'Zero air-phase compute cost, exact liquid mass conservation & orphan-cell elimination',
+      benchmarks: '3D Kleefsman dam-break impact, tank slamming, wetting (30°–120°) & water entry (Fr = 1–100)',
+      summary: 'Updates only liquid and interface cells for violent splashing and marine free-surface impacts.',
     },
     {
       code: 'DPM',
@@ -4314,11 +4314,11 @@
       catLabel: 'Reacting & Multiphase',
       metric: 'St = 10⁻⁵ · 1M Drops',
       badgeClass: 'mp-gold',
-      method: 'Exact impulse-conserving L-stable ETD1–2 drag, Brillouin-zone regularized-Stokeslet undisturbed velocity (SIRSC-BZ) & Abramzon–Sirignano vaporization',
-      frontier: 'St down to 10⁻⁵ (no substeps) · d_p/Δx up to 1.5 · 1M droplets',
-      guarantee: 'Unconditional stiff-drag stability, discrete fluid–particle momentum & First-Law enthalpy/vapor conservation at high Spalding numbers',
-      benchmarks: 'Stiff Stokes settling (St = 10⁻⁵–10), Re_τ = 180 & 395 two-way laden turbulent channels, 256³ 1M-droplet n-heptane evaporating spray',
-      summary: 'Removes subgrid self-induced velocity bias for lattice-scale particles and integrates stiff drag and volatile spray evaporation accurately on multi-GPU clusters.',
+      method: 'L-stable ETD1–2 drag, Brillouin-zone regularized-Stokeslet undisturbed velocity & Abramzon–Sirignano evaporation',
+      frontier: 'St = 10⁻⁵ (no substeps) · d_p/Δx = 1.5 · 1M droplets',
+      guarantee: 'Unconditional stiff-drag stability with exact momentum, enthalpy & vapor conservation',
+      benchmarks: 'Stiff Stokes settling, Re_τ = 180/395 laden channels & 256³ 1M-droplet n-heptane spray',
+      summary: 'Removes self-induced velocity bias for lattice-scale particles and high-Spalding volatile sprays.',
     },
     {
       code: 'CHT',
@@ -4328,11 +4328,11 @@
       catLabel: 'Thermal & Porous',
       metric: 'k<sub>s</sub>/k<sub>f</sub> = 10⁵ · 15 Mat',
       badgeClass: 'mp-gold',
-      method: 'Unconditionally energy-stable partitioned HFE-IMEX (SPD Backward-Euler GMG solid solver + exact flux-injection thermal bounce-back)',
-      frontier: '6 orders conductivity contrast (10⁻¹–10⁵) · Fo_s = 8×10⁴',
-      guarantee: 'Capacitance-weighted energy non-expansiveness, global maximum principle & 2nd-order convergence with discontinuous contact resistance',
-      benchmarks: '4-layer heterogeneous stacks with TIM resistance, Ra = 10⁷ conjugate cavities, 3-material staggered pin-fin microchannel heat sinks',
-      summary: 'Decouples solid thermal diffusivity from fluid relaxation stiffness, handling up to 15 heterogeneous solid materials and interfacial contact resistances cleanly.',
+      method: 'Partitioned HFE-IMEX (SPD Backward-Euler GMG solid + flux-injection thermal bounce-back)',
+      frontier: 'k_s/k_f ∈ [10⁻¹, 10⁵] · Fo_s = 8×10⁴ · 15 materials',
+      guarantee: 'Unconditional energy stability, maximum principle & 2nd-order convergence with contact resistance',
+      benchmarks: '4-layer TIM stacks, Ra = 10⁷ conjugate cavities & 3-material staggered pin-fin heat sinks',
+      summary: 'Decouples solid diffusivity from fluid stiffness across 15 heterogeneous materials and contact resistances.',
     },
     {
       code: 'RAD',
@@ -4342,11 +4342,11 @@
       catLabel: 'Thermal & Porous',
       metric: 'SP₃ / WSGG · τ∈[0.01,50]',
       badgeClass: 'mp-metric',
-      method: 'Matrix-free geometric multigrid P₁, high-order SP₃, and 3-band non-gray WSGG (H₂O/CO₂) with Robin–Marshak boundaries',
-      frontier: 'Optical thickness τ ∈ [0.01, 50] · Ra = 10⁷ coupled convection',
-      guarantee: 'Canonical (1,9)-weighted SPD SP₃ operator with uniform block Gauss–Seidel contraction < 4/9 and τ-independent multigrid smoothing',
-      benchmarks: 'Exact 3D cube RTE wall-flux maps, cylindrical furnace, Colomer radiation–natural convection (Ra = 10⁷), pressurized non-gray combustor',
-      summary: 'Eliminates optically thin smoother stagnation and P₁ boundary-layer overshoots while capturing non-gray H₂O/CO₂ radiative flux inversion in 3D thermal LBM.',
+      method: 'Matrix-free geometric multigrid P₁, SP₃, and 3-band non-gray WSGG (H₂O/CO₂) with Robin–Marshak BCs',
+      frontier: 'Optical thickness τ ∈ [0.01, 50] · Ra = 10⁷ convection',
+      guarantee: 'SPD SP₃ operator with uniform multigrid contraction < 4/9 independent of optical thickness',
+      benchmarks: '3D cube RTE wall flux, cylindrical furnace, Colomer Ra = 10⁷ cavity & pressurized combustor',
+      summary: 'Eliminates optically thin smoother stagnation while capturing non-gray H₂O/CO₂ radiative heat transfer.',
     },
     {
       code: 'POR',
@@ -4356,11 +4356,11 @@
       catLabel: 'Thermal & Porous',
       metric: 'K₁/K₃=10⁶ · Da=10⁻⁸',
       badgeClass: 'mp-gold',
-      method: 'Principal-frame preconditioned implicit Darcy–Forchheimer–Brinkman tensor inversion (IIAT-NR) & asymptotically conserving LTNE',
-      frontier: 'Anisotropy K₁/K₃ = 10⁶ · Darcy Da = 10⁻⁸ · 19-decade h_v',
-      guarantee: 'Eliminates ill-conditioned laboratory-frame inversion & preserves exact dual-temperature energy conservation across LTE/LTNE limits',
-      benchmarks: 'Brinkman–Darcy channels, 3D tilted anisotropic porous sphere wake (Re = 300), 258³ Ra = 10⁷ anisotropic LTNE cavity',
-      summary: 'Resolves misaligned metallic foams, catalytic beds, and directional heat exchangers with full 3×3 permeability tensors at 76% of single-phase LBM speed.',
+      method: 'Principal-frame preconditioned implicit Darcy–Forchheimer–Brinkman (IIAT-NR) & conserving LTNE',
+      frontier: 'K₁/K₃ = 10⁶ · Da = 10⁻⁸ · 19-decade h_v',
+      guarantee: 'Eliminates ill-conditioned tensor inversion while preserving dual-temperature energy balance',
+      benchmarks: 'Brinkman–Darcy channels, 3D tilted porous sphere wake (Re = 300) & 258³ Ra = 10⁷ LTNE cavity',
+      summary: 'Resolves misaligned metallic foams and directional heat exchangers at 76% of single-phase LBM speed.',
     },
     {
       code: 'VE',
@@ -4370,11 +4370,11 @@
       catLabel: 'Rheology, FSI & MHD',
       metric: 'Wi = 10,000 (κ = 0)',
       badgeClass: 'mp-gold',
-      method: 'Structure-preserving Riemannian conformation-tensor LBM (R-WENO5Z + two-sided trace barrier) for Oldroyd-B, FENE-P, LPTT & EPTT',
-      frontier: 'Wi up to 10,000 at strictly κ = 0 in 3D complex geometries',
-      guarantee: 'Analytically guarantees positive-definite C ≻ 0 and finite extensibility tr(C) < L² without artificial stress diffusion',
-      benchmarks: 'Analytical polymer channel, 3D perturbed square duct, 128³ 3D lid-driven cavity, 3D curved Bouzidi cylinder birefringent wake strands',
-      summary: 'Breaks the High-Weissenberg Number barrier in arbitrary 3D immersed/curved geometries with zero artificial stress diffusivity and full GPU acceleration.',
+      method: 'Riemannian conformation-tensor LBM (R-WENO5Z + trace barrier) for Oldroyd-B, FENE-P, LPTT & EPTT',
+      frontier: 'Wi up to 10,000 at strictly κ = 0 in 3D complex geometry',
+      guarantee: 'Analytically preserves C ≻ 0 and tr(C) < L² without artificial stress diffusion',
+      benchmarks: 'Polymer channel, 3D square duct, 128³ cavity & curved Bouzidi cylinder birefringent wakes',
+      summary: 'Breaks the High-Weissenberg barrier in 3D immersed geometries with zero artificial stress diffusion.',
     },
     {
       code: 'VP',
@@ -4384,11 +4384,11 @@
       catLabel: 'Rheology, FSI & MHD',
       metric: 'Bn = 500 · 98.7% Base',
       badgeClass: 'mp-metric',
-      method: 'Zero-extra-halo register-local implicit shear-rate LBM for Bingham, Herschel–Bulkley, Carreau & Nahme–Griffith thermoviscous coupling',
+      method: 'Zero-extra-halo local implicit shear-rate LBM for Bingham, Herschel–Bulkley, Carreau & Nahme–Griffith',
       frontier: '384³ 3D cavity up to Bn = 500 · 2,536 MLUPS (RTX 2080 Ti)',
-      guarantee: 'Zero extra halo layers, strictly local Newton closure converging to machine precision without lagged-rate plug oscillations',
-      benchmarks: 'Bingham/HB Poiseuille & Bouzidi pipe, creeping sphere yield envelope, 384³ 3D viscoplastic cavity & thermoviscous yield runaway',
-      summary: 'Captures sharp yield surfaces, rigid unyielded plugs, and viscous-dissipation thermal runaway at nearly identical throughput to Newtonian LBM.',
+      guarantee: 'Zero extra halo layers and machine-precision local Newton closure without plug oscillations',
+      benchmarks: 'Bingham/HB pipes, creeping sphere yield envelope, 384³ cavity & thermoviscous runaway',
+      summary: 'Captures sharp yield surfaces, rigid plugs, and thermal runaway at near-Newtonian GPU throughput.',
     },
     {
       code: 'FSI',
@@ -4398,11 +4398,11 @@
       catLabel: 'Rheology, FSI & MHD',
       metric: 'm* = 0.02 · ν<sub>s</sub>=0.499',
       badgeClass: 'mp-gold',
-      method: 'Matrix-free Total Lagrangian hyperelastic FEM (Neo-Hookean & SVK, locking-free Hex8-SRI & Tet4) + deformable IBM + QR-filtered IQN-ILS',
-      frontier: 'Mass ratio down to m* = 0.02 · Poisson ratio up to ν_s = 0.499',
-      guarantee: 'Eliminates volumetric locking, Jordan-block midpoint instability & added-mass stall (10⁻¹⁴ coupling residual in 17 iterations)',
-      benchmarks: '3D Bisshopp–Drucker elastica, Cook membrane, Bhardwaj–Mittal & Turek–Hron FSI3 flapping, m* = 0.02 flapping & inverted-flag bifurcations',
-      summary: 'Advances finite-strain nonlinear 3D solids entirely matrix-free on GPU with trust-region QR-filtered interface coupling for ultra-light thin structures.',
+      method: 'Matrix-free Total Lagrangian FEM (Neo-Hookean/SVK, Hex8-SRI & Tet4) + deformable IBM + QR-IQN-ILS',
+      frontier: 'Mass ratio m* = 0.02 · Poisson ratio ν_s = 0.499',
+      guarantee: 'Locking-free finite strain with QR-filtered coupling reaching 10⁻¹⁴ residual in 17 iterations',
+      benchmarks: '3D elastica, Cook membrane, Turek–Hron FSI3 & m* = 0.02 flapping / inverted-flag bifurcations',
+      summary: 'Advances nonlinear 3D hyperelastic solids matrix-free on GPU for ultra-light flapping structures.',
     },
     {
       code: 'MHD',
@@ -4412,11 +4412,11 @@
       catLabel: 'Rheology, FSI & MHD',
       metric: 'Ha=10³ · Re<sub>m</sub>=10⁴',
       badgeClass: 'mp-gold',
-      method: 'Structure-preserving hybrid Yee Constrained-Transport + TENO5/Central2 advection + RKL2 super-time-stepping coupled to LBM',
-      frontier: 'Ha up to 1,000 (Hunt/Shercliff) · Re_m = 10,000 (3D OT)',
-      guarantee: 'Preserves discrete ∇·B = 0 to machine precision (~10⁻¹⁴), eliminating monopole forces & overcoming low-Pm diffusive stiffness via RKL2',
-      benchmarks: 'Hartmann & thin-wall Robin ducts (Ha = 1–1,000), Hunt/Shercliff liquid-metal ducts, 3D MHD cavity & 320³ Orszag–Tang turbulence',
-      summary: 'Unifies high-Hartmann liquid-metal duct flows and high-magnetic-Reynolds-number reconnection turbulence inside a single GPU-resident divergence-free solver.',
+      method: 'Hybrid Yee Constrained-Transport + TENO5 advection + RKL2 super-time-stepping coupled to LBM',
+      frontier: 'Ha = 1,000 (Hunt/Shercliff) · Re_m = 10,000 (3D OT)',
+      guarantee: 'Machine-precision discrete ∇·B ~ 10⁻¹⁴ and low-Pm diffusive stiffness relief via RKL2',
+      benchmarks: 'Hartmann & Robin ducts (Ha = 1–1,000), Hunt/Shercliff ducts & 320³ Orszag–Tang turbulence',
+      summary: 'Unifies high-Hartmann liquid-metal ducts and high-Re_m magnetic reconnection turbulence on GPU.',
     },
     {
       code: 'AMR',
@@ -4426,11 +4426,11 @@
       catLabel: 'AMR, Wind & Acoustics',
       metric: '0.00 Mass/Mom Jump',
       badgeClass: 'mp-metric',
-      method: 'Hysteresis-driven 2:1 moving volumetric nested LBM with Esoteric-Pull parity preservation, slope-limited prolongation & exact 8-child restriction',
-      frontier: '80+ consecutive shifts · Re = 1,000 translating sphere over 18D',
-      guarantee: 'Identically zero discrete mass and momentum jump across patch relocations with Jensen-bounded kinetic energy dissipation',
-      benchmarks: '80-shift advected Taylor–Green vortex, translating spheres (Re = 300–1,000), pitching–heaving wings & multi-body crossing spheres',
-      summary: 'Tracks long-trajectory moving bodies with compact fine patches that relocate cleanly without spurious acoustic pulses or parity-corrupted rarefaction shocks.',
+      method: 'Hysteresis-driven 2:1 moving volumetric LBM with Esoteric-Pull parity & exact 8-child restriction',
+      frontier: '80+ consecutive shifts · Re = 1,000 sphere over 18D',
+      guarantee: 'Identically zero discrete mass and momentum jump across patch relocations',
+      benchmarks: '80-shift Taylor–Green vortex, translating spheres (Re = 300–1,000), pitching wings & crossing bodies',
+      summary: 'Tracks long-trajectory moving bodies with compact fine patches free of spurious acoustic pulses.',
     },
     {
       code: 'ALM',
@@ -4440,11 +4440,11 @@
       catLabel: 'AMR, Wind & Acoustics',
       metric: '+2.5% Ovhd · γ=30°',
       badgeClass: 'mp-metric',
-      method: 'Spectral-radius-stabilized filtered lifting-line + helical smeared-vorticity anisotropic ALM with BrickGather GPU scatter & permeable FW-H',
-      frontier: 'Tandem NREL 5 MW yaw steering (0°–30°) · 1,352 MLUPS (1× GPU)',
-      guarantee: 'Eliminates Gaussian tip-vortex smearing bias & discrete lifting-line spectral blow-up at only 2.5% GPU runtime overhead',
-      benchmarks: 'Single & tandem NREL 5 MW yaw-steered wakes, cross-stream CVP deflection, dynamic stall & 5D convective FW-H acoustic directivity',
-      summary: 'Delivers wind-farm-scale wake steering and far-field aeroacoustics on Cartesian GPU grids with mathematically stabilized tip-load recovery.',
+      method: 'Filtered lifting-line + helical smeared-vorticity ALM with BrickGather GPU scatter & permeable FW-H',
+      frontier: 'Tandem NREL 5 MW yaw steering (0°–30°) · 1,352 MLUPS',
+      guarantee: 'Removes Gaussian tip-smearing bias and lifting-line instability at only +2.5% runtime cost',
+      benchmarks: 'Single & tandem NREL 5 MW wakes, CVP deflection, dynamic stall & 5D convective FW-H directivity',
+      summary: 'Delivers wind-farm wake steering and far-field acoustics on Cartesian GPU grids.',
     },
     {
       code: 'FWH',
@@ -4454,11 +4454,11 @@
       catLabel: 'AMR, Wind & Acoustics',
       metric: 'r=0.999999 · +2.1%',
       badgeClass: 'mp-gold',
-      method: 'Deduplicated 16-step batched near-field direct sampling (mics + 3D/ROI Welford OASPL), permeable/impermeable Farassat 1A & convective Form 1C, and moving-surface Casalino advanced-time interpolation with GPU-resident analytic kinematics (Production · Desktop GUI Integrated)',
-      frontier: 'Rotating sphere M_tip = 0.166 (r = 0.999999, 0.151% peak Δ) · 9,600 panels × 32 obs at +2.1% 2-GPU / +15.6% 1-GPU overhead',
-      guarantee: 'Conservative startup-capped Casalino binning, zero host–device DMA race via shared-memory GPU kinematics, strict inertial-vs-LRF binding isolation & native Welch FFT / 1/3-octave / OASPL output',
-      benchmarks: '3D acoustic pulse static & rotating (M_tip=0.166) equivalence, Form 1C Doppler asymmetry (1.444), compressible KBC D3Q27, Re=180 Aeolian cylinder dipole, rotating SurfaceIBM blade & 2-level Sliding-Mesh LRF full coupling (1–2 GPUs)',
-      summary: 'Production-integrated GPU aeroacoustics engine uniting direct near-field resolution and exact moving-surface Farassat Form 1A/1C across stationary bodies, RotatingVoxel, rotating SurfaceIBM, and cylindrical Sliding-Mesh LRF with full CoolLBM Desktop GUI support.',
+      method: '16-step batched near-field probes/3D OASPL, permeable/impermeable Farassat 1A/1C & Casalino rotating interpolation (Production · Desktop GUI)',
+      frontier: 'Rotating M_tip = 0.166 (r = 0.999999, 0.151% Δ) · +2.1% 2-GPU / +15.6% 1-GPU cost',
+      guarantee: 'Zero host–device DMA via shared-memory GPU kinematics, LRF isolation & native Welch PSD/1/3-octave output',
+      benchmarks: 'Static/rotating 3D pulse, Form 1C Doppler, compressible KBC, Re=180 cylinder, SurfaceIBM rotor & Sliding-LRF (1–2 GPUs)',
+      summary: 'Production GPU aeroacoustics uniting near-field resolution and moving Farassat 1A/1C across stationary bodies, SurfaceIBM, and Sliding-LRF.',
     },
     {
       code: 'NSCBC',
@@ -4468,11 +4468,11 @@
       catLabel: 'AMR, Wind & Acoustics',
       metric: 'Ma=0.60 · 24D → 4D',
       badgeClass: 'mp-metric',
-      method: 'Exact corner-coupled 3D adaptive-transverse recursive-regularized characteristic boundary conditions (A-RR-3D-NSCBC)',
-      frontier: 'Compressible & weakly compressible Ma up to 0.60 · +2.1% step cost',
-      guarantee: '246× lower oblique acoustic reflection than 1D LODI at 75° and corner-stable trihedral wave passage on ultra-compact boxes',
-      benchmarks: 'Oblique acoustic & Doppler sweeps (Ma = 0.05–0.60), 3D trihedral corner spherical pulse, compressible vortex ring & 4D–6D cylinder aeroacoustics',
-      summary: 'Compresses aeroacoustic and vortical simulation boxes from 24D down to 4D–6D while preserving far-field spectra, Strouhal tones, and directivity.',
+      method: 'Corner-coupled 3D adaptive-transverse recursive-regularized characteristic BCs (A-RR-3D-NSCBC)',
+      frontier: 'Compressible & weakly compressible up to Ma = 0.60 · +2.1% cost',
+      guarantee: '246× lower oblique acoustic reflection than 1D LODI at 75° with corner-stable wave passage',
+      benchmarks: 'Oblique sweeps (Ma = 0.05–0.60), 3D trihedral pulse, vortex ring & 4D–6D cylinder acoustics',
+      summary: 'Compresses aeroacoustic simulation boxes from 24D down to 4D–6D while preserving far-field spectra.',
     },
   ];
 
@@ -4610,7 +4610,7 @@
         xTicks: [0, 5, 10, 15, 20, 25],
         yTicks: [0, -3, -6, -9, -12, -14],
         yFmt: fmtPow10,
-        footnote: 'Real residual trace from 3D hyperelastic FSI at m* = 0.02: constant relaxation and Aitken stall under added-mass amplification, whereas QR-filtered IQN-ILS reaches 1.92 × 10⁻¹⁴ in 17 iterations.',
+        footnote: '3D hyperelastic FSI at m* = 0.02: QR-filtered IQN-ILS converges to 1.92 × 10⁻¹⁴ in 17 iterations while Aitken stalls.',
         series: [
           { name: 'QR-Filtered IQN-ILS (CoolLBM)', color: '#38bdf8', width: 2.8, pts: [[0,0],[1,-0.425],[2,-0.636],[3,-1.038],[4,-1.198],[5,-1.373],[6,-0.745],[7,-1.923],[8,-1.980],[9,-2.007],[10,-2.227],[11,-2.450],[12,-2.030],[13,-1.872],[14,-2.920],[15,-2.967],[16,-8.246],[17,-13.716]] },
           { name: 'Dynamic Aitken', color: '#f59e0b', width: 2.2, dashed: true, pts: [[0,0],[1,-0.416],[2,-0.680],[3,-0.849],[4,-1.042],[5,-1.171],[6,-1.023],[7,-1.350],[8,-1.496],[9,-1.536],[10,-1.962],[11,-2.026],[12,-1.389],[13,-2.216],[14,-2.238],[15,-2.296],[16,-2.388],[17,-2.349],[18,-2.348],[19,-2.561],[20,-2.550],[21,-2.760],[22,-2.776],[23,-3.372],[24,-2.894],[25,-2.369]] },
@@ -4626,7 +4626,7 @@
         xTicks: [0, 15, 30, 45, 60, 75],
         yTicks: [1, 0, -2, -4, -6],
         yFmt: fmtPow10,
-        footnote: 'Measured oblique plane-wave reflection energy ratio R_E: classical 1D LODI diverges at 75° (R_E = 10.1), while corner-coupled A-RR-3D-NSCBC achieves R_E = 1.45 × 10⁻⁶ at normal incidence and 8× lower reflection than Yoo–Im at 45°.',
+        footnote: 'Oblique wave reflection R_E: 1D LODI diverges at 75°, while A-RR-3D-NSCBC holds R_E = 1.45 × 10⁻⁶ at 0° and cuts 45° reflection 8× vs Yoo–Im.',
         series: [
           { name: 'A-RR-3D-NSCBC (CoolLBM)', color: '#34d399', width: 2.9, pts: [[0,-5.837],[15,-2.260],[30,-2.702],[45,-2.519],[60,-1.962],[75,-1.387]] },
           { name: 'Yoo–Im RR', color: '#818cf8', width: 2.2, pts: [[0,-5.837],[15,-2.208],[30,-2.009],[45,-1.619],[60,-1.236],[75,-0.933]] },
@@ -4644,7 +4644,7 @@
         xFmt: fmtPow10,
         yTicks: [1, 2, 3],
         yFmt: fmtPow10,
-        footnote: 'Hybrid Yee-CT LBM matches the exact analytical Hartmann friction law from Ha = 1 (0.024% L₂ error) through Ha = 1,000 (C_f Re = 2063 vs. 2002 exact, L₂(B) = 0.65%) with identically zero discrete ∇·B.',
+        footnote: 'Hybrid Yee-CT LBM matches exact Hartmann friction from Ha = 1 (0.024% L₂) to Ha = 1,000 (0.65% L₂(B)) with zero discrete ∇·B.',
         series: [
           { name: 'CoolLBM Yee-CT (Measured)', color: '#38bdf8', width: 2.8, pts: [[0,0.8055],[1,1.3479],[1.699,2.0140],[2,2.3131],[2.301,2.6168],[2.699,3.0160],[3,3.3146]] },
           { name: 'Analytical Hartmann Exact', color: '#fbbf24', width: 2.1, dashed: true, pts: [[0,0.8055],[1,1.3467],[1.699,2.0088],[2,2.3054],[2.301,2.6042],[2.699,3.0009],[3,3.3015]] },
@@ -4659,7 +4659,7 @@
         xTicks: [0, 2.5, 5, 7.5, 10, 12.5],
         yTicks: [300, 600, 900, 1200, 1500],
         yFmt: (v) => `${v}`,
-        footnote: 'Centerline mean temperature evolution from multi-resolution NVIDIA A100 simulations up to 144M cells (416×416×832, dx = 75 μm, Re_D = 22,400 exact Sandia Flame D).',
+        footnote: 'Centerline mean temperature across multi-resolution NVIDIA A100 runs up to 144M cells (dx = 75 μm, Re_D = 22,400 Sandia Flame D).',
         series: [
           { name: '416×416×832 · Re_D=22.4k (144M)', color: '#fbbf24', width: 2.8, pts: [[0,300],[1,300],[2,301.2],[3,310.8],[4,352.6],[5,409.1],[6,456.8],[7,488.4],[8,529.7],[9,584.2],[10,618.9],[11,615.3],[12,558.1],[12.5,511.3]] },
           { name: '384×384×768 · Re_D=16.8k (113M)', color: '#fb7185', width: 2.3, pts: [[0,300],[1,300],[2,301.4],[3,322.5],[4,376.4],[5,429.0],[6,472.2],[7,502.8],[8,526.3],[9,574.1],[10,636.8],[11,695.0],[12,764.2],[12.5,818.6]] },
@@ -4670,7 +4670,7 @@
       thermal_abl: {
         label: 'Thermal D3Q19 vs D3Q7',
         dual: true,
-        footnote: 'Matched D3Q19+D3Q19 DDF thermal LBM lowers critical diffusivity α_crit by 21× (30.5× stratified) in coupled Von Neumann analysis and captures true negative entrainment (A_R = 0.148, z_i = 1,155 m) in 54.5M 10 m rotating CBL LES, where D3Q7 spuriously reverses flux to +0.626.',
+        footnote: 'Matched D3Q19 thermal LBM lowers α_crit 21×–30.5× and captures negative CBL entrainment (A_R = 0.148 in 54.5M LES) where D3Q7 reverses flux.',
         panels: [
           {
             title: 'Coupled Von Neumann Growth Rate vs Thermal Diffusivity α',
@@ -4704,7 +4704,7 @@
       particles_rk6: {
         label: 'Nested Particles RK6',
         dual: true,
-        footnote: 'H100 10⁶-particle helical vortex convergence confirms exact formal order through 7-stage RK6 (p = 5.995, fastest time-to-accuracy 0.847 ms vs 1.368 ms RK4), bitwise 1- vs 2-GPU nested parity (0/0/0 lost/dup/inv), 3.72B p-sub/s on 2× H100, and continuous urban aerosol settling from PM2.5 to 200 μm.',
+        footnote: 'H100 10⁶-particle convergence confirms 6th-order RK6 (p = 5.995), bitwise 2-GPU nested parity (3.72B p-sub/s), and PM2.5–200 μm urban settling.',
         panels: [
           {
             title: 'Helical Vortex Temporal Convergence (N_p = 10⁶, H100)',
@@ -4742,7 +4742,7 @@
       nested_vol: {
         label: 'Volumetric 2:1 Interface',
         dual: true,
-        footnote: 'Exact volumetric Rohde population coupling eliminates the macroscopic 1.4–1.8 Hz cavity-resonance spike by >7 orders of magnitude (2.04×10⁻³ → 8.68×10⁻¹¹), collapses cross-interface TKE jump from 17–20% to <3%, and places CoolLBM #1 overall on AIJ Case E Common-77 accuracy (RMSE = 0.1914 at z_I = 20 m in 18.2 min on 1× GH200).',
+        footnote: 'Volumetric Rohde coupling cuts 1.4–1.8 Hz resonance >10⁷×, reduces TKE jump below 3%, and ranks #1 on AIJ Case E (RMSE = 0.1914, 1× GH200).',
         panels: [
           {
             title: '2:1 Interface Acoustic Power P_ρ vs Variance Drift ΔVar(v)',
@@ -4782,7 +4782,7 @@
       acoustics: {
         label: 'Aeroacoustics FW-H',
         dual: true,
-        footnote: 'Left: Exact 3D Gaussian pulse equivalence across Direct LBM, Static Permeable FW-H, and Spinning Permeable Farassat 1A (M_tip = 0.166, r = 0.999999, 0.151% peak error, bitwise 1- vs 2-GPU parity). Right: Re = 180, Ma = 0.15 3D cylinder Aeolian-tone far-field Form 1C directivity (R = 8 m, 10,475 open-wake panels, 57.4 Hz crossflow dipole lobes vs 114.9 Hz 2× drag harmonic).',
+        footnote: 'Left: Spinning Farassat 1A (M_tip = 0.166) matches static FW-H to 0.151% (r = 0.999999). Right: Re = 180 cylinder Form 1C directivity (R = 8 m, 57.4 Hz lift / 114.9 Hz drag tone).',
         panels: [
           {
             title: 'Moving Farassat 1A (M_tip = 0.166) vs Static FW-H & Direct LBM',
