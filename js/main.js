@@ -79,6 +79,7 @@
     'cp-benchmarks': 'coolpipe.html#cp-benchmarks',
     coollbm: 'coollbm.html',
     latticeurbanwind: 'latticeurbanwind.html',
+    coolatmos: 'coolatmos.html',
   };
 
   if (currentPage === 'home') {
@@ -95,8 +96,8 @@
   const navDropdownTrigger = document.getElementById('softwareDropdownTrigger');
   const navDropItems = Array.from(document.querySelectorAll('.nav-drop-item[data-section]'));
   const topNavLinks = Array.from(document.querySelectorAll('.nav-links > a[data-section]'));
-  const softwareIds = new Set(['streamcenter', 'coolbox', 'coolpipe', 'coollbm', 'latticeurbanwind']);
-  const allTrackedIds = ['streamcenter', 'coolbox', 'coolpipe', 'coollbm', 'latticeurbanwind', 'compare', 'access'];
+  const softwareIds = new Set(['streamcenter', 'coolbox', 'coolpipe', 'coollbm', 'latticeurbanwind', 'coolatmos']);
+  const allTrackedIds = ['streamcenter', 'coolbox', 'coolpipe', 'coollbm', 'latticeurbanwind', 'coolatmos', 'compare', 'access'];
   const trackedSections = allTrackedIds
     .map((id) => document.getElementById(id))
     .filter(Boolean);
@@ -1860,6 +1861,68 @@
         },
       ],
     },
+    multiphysics: {
+      footnote:
+        'Measured FP32 single-GPU throughput & overhead on NVIDIA RTX 2080 Ti (VOF, Viscoplastic, Porous, ALM, NSCBC, MHD) and NVIDIA A100-SXM4 40 GB (144M-cell 6-species Sandia Flame D reacting jet).',
+      rows: [
+        {
+          label: 'Free-Surface VOF (128³ · 30% fill)',
+          pct: 100,
+          valueText: '4,243 MLUPS',
+          inside: '1.66× sparse',
+          gradient: 'linear-gradient(90deg, #0284c7, #38bdf8, #34d399)',
+          valColor: '#7dd3fc',
+        },
+        {
+          label: 'Viscoplastic Implicit Bn=500 (160³)',
+          pct: 60,
+          valueText: '2,536 MLUPS',
+          inside: '98.7% base',
+          gradient: 'linear-gradient(90deg, #4f46e5, #818cf8)',
+          valColor: '#c7d2fe',
+        },
+        {
+          label: 'Anisotropic Porous Forch. (128³)',
+          pct: 51,
+          valueText: '2,156 MLUPS',
+          inside: '76.3% base',
+          gradient: 'linear-gradient(90deg, #059669, #34d399)',
+          valColor: '#6ee7b7',
+        },
+        {
+          label: 'Wind-Turbine ALM BrickGather (4.2M)',
+          pct: 32,
+          valueText: '1,352 MLUPS',
+          inside: '+2.5% ovhd',
+          gradient: 'linear-gradient(90deg, #0284c7, #38bdf8)',
+          valColor: '#bae6fd',
+        },
+        {
+          label: '3D MHD Hybrid Yee-CT Fused (192³)',
+          pct: 25,
+          valueText: '1,068 MLUPS',
+          inside: '∇·B ~ 10⁻¹⁴',
+          gradient: 'linear-gradient(90deg, #7c3aed, #a78bfa)',
+          valColor: '#ddd6fe',
+        },
+        {
+          label: '3D Corner-Coupled NSCBC (128³)',
+          pct: 22,
+          valueText: '1.02× step',
+          inside: '+2.1% ovhd',
+          gradient: 'linear-gradient(90deg, #6366f1, #818cf8)',
+          valColor: '#c7d2fe',
+        },
+        {
+          label: 'Sandia Flame D 6-Spec (144M · A100)',
+          pct: 14,
+          valueText: '220 MLUPS',
+          inside: 'dx = 75 μm',
+          gradient: 'linear-gradient(90deg, #d97706, #fbbf24)',
+          valColor: '#fcd34d',
+        },
+      ],
+    },
     validation: {
       footnote:
         '34-run 3D sphere benchmark suite against NekRS spectral-element solver (Hegazy et al., 2027), Johnson & Patel (1999), and Clift–Gauvin.',
@@ -3053,6 +3116,597 @@
   }
 
   /* ------------------------------------------------------------------------
+     11C. CoolAtmos Interactive Benchmarks, Storm Validation SVG & Studio UI
+     ------------------------------------------------------------------------ */
+  const ATMOS_BENCH = {
+    throughput: {
+      footnote:
+        'Directly measured on 1× NVIDIA GH200 120 GB (Arrhenius HPC) with zero host-device loop transfers (0 H2D/D2H per step). Sharp-interface SDF delivers 988.5 MLUPS — retaining 91% of flat-grid speed while outperforming terrain-following shifted coordinates by 2.24×.',
+      rows: [
+        {
+          label: '1× GH200 · Dry Flat (256²×96)',
+          pct: 100,
+          valueText: '1,084.4 MLUPS',
+          inside: '0 H2D/D2H',
+          gradient: 'linear-gradient(90deg, #7c3aed, #a78bfa, #38bdf8)',
+          valColor: '#ddd6fe',
+        },
+        {
+          label: '1× GH200 · Dry Flat (384²×160)',
+          pct: 95,
+          valueText: '1,035.2 MLUPS',
+          inside: '23.6M cells',
+          gradient: 'linear-gradient(90deg, #6d28d9, #8b5cf6)',
+          valColor: '#c4b5fd',
+        },
+        {
+          label: '1× GH200 · Sharp SDF (256²×96)',
+          pct: 91,
+          valueText: '988.5 MLUPS',
+          inside: '2.24× shifted',
+          gradient: 'linear-gradient(90deg, #0284c7, #38bdf8)',
+          valColor: '#7dd3fc',
+        },
+        {
+          label: '1× GH200 · Sharp SDF (512²×256)',
+          pct: 82,
+          valueText: '889.7 MLUPS',
+          inside: '67.1M cells',
+          gradient: 'linear-gradient(90deg, #0369a1, #38bdf8)',
+          valColor: '#bae6fd',
+        },
+        {
+          label: '1× GH200 · Shifted (256²×96)',
+          pct: 41,
+          valueText: '440.7 MLUPS',
+          inside: '2.24× slower',
+          muted: true,
+          valColor: '#94a3b8',
+        },
+        {
+          label: '1× GH200 · Full M2M (256²×96)',
+          pct: 24,
+          valueText: '255.2 MLUPS',
+          inside: '10-sp cloud',
+          gradient: 'linear-gradient(90deg, #059669, #34d399)',
+          valColor: '#6ee7b7',
+        },
+      ],
+    },
+    terrain: {
+      footnote:
+        'Full 3D moist mixed-phase (Morrison-2M + buoyant LES) stress tests over a 2.0 km 37° alpine double-ridge (3600 s) and 1.5 km 75° vertical cliff escarpment (1800 s). Sharp-interface SDF maintains zero pressure inversions and 10⁻¹⁰–10⁻¹¹ closed-domain dry-mass balance without vertical filtering.',
+      rows: [
+        {
+          label: 'Sharp SDF · 37° Alpine (Closed)',
+          pct: 100,
+          valueText: '44.8 MLUPS',
+          inside: '0 Inv · 2.7e-10',
+          gradient: 'linear-gradient(90deg, #7c3aed, #a78bfa, #38bdf8)',
+          valColor: '#ddd6fe',
+        },
+        {
+          label: 'Sharp SDF · 75° Cliff (Free-Slip)',
+          pct: 94,
+          valueText: '41.9 MLUPS',
+          inside: '0 Faults · 1800s',
+          gradient: 'linear-gradient(90deg, #0284c7, #38bdf8)',
+          valColor: '#7dd3fc',
+        },
+        {
+          label: 'Sharp SDF · 75° Cliff + IBM-MOST',
+          pct: 88,
+          valueText: '39.6 MLUPS',
+          inside: '0 Faults · Wall',
+          gradient: 'linear-gradient(90deg, #059669, #34d399)',
+          valColor: '#6ee7b7',
+        },
+        {
+          label: 'Shifted Coords · 37° Alpine',
+          pct: 63,
+          valueText: '28.3 MLUPS',
+          inside: 'Filtered',
+          muted: true,
+          valColor: '#94a3b8',
+        },
+        {
+          label: 'Shifted Coords · 75° Cliff',
+          pct: 12,
+          valueText: 'Diverged (NaN)',
+          inside: '< 5 min',
+          gradient: 'linear-gradient(90deg, #991b1b, #ef4444)',
+          valColor: '#fca5a5',
+        },
+      ],
+    },
+    scaling: {
+      footnote:
+        'Single-GPU 1× GH200 120 GB fits up to 268.4M dry cells (1024²×256) and 151.0M full 10-species Morrison-2M cloud cells (768²×256) with 0 H2D/D2H loop transfers, paired with bitwise-exact Y-slab multi-GPU MPI scaling across workstations and clusters.',
+      rows: [
+        {
+          label: '1× GH200 · 268M Dry (1024²×256)',
+          pct: 100,
+          valueText: '597.2 MLUPS',
+          inside: '268M · 0 H2D',
+          gradient: 'linear-gradient(90deg, #7c3aed, #a78bfa, #38bdf8)',
+          valColor: '#ddd6fe',
+        },
+        {
+          label: '1× GH200 · 205M Dry (896²×256)',
+          pct: 84,
+          valueText: '683.7 MLUPS',
+          inside: '205M cells',
+          gradient: 'linear-gradient(90deg, #6d28d9, #8b5cf6)',
+          valColor: '#c4b5fd',
+        },
+        {
+          label: '1× GH200 · 151M Cloud (768²×256)',
+          pct: 66,
+          valueText: '204.4 MLUPS',
+          inside: '151M 10-sp',
+          gradient: 'linear-gradient(90deg, #059669, #34d399)',
+          valColor: '#6ee7b7',
+        },
+        {
+          label: '1× GH200 · 67M Cloud (512²×256)',
+          pct: 48,
+          valueText: '227.2 MLUPS',
+          inside: '67M 10-sp',
+          gradient: 'linear-gradient(90deg, #0d9488, #2dd4bf)',
+          valColor: '#99f6e4',
+        },
+        {
+          label: '2× 2080 Ti MPI · Sharp SDF',
+          pct: 36,
+          valueText: '271.7 MLUPS',
+          inside: '1.66× · 82.8%',
+          gradient: 'linear-gradient(90deg, #0284c7, #38bdf8)',
+          valColor: '#7dd3fc',
+        },
+        {
+          label: '2× 2080 Ti MPI · Moist M2M',
+          pct: 22,
+          valueText: '70.6 MLUPS',
+          inside: '1.49× bitwise',
+          gradient: 'linear-gradient(90deg, #d97706, #fbbf24)',
+          valColor: '#fcd34d',
+        },
+      ],
+    },
+  };
+
+  wireBenchChart(
+    '#atmosBenchTabs .seg-btn',
+    document.getElementById('atmosBenchChart'),
+    document.getElementById('atmosBenchFootnote'),
+    ATMOS_BENCH,
+    'throughput'
+  );
+
+  // Synchronized Interactive Storm Validation SVG + 5-Tier Matrix (#coolatmos-storm-validation)
+  const atmosValStage = document.getElementById('atmosValStage');
+  const atmosValLegend = document.getElementById('atmosValLegend');
+  const atmosValFootnote = document.getElementById('atmosValFootnote');
+  const atmosValTabs = document.querySelectorAll('#atmosValTabs .seg-btn');
+
+  if (atmosValStage) {
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+    const SURFACE = '#0b1224';
+
+    const KSLC_PTS = [
+      { x: 14, lbl: '23:14Z', obsU: 3.60, obsT: 0.56, t5U: 3.02, t5T: 0.01, t4U: 3.01, t4T: 0.00, t3U: 3.43, t3T: -0.06, t2U: 3.23, t2T: -0.07 },
+      { x: 16, lbl: '23:16Z', obsU: 3.09, obsT: 0.00, t5U: 3.00, t5T: 0.01, t4U: 3.00, t4T: 0.00, t3U: 3.82, t3T: -0.11, t2U: 3.23, t2T: -0.08 },
+      { x: 18, lbl: '23:18Z', obsU: 4.12, obsT: 0.00, t5U: 3.02, t5T: 0.01, t4U: 2.99, t4T: 0.00, t3U: 5.20, t3T: -0.26, t2U: 3.23, t2T: -0.08 },
+      { x: 20, lbl: '23:20Z', obsU: 5.66, obsT: 0.00, t5U: 3.09, t5T: 0.01, t4U: 3.02, t4T: 0.00, t3U: 13.67, t3T: -2.47, t2U: 3.23, t2T: -0.08 },
+      { x: 22, lbl: '23:22Z', obsU: 4.63, obsT: 0.00, t5U: 3.20, t5T: 0.00, t4U: 3.07, t4T: -0.01, t3U: 18.69, t3T: -1.45, t2U: 3.23, t2T: -0.09 },
+      { x: 24, lbl: '23:24Z', obsU: 4.63, obsT: 0.00, t5U: 3.34, t5T: -0.02, t4U: 3.13, t4T: -0.02, t3U: 18.39, t3T: -1.91, t2U: 3.23, t2T: -0.09 },
+      { x: 26, lbl: '23:26Z', obsU: 6.17, obsT: 0.00, t5U: 3.59, t5T: -0.07, t4U: 3.21, t4T: -0.04, t3U: 20.33, t3T: -2.34, t2U: 3.23, t2T: -0.10 },
+      { x: 28, lbl: '23:28Z', obsU: 13.89, obsT: -0.55, t5U: 6.42, t5T: -0.42, t4U: 3.29, t4T: -0.06, t3U: 18.67, t3T: -2.72, t2U: 3.23, t2T: -0.10 },
+      { x: 30, lbl: '23:30Z', obsU: 10.29, obsT: -2.22, t5U: 12.50, t5T: -1.48, t4U: 3.33, t4T: -0.09, t3U: 17.42, t3T: -2.64, t2U: 3.23, t2T: -0.10 },
+      { x: 32, lbl: '23:32Z', obsU: 11.83, obsT: -2.78, t5U: 14.22, t5T: -2.49, t4U: 3.20, t4T: -0.16, t3U: 16.86, t3T: -2.96, t2U: 3.23, t2T: -0.11 },
+      { x: 34, lbl: '23:34Z', obsU: 13.89, obsT: -3.33, t5U: 17.10, t5T: -1.98, t4U: 6.37, t4T: -1.29, t3U: 16.07, t3T: -3.27, t2U: 3.23, t2T: -0.11 },
+      { x: 36, lbl: '23:36Z', obsU: 16.98, obsT: -2.78, t5U: 17.90, t5T: -3.14, t4U: 11.98, t4T: -2.66, t3U: 12.37, t3T: -2.56, t2U: 3.23, t2T: -0.12 },
+      { x: 38, lbl: '23:38Z', obsU: 16.46, obsT: -2.22, t5U: 19.95, t5T: -3.61, t4U: 13.78, t4T: -1.55, t3U: 11.25, t3T: -2.84, t2U: 3.24, t2T: -0.12 },
+      { x: 40, lbl: '23:40Z', obsU: 13.38, obsT: -2.22, t5U: 18.52, t5T: -3.44, t4U: 13.43, t4T: -1.58, t3U: 9.85, t3T: -2.43, t2U: 3.24, t2T: -0.12 },
+      { x: 42, lbl: '23:42Z', obsU: 13.89, obsT: -2.78, t5U: 14.77, t5T: -2.16, t4U: 14.15, t4T: -1.90, t3U: 10.68, t3T: -2.38, t2U: 3.23, t2T: -0.13 },
+      { x: 44, lbl: '23:44Z', obsU: 11.83, obsT: -3.33, t5U: 11.15, t5T: -3.19, t4U: 12.51, t4T: -1.45, t3U: 9.27, t3T: -1.63, t2U: 3.24, t2T: -0.13 },
+      { x: 46, lbl: '23:46Z', obsU: 8.75, obsT: -2.78, t5U: 9.83, t5T: -3.59, t4U: 10.77, t4T: -1.73, t3U: 5.78, t3T: -1.43, t2U: 3.23, t2T: -0.14 },
+      { x: 48, lbl: '23:48Z', obsU: 7.72, obsT: -2.78, t5U: 8.62, t5T: -2.52, t4U: 9.36, t4T: -2.13, t3U: 7.10, t3T: -2.02, t2U: 3.24, t2T: -0.13 },
+      { x: 50, lbl: '23:50Z', obsU: 5.66, obsT: -2.22, t5U: 5.30, t5T: -1.39, t4U: 7.24, t4T: -1.93, t3U: 14.60, t3T: -4.05, t2U: 3.23, t2T: -0.15 },
+      { x: 52, lbl: '23:52Z', obsU: 3.09, obsT: -2.22, t5U: 2.53, t5T: -1.43, t4U: 5.43, t4T: -1.38, t3U: 11.47, t3T: -3.88, t2U: 3.24, t2T: -0.14 },
+    ];
+
+    const BJ_PTS = [
+      { x: 0, lbl: '0 s', t5U: 6.88, t5T: 0.00, t4U: 6.88, t4T: 0.00, t3U: 6.88, t3T: 0.00, t2U: 6.88, t2T: 0.00 },
+      { x: 60, lbl: '60 s', t5U: 7.64, t5T: -0.08, t4U: 7.64, t4T: -0.08, t3U: 7.63, t3T: -0.08, t2U: 7.59, t2T: -0.17 },
+      { x: 120, lbl: '120 s', t5U: 7.51, t5T: -0.11, t4U: 7.51, t4T: -0.11, t3U: 7.49, t3T: -0.11, t2U: 7.54, t2T: -0.17 },
+      { x: 180, lbl: '180 s', t5U: 7.69, t5T: -0.11, t4U: 7.71, t4T: -0.11, t3U: 7.60, t3T: -0.11, t2U: 7.82, t2T: -0.18 },
+      { x: 240, lbl: '240 s', t5U: 7.89, t5T: -0.17, t4U: 7.99, t4T: -0.25, t3U: 7.55, t3T: -0.16, t2U: 7.72, t2T: -0.18 },
+      { x: 270, lbl: '270 s', t5U: 8.33, t5T: -0.51, t4U: 8.51, t4T: -0.59, t3U: 7.84, t3T: -0.20, t2U: 7.71, t2T: -0.18 },
+      { x: 300, lbl: '300 s', t5U: 9.02, t5T: -0.95, t4U: 9.18, t4T: -0.76, t3U: 8.18, t3T: -0.25, t2U: 7.73, t2T: -0.20 },
+      { x: 330, lbl: '330 s', t5U: 9.98, t5T: -1.37, t4U: 9.81, t4T: -0.84, t3U: 9.25, t3T: -0.26, t2U: 7.82, t2T: -0.22 },
+      { x: 360, lbl: '360 s', t5U: 11.25, t5T: -2.29, t4U: 10.42, t4T: -0.89, t3U: 12.38, t3T: -0.96, t2U: 7.84, t2T: -0.23 },
+      { x: 390, lbl: '390 s', t5U: 13.55, t5T: -2.91, t4U: 11.06, t4T: -1.43, t3U: 22.87, t3T: -11.28, t2U: 7.98, t2T: -0.24 },
+      { x: 420, lbl: '420 s', t5U: 16.98, t5T: -2.79, t4U: 12.36, t4T: -1.45, t3U: 25.65, t3T: -15.71, t2U: 8.09, t2T: -0.25 },
+      { x: 450, lbl: '450 s', t5U: 16.59, t5T: -2.77, t4U: 14.34, t4T: -1.33, t3U: 30.40, t3T: -14.71, t2U: 8.20, t2T: -0.25 },
+      { x: 480, lbl: '480 s', t5U: 16.23, t5T: -2.76, t4U: 13.08, t4T: -1.38, t3U: 28.77, t3T: -14.98, t2U: 8.22, t2T: -0.27 },
+      { x: 510, lbl: '510 s', t5U: 13.86, t5T: -2.76, t4U: 11.95, t4T: -1.32, t3U: 23.48, t3T: -13.67, t2U: 8.34, t2T: -0.28 },
+      { x: 540, lbl: '540 s', t5U: 11.82, t5T: -2.71, t4U: 10.59, t4T: -1.34, t3U: 25.41, t3T: -10.80, t2U: 8.44, t2T: -0.29 },
+      { x: 570, lbl: '570 s', t5U: 10.22, t5T: -2.59, t4U: 9.64, t4T: -1.32, t3U: 22.42, t3T: -8.66, t2U: 8.60, t2T: -0.29 },
+      { x: 600, lbl: '600 s', t5U: 10.01, t5T: -2.54, t4U: 9.76, t4T: -1.28, t3U: 21.04, t3T: -7.52, t2U: 8.75, t2T: -0.29 },
+    ];
+
+    const ATMOS_SERIES = [
+      { id: 'obs', label: 'NOAA 1-min ASOS Obs', short: 'NOAA Obs', color: '#f8fafc', dash: '', strokeWidth: 2.3, kslcOnly: true },
+      { id: 't5', label: 'CoolAtmos Mixed-Phase (T5)', short: 'Mixed-Phase T5', color: '#a78bfa', dash: '', strokeWidth: 2.6 },
+      { id: 't4', label: 'Warm Rain Only (T4)', short: 'Warm Rain T4', color: '#34d399', dash: '5 3', strokeWidth: 2.0 },
+      { id: 't3', label: 'Reversible Moist (T3)', short: 'Rev. Moist T3', color: '#38bdf8', dash: '2.5 3', strokeWidth: 1.9 },
+      { id: 't2', label: 'Dry Thermal CFD (T2)', short: 'Dry CFD T2', color: '#94a3b8', dash: '6 4', strokeWidth: 1.8 },
+    ];
+
+    const visSeries = new Set(ATMOS_SERIES.map((s) => s.id));
+    let activeMode = 'kslc';
+    let plots = [];
+    let hoverIdx = null;
+
+    function svgEl(tag, attrs = {}) {
+      const el = document.createElementNS(SVG_NS, tag);
+      Object.entries(attrs).forEach(([k, v]) => {
+        if (v !== undefined && v !== null) el.setAttribute(k, String(v));
+      });
+      return el;
+    }
+
+    function setHover(idx) {
+      hoverIdx = idx;
+      plots.forEach((p) => p.updateHover(idx));
+    }
+
+    function renderLegend() {
+      if (!atmosValLegend) return;
+      atmosValLegend.hidden = activeMode === 'table';
+      atmosValLegend.textContent = '';
+      ATMOS_SERIES.forEach((s) => {
+        if (activeMode === 'beijing' && s.kslcOnly) return;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'rotor-legend-btn';
+        btn.setAttribute('aria-pressed', String(visSeries.has(s.id)));
+        const sw = svgEl('svg', { viewBox: '0 0 24 12', class: 'rotor-legend-swatch', 'aria-hidden': 'true' });
+        sw.appendChild(svgEl('line', { x1: 1, y1: 6, x2: 23, y2: 6, stroke: s.color, 'stroke-width': s.strokeWidth, 'stroke-linecap': 'round', 'stroke-dasharray': s.dash || null }));
+        btn.appendChild(sw);
+        const sp = document.createElement('span');
+        sp.textContent = s.label;
+        btn.appendChild(sp);
+        btn.addEventListener('click', () => {
+          if (visSeries.has(s.id)) {
+            if (visSeries.size <= 1) ATMOS_SERIES.forEach((it) => visSeries.add(it.id));
+            else visSeries.delete(s.id);
+          } else {
+            visSeries.add(s.id);
+          }
+          renderLegend();
+          renderStage(false);
+        });
+        atmosValLegend.appendChild(btn);
+      });
+    }
+
+    function buildCurvePlot(cfg, dataPts, activeSeries) {
+      const W = 540, H = 305, padL = 54, padR = 18, padT = 16, padB = 40;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const xScale = (xv) => padL + ((xv - cfg.xMin) / (cfg.xMax - cfg.xMin)) * plotW;
+      const yScale = (yv) => padT + (1 - (yv - cfg.yMin) / (cfg.yMax - cfg.yMin)) * plotH;
+
+      const card = document.createElement('div');
+      card.className = 'rotor-plot-card';
+      const head = document.createElement('div');
+      head.className = 'rotor-plot-head';
+      head.innerHTML = `<h4 class="rotor-plot-title">${cfg.title}</h4><span class="rotor-plot-metric">${cfg.metric}</span>`;
+      card.appendChild(head);
+
+      const wrap = document.createElement('div');
+      wrap.className = 'rotor-svg-wrap';
+      const svg = svgEl('svg', { class: 'rotor-svg', viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': cfg.title });
+
+      cfg.yTicks.forEach((tk) => {
+        const yy = yScale(tk);
+        svg.appendChild(svgEl('line', { x1: padL, y1: yy.toFixed(1), x2: padL + plotW, y2: yy.toFixed(1), stroke: tk === 0 ? 'rgba(148,163,184,0.34)' : 'rgba(148,163,184,0.12)', 'stroke-width': 1 }));
+        const t = svgEl('text', { x: padL - 8, y: (yy + 3.5).toFixed(1), 'text-anchor': 'end', class: 'rotor-tick' });
+        t.textContent = cfg.fmtY(tk);
+        svg.appendChild(t);
+      });
+      cfg.xTicks.forEach((tk) => {
+        const xx = xScale(tk.val);
+        svg.appendChild(svgEl('line', { x1: xx.toFixed(1), y1: padT, x2: xx.toFixed(1), y2: padT + plotH, stroke: 'rgba(148,163,184,0.08)', 'stroke-width': 1 }));
+        const t = svgEl('text', { x: xx.toFixed(1), y: padT + plotH + 16, 'text-anchor': 'middle', class: 'rotor-tick' });
+        t.textContent = tk.lbl;
+        svg.appendChild(t);
+      });
+
+      if (cfg.refLine !== undefined) {
+        const ry = yScale(cfg.refLine);
+        svg.appendChild(svgEl('line', { x1: padL, y1: ry.toFixed(1), x2: padL + plotW, y2: ry.toFixed(1), stroke: '#94a3b8', 'stroke-width': 1.3, 'stroke-dasharray': '3 3' }));
+        const rl = svgEl('text', { x: padL + 6, y: (ry - 5).toFixed(1), class: 'rotor-band-label' });
+        rl.textContent = cfg.refLabel;
+        svg.appendChild(rl);
+      }
+
+      const hoverGuide = svgEl('line', { x1: 0, y1: padT, x2: 0, y2: padT + plotH, stroke: 'rgba(167,139,250,0.55)', 'stroke-width': 1.2, 'stroke-dasharray': '3 3', visibility: 'hidden' });
+      svg.appendChild(hoverGuide);
+
+      const dotNodes = {};
+      activeSeries.forEach((s) => {
+        if (!visSeries.has(s.id)) return;
+        const field = `${s.id}${cfg.suffix}`;
+        const dStr = dataPts.map((pt, i) => `${i === 0 ? 'M' : 'L'}${xScale(pt.x).toFixed(1)},${yScale(pt[field]).toFixed(1)}`).join(' ');
+        svg.appendChild(svgEl('path', { d: dStr, fill: 'none', stroke: s.color, 'stroke-width': s.strokeWidth, 'stroke-dasharray': s.dash || null, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
+        const dot = svgEl('circle', { cx: 0, cy: 0, r: 4.5, fill: s.color, stroke: SURFACE, 'stroke-width': 2, visibility: 'hidden' });
+        svg.appendChild(dot);
+        dotNodes[s.id] = dot;
+      });
+
+      const colW = plotW / dataPts.length;
+      dataPts.forEach((pt, idx) => {
+        const hit = svgEl('rect', { x: (xScale(pt.x) - colW / 2).toFixed(1), y: padT, width: colW.toFixed(1), height: plotH, class: 'rotor-hit-col' });
+        hit.addEventListener('mouseenter', () => setHover(idx));
+        hit.addEventListener('click', () => setHover(hoverIdx === idx ? null : idx));
+        svg.appendChild(hit);
+      });
+      svg.addEventListener('mouseleave', () => setHover(null));
+
+      const tt = document.createElement('div');
+      tt.className = 'rotor-tooltip';
+      tt.hidden = true;
+      wrap.appendChild(svg);
+      wrap.appendChild(tt);
+      card.appendChild(wrap);
+
+      function updateHover(idx) {
+        if (idx === null || !dataPts[idx]) {
+          hoverGuide.setAttribute('visibility', 'hidden');
+          Object.values(dotNodes).forEach((d) => d.setAttribute('visibility', 'hidden'));
+          tt.hidden = true;
+          return;
+        }
+        const pt = dataPts[idx];
+        const xx = xScale(pt.x);
+        hoverGuide.setAttribute('x1', xx.toFixed(1));
+        hoverGuide.setAttribute('x2', xx.toFixed(1));
+        hoverGuide.setAttribute('visibility', 'visible');
+        let rowsHtml = '';
+        activeSeries.forEach((s) => {
+          if (!visSeries.has(s.id)) return;
+          const val = pt[`${s.id}${cfg.suffix}`];
+          const dot = dotNodes[s.id];
+          if (dot) {
+            dot.setAttribute('cx', xx.toFixed(1));
+            dot.setAttribute('cy', yScale(val).toFixed(1));
+            dot.setAttribute('visibility', 'visible');
+          }
+          rowsHtml += `<div class="rotor-tt-row"><span style="width:12px;height:3px;border-radius:2px;background:${s.color};display:inline-block;"></span><span class="rotor-tt-val">${cfg.fmtVal(val)}</span><span class="rotor-tt-name">${s.short}</span></div>`;
+        });
+        tt.innerHTML = `<div class="rotor-tt-head"><span>${pt.lbl}</span><span class="rotor-tt-tag">${cfg.unit}</span></div><div class="rotor-tt-rows">${rowsHtml}</div>`;
+        tt.style.left = idx > dataPts.length * 0.55 ? '14px' : '';
+        tt.style.right = idx > dataPts.length * 0.55 ? '' : '14px';
+        tt.hidden = false;
+      }
+
+      return { card, updateHover };
+    }
+
+    function renderStage(animate = true) {
+      atmosValStage.textContent = '';
+      plots = [];
+      hoverIdx = null;
+
+      if (activeMode === 'table') {
+        const wrap = document.createElement('div');
+        wrap.className = 'rotor-table-wrap';
+        if (!animate) wrap.style.animation = 'none';
+        wrap.innerHTML = `
+          <table class="rotor-val-table">
+            <thead>
+              <tr>
+                <th>Physics Closure Tier</th>
+                <th>KSLC U10 r / RMSE</th>
+                <th>KSLC ΔT r / RMSE</th>
+                <th>KSLC Virga</th>
+                <th>Beijing Peak U</th>
+                <th>Beijing min θ′</th>
+                <th>Beijing Hazard Area</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>NOAA KSLC Obs / Beijing Obs</td>
+                <td class="col-primary">17.0 / 25.7 m/s</td>
+                <td class="col-primary">−3.33 K</td>
+                <td class="col-primary">R− (23:38–42Z)</td>
+                <td>17–28 m/s</td>
+                <td>—</td>
+                <td>Reference</td>
+              </tr>
+              <tr>
+                <td>Tier 1–2 · Dry Fluid / Dry Thermal</td>
+                <td>0.00 / 7.45 m/s</td>
+                <td>0.00 / 1.98 K</td>
+                <td>None</td>
+                <td>7.3–8.8 m/s</td>
+                <td>−0.29 K</td>
+                <td>0.0% (Blind)</td>
+              </tr>
+              <tr>
+                <td>Tier 3 · Reversible Moist (No Sed.)</td>
+                <td>0.16 / 7.03 m/s</td>
+                <td>0.54 / 1.39 K</td>
+                <td>0.000 g/kg</td>
+                <td>30.4 m/s</td>
+                <td>−15.71 K</td>
+                <td>22.5% (2.5× False Alarm)</td>
+              </tr>
+              <tr>
+                <td>Tier 4 · Kessler Warm Rain (1M)</td>
+                <td>0.66 / 4.30 m/s</td>
+                <td>0.76 / 1.08 K</td>
+                <td>0.054 g/kg</td>
+                <td>14.3 m/s</td>
+                <td>−1.45 K</td>
+                <td>4.2% (−53% Missed)</td>
+              </tr>
+              <tr>
+                <td class="col-primary">Tier 5 · CoolAtmos Mixed-Phase (2M)</td>
+                <td class="col-primary">0.925 / 2.58 m/s</td>
+                <td class="col-primary">0.834 / 0.80 K</td>
+                <td class="col-primary">0.275 g/kg</td>
+                <td class="col-primary">17.0 m/s</td>
+                <td class="col-primary">−2.91 K</td>
+                <td class="col-primary">9.0% (Physical Closure)</td>
+              </tr>
+            </tbody>
+          </table>`;
+        atmosValStage.appendChild(wrap);
+        if (atmosValFootnote) {
+          atmosValFootnote.textContent =
+            'Zero-time-shift Salt Lake City International Airport (KSLC, 3 July 2023) validation driven solely by 4D NEXRAD radar aloft (z = 3.44–5.84 km, zero subcloud forcing), paired with 25 m building-resolved Beijing CBD (30 May 2024) severe-wind hazard area (Uh > 15 m/s or |w| > 3 m/s).';
+        }
+        return;
+      }
+
+      const grid = document.createElement('div');
+      grid.className = 'rotor-plot-grid';
+      if (!animate) grid.style.animation = 'none';
+
+      if (activeMode === 'kslc') {
+        const sList = ATMOS_SERIES;
+        const xTks = [14, 22, 30, 38, 46, 52].map((v) => ({ val: v, lbl: `23:${v}` }));
+        plots.push(
+          buildCurvePlot(
+            { title: 'KSLC 10 m Wind Speed U10 (m/s)', metric: 'CoolAtmos T5: r = 0.925 · RMSE 2.58 m/s', suffix: 'U', xMin: 14, xMax: 52, yMin: 0, yMax: 24, yTicks: [0, 6, 12, 18, 24], xTicks: xTks, unit: 'm/s', fmtY: (v) => String(v), fmtVal: (v) => `${v.toFixed(1)} m/s` },
+            KSLC_PTS, sList
+          )
+        );
+        plots.push(
+          buildCurvePlot(
+            { title: 'KSLC Surface Cold-Pool Drop ΔT (K)', metric: 'CoolAtmos T5: r = 0.834 · RMSE 0.80 K', suffix: 'T', xMin: 14, xMax: 52, yMin: -5, yMax: 1, yTicks: [-5, -4, -3, -2, -1, 0, 1], xTicks: xTks, unit: 'K', fmtY: (v) => String(v), fmtVal: (v) => `${v >= 0 ? '+' : ''}${v.toFixed(2)} K` },
+            KSLC_PTS, sList
+          )
+        );
+        if (atmosValFootnote) {
+          atmosValFootnote.textContent =
+            'Hover any UTC timestamp to inspect synchronized 10 m wind and temperature readouts; click legend pills to isolate physics tiers. Only full mixed-phase cloud physics captures exact arrival time, amplitude, and decay with zero time shift.';
+        }
+      } else {
+        const sList = ATMOS_SERIES.filter((s) => !s.kslcOnly);
+        const xTks = [0, 150, 300, 450, 600].map((v) => ({ val: v, lbl: `${v}s` }));
+        plots.push(
+          buildCurvePlot(
+            { title: 'Beijing CBD Peak Low-Alt Gust (m/s)', metric: 'T5 17.0 m/s vs Dry 8.8 m/s & T3 30.4 m/s', suffix: 'U', xMin: 0, xMax: 600, yMin: 0, yMax: 34, yTicks: [0, 8, 16, 24, 32], xTicks: xTks, refLine: 9.7, refLabel: 'ERA5 10 m gust (9.7 m/s)', unit: 'm/s', fmtY: (v) => String(v), fmtVal: (v) => `${v.toFixed(1)} m/s` },
+            BJ_PTS, sList
+          )
+        );
+        plots.push(
+          buildCurvePlot(
+            { title: 'Beijing CBD Low-Alt Cold Pool min θ′ (K)', metric: 'T3 crashes to −15.7 K vs T5 −2.9 K', suffix: 'T', xMin: 0, xMax: 600, yMin: -17, yMax: 1, yTicks: [-16, -12, -8, -4, 0], xTicks: xTks, unit: 'K', fmtY: (v) => String(v), fmtVal: (v) => `${v.toFixed(2)} K` },
+            BJ_PTS, sList
+          )
+        );
+        if (atmosValFootnote) {
+          atmosValFootnote.textContent =
+            '25 m sharp-interface Beijing CBD (157 m towers, 30 May 2024). Without precipitation sedimentation, reversible moist air (T3) plunges to an unphysical −15.7 K cold pool and 22.5% false-alarm airspace, while dry CFD misses the outflow completely.';
+        }
+      }
+
+      plots.forEach((p) => grid.appendChild(p.card));
+      atmosValStage.appendChild(grid);
+    }
+
+    atmosValTabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (btn.dataset.mode === activeMode) return;
+        activeMode = btn.dataset.mode;
+        atmosValTabs.forEach((b) => {
+          const act = b.dataset.mode === activeMode;
+          b.classList.toggle('active', act);
+          b.setAttribute('aria-selected', String(act));
+        });
+        renderLegend();
+        renderStage(true);
+      });
+    });
+
+    renderLegend();
+    renderStage(false);
+  }
+
+  // CoolAtmos Studio Native Desktop Workbench Showcase
+  const ATMOS_UI_VIEWS = [
+    {
+      id: '01',
+      title: '75° Steep Escarpment & IBM-MOST Workbench',
+      catLabel: 'Sharp-Interface Terrain',
+      src: 'assets/images/coolatmos-ui-01-cliff.webp?v=20261229a',
+      desc: 'Unified four-zone native desktop workstation running a 1.5 km 75° vertical cliff escarpment with Morrison-2M mixed-phase physics, buoyant LES, IBM-MOST wall modeling, and live 39.6 MLUPS zero-inversion telemetry.',
+    },
+    {
+      id: '02',
+      title: '37° Alpine Double-Ridge & Mountain-Wave Viewport',
+      catLabel: 'Orographic Waves & Clouds',
+      src: 'assets/images/coolatmos-ui-02-alpine.webp?v=20261229a',
+      desc: 'Sharp-interface signed-distance topography over a 2.0 km alpine massif with live 3D XZ vertical-velocity slicing (±10.2 m/s), Morrison-2M physics continua tree, property inspector, and integrated TOML case validation.',
+    },
+  ];
+
+  const atmosUiHeroImg = document.getElementById('atmosUiHeroImg');
+  const atmosUiHeroMeta = document.getElementById('atmosUiHeroMeta');
+  const atmosUiHeroTitle = document.getElementById('atmosUiHeroTitle');
+  const atmosUiHeroDesc = document.getElementById('atmosUiHeroDesc');
+  const atmosUiViewport = document.getElementById('atmosUiViewport');
+  const atmosUiPrevBtn = document.getElementById('atmosUiPrevBtn');
+  const atmosUiNextBtn = document.getElementById('atmosUiNextBtn');
+  const atmosUiTabs = document.querySelectorAll('#atmosUiTabs .seg-btn');
+
+  if (atmosUiHeroImg) {
+    let curAtmosUi = 0;
+    function showAtmosUi(idx, smooth = true) {
+      curAtmosUi = (idx + ATMOS_UI_VIEWS.length) % ATMOS_UI_VIEWS.length;
+      const v = ATMOS_UI_VIEWS[curAtmosUi];
+      if (smooth && atmosUiHeroImg.getAttribute('src') !== v.src) {
+        atmosUiHeroImg.classList.add('is-swapping');
+        setTimeout(() => {
+          atmosUiHeroImg.src = v.src;
+          atmosUiHeroImg.alt = `CoolAtmos Studio — ${v.title}`;
+          atmosUiHeroImg.classList.remove('is-swapping');
+        }, 90);
+      } else {
+        atmosUiHeroImg.src = v.src;
+        atmosUiHeroImg.alt = `CoolAtmos Studio — ${v.title}`;
+      }
+      if (atmosUiHeroMeta) atmosUiHeroMeta.textContent = `${v.id} / 0${ATMOS_UI_VIEWS.length} · ${v.catLabel}`;
+      if (atmosUiHeroTitle) atmosUiHeroTitle.textContent = v.title;
+      if (atmosUiHeroDesc) atmosUiHeroDesc.textContent = v.desc;
+      atmosUiTabs.forEach((b, bi) => b.classList.toggle('active', bi === curAtmosUi));
+    }
+    atmosUiTabs.forEach((b, bi) => b.addEventListener('click', () => showAtmosUi(bi, true)));
+    if (atmosUiPrevBtn) atmosUiPrevBtn.addEventListener('click', () => showAtmosUi(curAtmosUi - 1, true));
+    if (atmosUiNextBtn) atmosUiNextBtn.addEventListener('click', () => showAtmosUi(curAtmosUi + 1, true));
+    if (atmosUiViewport) {
+      const openAtmosLb = () => {
+        const v = ATMOS_UI_VIEWS[curAtmosUi];
+        openLightbox(v.src, `CoolAtmos Studio — ${v.title}`, v.desc);
+      };
+      atmosUiViewport.addEventListener('click', openAtmosLb);
+      atmosUiViewport.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openAtmosLb();
+        }
+      });
+    }
+    showAtmosUi(0, false);
+  }
+
+  /* ------------------------------------------------------------------------
      12. Comparison Table Column Spotlight
      ------------------------------------------------------------------------ */
   const compareFilter = document.querySelectorAll('#compareFilter .seg-btn');
@@ -3180,4 +3834,501 @@
       });
     });
   });
+
+  /* ------------------------------------------------------------------------
+     15. CoolLBM Multiphysics Capabilities — 14-Module Interactive Catalog &
+         Native SVG Regime Envelope / Verification Curves / Validation Matrix
+     ------------------------------------------------------------------------ */
+  const LBM_MP_MODULES = [
+    {
+      code: 'CMB',
+      shortTitle: 'Combustion',
+      name: 'Compressible Combustion & Reacting Flows',
+      cat: 'reacting',
+      catLabel: 'Reacting & Multiphase',
+      metric: '144M · Re=22.4k',
+      badgeClass: 'mp-gold',
+      method: 'Multi-species finite-rate Arrhenius (BFER 2-step & 4-step CH₄/Air), NASA-7 c_p(T), Sutherland viscosity, DDF compressible thermal LBM & TENO5/WENO5 scalar advection',
+      frontier: 'Sandia Flame D Re_D = 22,400 · dx = 75 μm (416×416×832)',
+      guarantee: 'Exact species mass conservation, differential diffusion V_c & sparse active-flame chemistry acceleration (~220 MLUPS on 1× A100)',
+      benchmarks: '1D laminar flame speed, 3D expanding spherical flame, 3-grid 33.5M–144M piloted CH₄/Air turbulent reacting jets',
+      summary: 'GPU-resident reacting-flow engine resolving turbulence–chemistry interaction, differential diffusion, and strong variable-density thermal expansion without splitting the momentum lattice.',
+    },
+    {
+      code: 'AC-MP',
+      shortTitle: 'Phase-Field',
+      name: 'High-Density-Ratio Phase-Field Multiphase',
+      cat: 'reacting',
+      catLabel: 'Reacting & Multiphase',
+      metric: '1000:1 3D · 10⁴ WB',
+      badgeClass: 'mp-metric',
+      method: 'Well-balanced direct-pressure regularized-MRT conservative Allen–Cahn phase-field LBM with harmonic viscosity blending',
+      frontier: '10,000:1 flat equilibrium · 1,000:1 3D nonlinear multiphase',
+      guarantee: 'Machine-zero flat-interface parasitic currents at 10,000:1 density ratio & strict global phase volume conservation',
+      benchmarks: 'Young–Laplace droplets, 3D Rayleigh–Taylor (1,000:1, W=192), Bhaga–Weber rising bubbles, droplet impact & binary coalescence',
+      summary: 'Eliminates pressure–density force amplification in extreme density-ratio two-phase flows while preserving sharp interfaces and clean multi-GPU scaling.',
+    },
+    {
+      code: 'VOF',
+      shortTitle: 'Free-Surface VOF',
+      name: 'Free-Surface VOF & Violent Impacts',
+      cat: 'reacting',
+      catLabel: 'Reacting & Multiphase',
+      metric: 'Exact Mass · 1-Phase',
+      badgeClass: 'mp-metric',
+      method: 'Single-phase mass-conserving double-buffered analytic-PLIC free-surface VOF LBM with capillary curvature & contact-angle wetting',
+      frontier: '4,243 MLUPS (30% fill) · 7,052 MLUPS (140M, 2× GPU)',
+      guarantee: 'Zero air-phase compute cost, exact double-buffered liquid mass conservation & orphan-cell elimination across impacts',
+      benchmarks: '3D Kleefsman dam-break pillar impact, 3D tank sloshing roof slamming, capillary wetting (30°–120°), cylinder water entry (Fr = 1–100)',
+      summary: 'Restricts updates strictly to liquid and interface cells for violent marine, coastal, and splashing free-surface impacts without solving the negligible gas phase.',
+    },
+    {
+      code: 'DPM',
+      shortTitle: 'Evaporating Spray',
+      name: 'Two-Way Evaporating Discrete Particles',
+      cat: 'reacting',
+      catLabel: 'Reacting & Multiphase',
+      metric: 'St = 10⁻⁵ · 1M Drops',
+      badgeClass: 'mp-gold',
+      method: 'Exact impulse-conserving L-stable ETD1–2 drag, Brillouin-zone regularized-Stokeslet undisturbed velocity (SIRSC-BZ) & Abramzon–Sirignano vaporization',
+      frontier: 'St down to 10⁻⁵ (no substeps) · d_p/Δx up to 1.5 · 1M droplets',
+      guarantee: 'Unconditional stiff-drag stability, discrete fluid–particle momentum & First-Law enthalpy/vapor conservation at high Spalding numbers',
+      benchmarks: 'Stiff Stokes settling (St = 10⁻⁵–10), Re_τ = 180 & 395 two-way laden turbulent channels, 256³ 1M-droplet n-heptane evaporating spray',
+      summary: 'Removes subgrid self-induced velocity bias for lattice-scale particles and integrates stiff drag and volatile spray evaporation accurately on multi-GPU clusters.',
+    },
+    {
+      code: 'CHT',
+      shortTitle: 'Conjugate Heat',
+      name: 'Multi-Material Conjugate Heat Transfer',
+      cat: 'thermal',
+      catLabel: 'Thermal & Porous',
+      metric: 'k<sub>s</sub>/k<sub>f</sub> = 10⁵ · 15 Mat',
+      badgeClass: 'mp-gold',
+      method: 'Unconditionally energy-stable partitioned HFE-IMEX (SPD Backward-Euler GMG solid solver + exact flux-injection thermal bounce-back)',
+      frontier: '6 orders conductivity contrast (10⁻¹–10⁵) · Fo_s = 8×10⁴',
+      guarantee: 'Capacitance-weighted energy non-expansiveness, global maximum principle & 2nd-order convergence with discontinuous contact resistance',
+      benchmarks: '4-layer heterogeneous stacks with TIM resistance, Ra = 10⁷ conjugate cavities, 3-material staggered pin-fin microchannel heat sinks',
+      summary: 'Decouples solid thermal diffusivity from fluid relaxation stiffness, handling up to 15 heterogeneous solid materials and interfacial contact resistances cleanly.',
+    },
+    {
+      code: 'RAD',
+      shortTitle: 'SP₃ / WSGG Rad',
+      name: 'Participating-Media & Non-Gray Radiation',
+      cat: 'thermal',
+      catLabel: 'Thermal & Porous',
+      metric: 'SP₃ / WSGG · τ∈[0.01,50]',
+      badgeClass: 'mp-metric',
+      method: 'Matrix-free geometric multigrid P₁, high-order SP₃, and 3-band non-gray WSGG (H₂O/CO₂) with Robin–Marshak boundaries',
+      frontier: 'Optical thickness τ ∈ [0.01, 50] · Ra = 10⁷ coupled convection',
+      guarantee: 'Canonical (1,9)-weighted SPD SP₃ operator with uniform block Gauss–Seidel contraction < 4/9 and τ-independent multigrid smoothing',
+      benchmarks: 'Exact 3D cube RTE wall-flux maps, cylindrical furnace, Colomer radiation–natural convection (Ra = 10⁷), pressurized non-gray combustor',
+      summary: 'Eliminates optically thin smoother stagnation and P₁ boundary-layer overshoots while capturing non-gray H₂O/CO₂ radiative flux inversion in 3D thermal LBM.',
+    },
+    {
+      code: 'POR',
+      shortTitle: 'Porous & LTNE',
+      name: 'Anisotropic Porous Media & Dual-T LTNE',
+      cat: 'thermal',
+      catLabel: 'Thermal & Porous',
+      metric: 'K₁/K₃=10⁶ · Da=10⁻⁸',
+      badgeClass: 'mp-gold',
+      method: 'Principal-frame preconditioned implicit Darcy–Forchheimer–Brinkman tensor inversion (IIAT-NR) & asymptotically conserving LTNE',
+      frontier: 'Anisotropy K₁/K₃ = 10⁶ · Darcy Da = 10⁻⁸ · 19-decade h_v',
+      guarantee: 'Eliminates ill-conditioned laboratory-frame inversion & preserves exact dual-temperature energy conservation across LTE/LTNE limits',
+      benchmarks: 'Brinkman–Darcy channels, 3D tilted anisotropic porous sphere wake (Re = 300), 258³ Ra = 10⁷ anisotropic LTNE cavity',
+      summary: 'Resolves misaligned metallic foams, catalytic beds, and directional heat exchangers with full 3×3 permeability tensors at 76% of single-phase LBM speed.',
+    },
+    {
+      code: 'VE',
+      shortTitle: 'Viscoelastic',
+      name: 'Zero-Diffusivity Extreme-Wi Viscoelastic',
+      cat: 'complex',
+      catLabel: 'Rheology, FSI & MHD',
+      metric: 'Wi = 10,000 (κ = 0)',
+      badgeClass: 'mp-gold',
+      method: 'Structure-preserving Riemannian conformation-tensor LBM (R-WENO5Z + two-sided trace barrier) for Oldroyd-B, FENE-P, LPTT & EPTT',
+      frontier: 'Wi up to 10,000 at strictly κ = 0 in 3D complex geometries',
+      guarantee: 'Analytically guarantees positive-definite C ≻ 0 and finite extensibility tr(C) < L² without artificial stress diffusion',
+      benchmarks: 'Analytical polymer channel, 3D perturbed square duct, 128³ 3D lid-driven cavity, 3D curved Bouzidi cylinder birefringent wake strands',
+      summary: 'Breaks the High-Weissenberg Number barrier in arbitrary 3D immersed/curved geometries with zero artificial stress diffusivity and full GPU acceleration.',
+    },
+    {
+      code: 'VP',
+      shortTitle: 'Viscoplastic',
+      name: 'High-Bn Viscoplastic & Thermoviscous',
+      cat: 'complex',
+      catLabel: 'Rheology, FSI & MHD',
+      metric: 'Bn = 500 · 98.7% Base',
+      badgeClass: 'mp-metric',
+      method: 'Zero-extra-halo register-local implicit shear-rate LBM for Bingham, Herschel–Bulkley, Carreau & Nahme–Griffith thermoviscous coupling',
+      frontier: '384³ 3D cavity up to Bn = 500 · 2,536 MLUPS (RTX 2080 Ti)',
+      guarantee: 'Zero extra halo layers, strictly local Newton closure converging to machine precision without lagged-rate plug oscillations',
+      benchmarks: 'Bingham/HB Poiseuille & Bouzidi pipe, creeping sphere yield envelope, 384³ 3D viscoplastic cavity & thermoviscous yield runaway',
+      summary: 'Captures sharp yield surfaces, rigid unyielded plugs, and viscous-dissipation thermal runaway at nearly identical throughput to Newtonian LBM.',
+    },
+    {
+      code: 'FSI',
+      shortTitle: 'Hyperelastic FSI',
+      name: 'Large-Deformation Hyperelastic FSI',
+      cat: 'complex',
+      catLabel: 'Rheology, FSI & MHD',
+      metric: 'm* = 0.02 · ν<sub>s</sub>=0.499',
+      badgeClass: 'mp-gold',
+      method: 'Matrix-free Total Lagrangian hyperelastic FEM (Neo-Hookean & SVK, locking-free Hex8-SRI & Tet4) + deformable IBM + QR-filtered IQN-ILS',
+      frontier: 'Mass ratio down to m* = 0.02 · Poisson ratio up to ν_s = 0.499',
+      guarantee: 'Eliminates volumetric locking, Jordan-block midpoint instability & added-mass stall (10⁻¹⁴ coupling residual in 17 iterations)',
+      benchmarks: '3D Bisshopp–Drucker elastica, Cook membrane, Bhardwaj–Mittal & Turek–Hron FSI3 flapping, m* = 0.02 flapping & inverted-flag bifurcations',
+      summary: 'Advances finite-strain nonlinear 3D solids entirely matrix-free on GPU with trust-region QR-filtered interface coupling for ultra-light thin structures.',
+    },
+    {
+      code: 'MHD',
+      shortTitle: 'Resistive MHD',
+      name: 'Divergence-Free 3D Resistive MHD',
+      cat: 'complex',
+      catLabel: 'Rheology, FSI & MHD',
+      metric: 'Ha=10³ · Re<sub>m</sub>=10⁴',
+      badgeClass: 'mp-gold',
+      method: 'Structure-preserving hybrid Yee Constrained-Transport + TENO5/Central2 advection + RKL2 super-time-stepping coupled to LBM',
+      frontier: 'Ha up to 1,000 (Hunt/Shercliff) · Re_m = 10,000 (3D OT)',
+      guarantee: 'Preserves discrete ∇·B = 0 to machine precision (~10⁻¹⁴), eliminating monopole forces & overcoming low-Pm diffusive stiffness via RKL2',
+      benchmarks: 'Hartmann & thin-wall Robin ducts (Ha = 1–1,000), Hunt/Shercliff liquid-metal ducts, 3D MHD cavity & 320³ Orszag–Tang turbulence',
+      summary: 'Unifies high-Hartmann liquid-metal duct flows and high-magnetic-Reynolds-number reconnection turbulence inside a single GPU-resident divergence-free solver.',
+    },
+    {
+      code: 'AMR',
+      shortTitle: 'Moving AMR',
+      name: 'Conservative Dynamic Moving Nested AMR',
+      cat: 'mesh',
+      catLabel: 'AMR, Wind & Acoustics',
+      metric: '0.00 Mass/Mom Jump',
+      badgeClass: 'mp-metric',
+      method: 'Hysteresis-driven 2:1 moving volumetric nested LBM with Esoteric-Pull parity preservation, slope-limited prolongation & exact 8-child restriction',
+      frontier: '80+ consecutive shifts · Re = 1,000 translating sphere over 18D',
+      guarantee: 'Identically zero discrete mass and momentum jump across patch relocations with Jensen-bounded kinetic energy dissipation',
+      benchmarks: '80-shift advected Taylor–Green vortex, translating spheres (Re = 300–1,000), pitching–heaving wings & multi-body crossing spheres',
+      summary: 'Tracks long-trajectory moving bodies with compact fine patches that relocate cleanly without spurious acoustic pulses or parity-corrupted rarefaction shocks.',
+    },
+    {
+      code: 'ALM',
+      shortTitle: 'Wind Turbine ALM',
+      name: 'Wind-Turbine Actuator Line & FW-H',
+      cat: 'mesh',
+      catLabel: 'AMR, Wind & Acoustics',
+      metric: '+2.5% Ovhd · γ=30°',
+      badgeClass: 'mp-metric',
+      method: 'Spectral-radius-stabilized filtered lifting-line + helical smeared-vorticity anisotropic ALM with BrickGather GPU scatter & permeable FW-H',
+      frontier: 'Tandem NREL 5 MW yaw steering (0°–30°) · 1,352 MLUPS (1× GPU)',
+      guarantee: 'Eliminates Gaussian tip-vortex smearing bias & discrete lifting-line spectral blow-up at only 2.5% GPU runtime overhead',
+      benchmarks: 'Single & tandem NREL 5 MW yaw-steered wakes, cross-stream CVP deflection, dynamic stall & 5D convective FW-H acoustic directivity',
+      summary: 'Delivers wind-farm-scale wake steering and far-field aeroacoustics on Cartesian GPU grids with mathematically stabilized tip-load recovery.',
+    },
+    {
+      code: 'NSCBC',
+      shortTitle: '3D Characteristic',
+      name: '3D Corner-Coupled Characteristic BC',
+      cat: 'mesh',
+      catLabel: 'AMR, Wind & Acoustics',
+      metric: 'Ma=0.60 · 24D → 4D',
+      badgeClass: 'mp-metric',
+      method: 'Exact corner-coupled 3D adaptive-transverse recursive-regularized characteristic boundary conditions (A-RR-3D-NSCBC)',
+      frontier: 'Compressible & weakly compressible Ma up to 0.60 · +2.1% step cost',
+      guarantee: '246× lower oblique acoustic reflection than 1D LODI at 75° and corner-stable trihedral wave passage on ultra-compact boxes',
+      benchmarks: 'Oblique acoustic & Doppler sweeps (Ma = 0.05–0.60), 3D trihedral corner spherical pulse, compressible vortex ring & 4D–6D cylinder aeroacoustics',
+      summary: 'Compresses aeroacoustic and vortical simulation boxes from 24D down to 4D–6D while preserving far-field spectra, Strouhal tones, and directivity.',
+    },
+  ];
+
+  const lbmMpGridWrap = document.getElementById('lbmMpGridWrap');
+  const lbmMpGrid = document.getElementById('lbmMpGrid');
+  const lbmMpDetail = document.getElementById('lbmMpDetail');
+  const lbmMpFilters = document.querySelectorAll('#lbmMpFilters .seg-btn');
+
+  if (lbmMpGrid && lbmMpDetail) {
+    let selectedMpCat = 'all';
+    let selectedMpCode = 'CMB';
+    let mpWrapTimer = null;
+
+    function renderLbmMpDetail(m) {
+      if (!m) return;
+      lbmMpDetail.innerHTML = `
+        <div>
+          <div class="chapter-kicker" style="color: #a5b4fc; margin-bottom: 6px;">${m.code} · ${m.catLabel}</div>
+          <h4>${m.name}</h4>
+          <p>${m.summary}</p>
+        </div>
+        <div class="solver-detail-meta">
+          <div class="detail-kv"><span>Algorithmic Core</span><strong>${m.method}</strong></div>
+          <div class="detail-kv"><span>Verified Envelope</span><strong>${m.frontier}</strong></div>
+          <div class="detail-kv"><span>Mathematical / Conservation Guarantee</span><strong>${m.guarantee}</strong></div>
+          <div class="detail-kv"><span>3D Validation Benchmarks</span><strong>${m.benchmarks}</strong></div>
+        </div>
+      `;
+    }
+
+    function renderLbmMpCatalog(cat = 'all', animate = false) {
+      const prevH = animate && lbmMpGridWrap ? Math.round(lbmMpGridWrap.getBoundingClientRect().height) : 0;
+      selectedMpCat = cat;
+      const items = cat === 'all' ? LBM_MP_MODULES : LBM_MP_MODULES.filter((m) => m.cat === cat);
+      if (!items.some((m) => m.code === selectedMpCode)) {
+        selectedMpCode = items[0]?.code || 'CMB';
+      }
+
+      if (animate && lbmMpGridWrap && prevH > 0) {
+        clearTimeout(mpWrapTimer);
+        lbmMpGridWrap.style.height = `${prevH}px`;
+      }
+
+      lbmMpGrid.innerHTML = items
+        .map(
+          (m, idx) => `
+          <button type="button" class="solver-tile ${m.code === selectedMpCode ? 'selected' : ''}${animate ? ' tile-enter' : ''}"${animate ? ` style="animation-delay:${Math.min(idx * 16, 150)}ms;"` : ''} data-code="${m.code}">
+            <span class="s-cat">${m.catLabel}</span>
+            <span class="s-code">${m.code} · ${m.shortTitle}</span>
+            <div class="s-badges">
+              <span class="mini-badge ${m.badgeClass}">${m.metric}</span>
+            </div>
+          </button>`
+        )
+        .join('');
+
+      lbmMpGrid.querySelectorAll('.solver-tile').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedMpCode = btn.dataset.code;
+          lbmMpGrid.querySelectorAll('.solver-tile').forEach((b) =>
+            b.classList.toggle('selected', b.dataset.code === selectedMpCode)
+          );
+          renderLbmMpDetail(LBM_MP_MODULES.find((x) => x.code === selectedMpCode));
+        });
+      });
+
+      renderLbmMpDetail(LBM_MP_MODULES.find((x) => x.code === selectedMpCode));
+
+      if (animate && lbmMpGridWrap && prevH > 0) {
+        const targetH = Math.ceil(lbmMpGrid.offsetHeight);
+        void lbmMpGridWrap.offsetHeight;
+        lbmMpGridWrap.style.height = `${targetH}px`;
+        mpWrapTimer = setTimeout(() => {
+          lbmMpGridWrap.style.height = 'auto';
+        }, 380);
+      } else if (lbmMpGridWrap) {
+        lbmMpGridWrap.style.height = 'auto';
+      }
+    }
+
+    lbmMpFilters.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (btn.dataset.cat === selectedMpCat) return;
+        lbmMpFilters.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderLbmMpCatalog(btn.dataset.cat, true);
+      });
+    });
+
+    renderLbmMpCatalog('all', false);
+    registerHeightLock(() => {
+      if (lbmMpGridWrap) lbmMpGridWrap.style.height = 'auto';
+      measureMaxHeight(
+        lbmMpDetail,
+        LBM_MP_MODULES,
+        (m) => renderLbmMpDetail(m),
+        () => renderLbmMpDetail(LBM_MP_MODULES.find((x) => x.code === selectedMpCode) || LBM_MP_MODULES[0])
+      );
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     15B. CoolLBM Multiphysics Verification & Regime Envelope Panel (Native SVG)
+     ------------------------------------------------------------------------ */
+  const mpDataStage = document.getElementById('lbmMpDataStage');
+  const mpDataFootnote = document.getElementById('lbmMpDataFootnote');
+  const mpDataTabs = document.querySelectorAll('#lbmMpDataTabs .seg-btn');
+
+  if (mpDataStage) {
+    const MP_ENVELOPE = [
+      { name: 'Porous Permeability Contrast', sub: 'Anisotropic 3×3 tensor · Da = 10⁻⁸', pct: 100, val: 'K₁/K₃ = 10⁶', tag: 'IIAT-NR · 3D LTNE', grad: 'linear-gradient(90deg, #059669, #34d399)' },
+      { name: 'CHT Conductivity Contrast', sub: '15-material solid + contact resistance', pct: 86, val: 'k<sub>s</sub>/k<sub>f</sub> = 10⁵', tag: 'Fo<sub>s</sub> = 8×10⁴', grad: 'linear-gradient(90deg, #0284c7, #38bdf8)' },
+      { name: 'Stiff Particle Drag (No Substeps)', sub: 'Impulse-exact ETD1–2 + SIRSC-BZ', pct: 86, val: 'St = 10⁻⁵', tag: 'd<sub>p</sub>/Δx = 1.5', grad: 'linear-gradient(90deg, #0891b2, #22d3ee)' },
+      { name: 'Zero-Diffusivity Viscoelasticity', sub: 'Riemannian SPD · κ = 0 complex 3D', pct: 74, val: 'Wi = 10,000', tag: 'C ≻ 0 · trC &lt; L²', grad: 'linear-gradient(90deg, #7c3aed, #ec4899)' },
+      { name: 'Multiphase Density Ratio', sub: '10,000:1 flat WB · 1,000:1 3D RTI', pct: 74, val: 'ρ<sub>l</sub>/ρ<sub>g</sub> = 10⁴ / 10³', tag: 'Direct-P R-MRT', grad: 'linear-gradient(90deg, #2563eb, #38bdf8)' },
+      { name: '3D Resistive MHD', sub: 'Yee-CT + TENO5/RKL2 · ∇·B ~ 10⁻¹⁴', pct: 74, val: 'Re<sub>m</sub>=10⁴ · Ha=10³', tag: 'Div-Free CT', grad: 'linear-gradient(90deg, #0ea5e9, #34d399)' },
+      { name: 'Turbulent Reacting Jet (Sandia D)', sub: '416×416×832 (144M) · 6-species BFER', pct: 66, val: 'Re<sub>D</sub> = 22,400', tag: 'Δx = 75 μm', grad: 'linear-gradient(90deg, #ea580c, #fbbf24)' },
+      { name: '3D Viscoplastic Yield Stress', sub: 'Zero-extra-halo implicit · 384³ cavity', pct: 48, val: 'Bn = 500', tag: '98.7% base speed', grad: 'linear-gradient(90deg, #6366f1, #a78bfa)' },
+      { name: 'Low-Mass-Ratio Hyperelastic FSI', sub: 'Matrix-free Hex8-SRI + QR-IQN-ILS', pct: 38, val: 'm* = 0.02', tag: 'ν<sub>s</sub> = 0.499', grad: 'linear-gradient(90deg, #d97706, #fde047)' },
+    ];
+
+    const fmtPow10 = (v) => {
+      const sup = { '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
+      return '10' + String(v).split('').map((c) => sup[c] || c).join('');
+    };
+
+    const MP_CURVES = {
+      fsi: {
+        label: 'FSI m* = 0.02 IQN-ILS',
+        title: 'Interface Coupling Residual at Ultra-Low Mass Ratio (m* = 0.02)',
+        xLabel: 'Coupling Sub-Iteration k',
+        yLabel: 'Relative Interface Residual',
+        xMin: 0, xMax: 25, yMin: -14.5, yMax: 0.5,
+        xTicks: [0, 5, 10, 15, 20, 25],
+        yTicks: [0, -3, -6, -9, -12, -14],
+        yFmt: fmtPow10,
+        footnote: 'Real residual trace from 3D hyperelastic FSI at m* = 0.02: constant relaxation and Aitken stall under added-mass amplification, whereas QR-filtered IQN-ILS reaches 1.92 × 10⁻¹⁴ in 17 iterations.',
+        series: [
+          { name: 'QR-Filtered IQN-ILS (CoolLBM)', color: '#38bdf8', width: 2.8, pts: [[0,0],[1,-0.425],[2,-0.636],[3,-1.038],[4,-1.198],[5,-1.373],[6,-0.745],[7,-1.923],[8,-1.980],[9,-2.007],[10,-2.227],[11,-2.450],[12,-2.030],[13,-1.872],[14,-2.920],[15,-2.967],[16,-8.246],[17,-13.716]] },
+          { name: 'Dynamic Aitken', color: '#f59e0b', width: 2.2, dashed: true, pts: [[0,0],[1,-0.416],[2,-0.680],[3,-0.849],[4,-1.042],[5,-1.171],[6,-1.023],[7,-1.350],[8,-1.496],[9,-1.536],[10,-1.962],[11,-2.026],[12,-1.389],[13,-2.216],[14,-2.238],[15,-2.296],[16,-2.388],[17,-2.349],[18,-2.348],[19,-2.561],[20,-2.550],[21,-2.760],[22,-2.776],[23,-3.372],[24,-2.894],[25,-2.369]] },
+          { name: 'Optimal Const. Relax', color: '#94a3b8', width: 1.9, dashed: true, pts: [[0,0],[1,-0.276],[2,-0.454],[3,-0.635],[4,-0.745],[5,-0.856],[6,-0.920],[7,-0.988],[8,-1.033],[9,-1.081],[10,-1.120],[11,-1.161],[12,-1.198],[13,-1.237],[14,-1.274],[15,-1.311],[16,-1.348],[17,-1.386],[18,-1.423],[19,-1.460],[20,-1.498],[21,-1.535],[22,-1.573],[23,-1.610],[24,-1.648],[25,-1.685]] },
+        ],
+      },
+      nscbc: {
+        label: '3D NSCBC Reflection',
+        title: 'Oblique Acoustic Energy Reflection R_E vs. Incidence Angle (Ma = 0.05)',
+        xLabel: 'Incidence Angle θ (deg)',
+        yLabel: 'Reflected Energy Ratio R_E',
+        xMin: 0, xMax: 75, yMin: -6.2, yMax: 1.2,
+        xTicks: [0, 15, 30, 45, 60, 75],
+        yTicks: [1, 0, -2, -4, -6],
+        yFmt: fmtPow10,
+        footnote: 'Measured oblique plane-wave reflection energy ratio R_E: classical 1D LODI diverges at 75° (R_E = 10.1), while corner-coupled A-RR-3D-NSCBC achieves R_E = 1.45 × 10⁻⁶ at normal incidence and 8× lower reflection than Yoo–Im at 45°.',
+        series: [
+          { name: 'A-RR-3D-NSCBC (CoolLBM)', color: '#34d399', width: 2.9, pts: [[0,-5.837],[15,-2.260],[30,-2.702],[45,-2.519],[60,-1.962],[75,-1.387]] },
+          { name: 'Yoo–Im RR', color: '#818cf8', width: 2.2, pts: [[0,-5.837],[15,-2.208],[30,-2.009],[45,-1.619],[60,-1.236],[75,-0.933]] },
+          { name: 'Classical 1D LODI', color: '#f59e0b', width: 2.2, dashed: true, pts: [[0,-3.227],[15,-1.797],[30,-1.831],[45,-1.703],[60,-1.364],[75,1.005]] },
+          { name: 'Constant Pressure BC', color: '#f43f5e', width: 1.9, dashed: true, pts: [[0,-0.112],[15,-0.227],[30,-0.237],[45,-0.257],[60,-0.263],[75,-0.341]] },
+        ],
+      },
+      mhd: {
+        label: 'MHD Ha = 1–1000',
+        title: 'Hartmann Channel Friction Factor C_f Re Across Three Decades (∇·B = 0)',
+        xLabel: 'Hartmann Number Ha',
+        yLabel: 'Friction Factor C_f Re',
+        xMin: 0, xMax: 3.1, yMin: 0.7, yMax: 3.45,
+        xTicks: [0, 1, 2, 3],
+        xFmt: fmtPow10,
+        yTicks: [1, 2, 3],
+        yFmt: fmtPow10,
+        footnote: 'Hybrid Yee-CT LBM matches the exact analytical Hartmann friction law from Ha = 1 (0.024% L₂ error) through Ha = 1,000 (C_f Re = 2063 vs. 2002 exact, L₂(B) = 0.65%) with identically zero discrete ∇·B.',
+        series: [
+          { name: 'CoolLBM Yee-CT (Measured)', color: '#38bdf8', width: 2.8, pts: [[0,0.8055],[1,1.3479],[1.699,2.0140],[2,2.3131],[2.301,2.6168],[2.699,3.0160],[3,3.3146]] },
+          { name: 'Analytical Hartmann Exact', color: '#fbbf24', width: 2.1, dashed: true, pts: [[0,0.8055],[1,1.3467],[1.699,2.0088],[2,2.3054],[2.301,2.6042],[2.699,3.0009],[3,3.3015]] },
+        ],
+      },
+      combustion: {
+        label: 'Sandia Flame D',
+        title: '3D Piloted CH₄/Air Reacting Jet Centerline Temperature T_mean(z/D)',
+        xLabel: 'Axial Distance z / D',
+        yLabel: 'Mean Temperature T (K)',
+        xMin: 0, xMax: 12.5, yMin: 260, yMax: 1600,
+        xTicks: [0, 2.5, 5, 7.5, 10, 12.5],
+        yTicks: [300, 600, 900, 1200, 1500],
+        yFmt: (v) => `${v}`,
+        footnote: 'Centerline mean temperature evolution from multi-resolution NVIDIA A100 simulations up to 144M cells (416×416×832, dx = 75 μm, Re_D = 22,400 exact Sandia Flame D).',
+        series: [
+          { name: '416×416×832 · Re_D=22.4k (144M)', color: '#fbbf24', width: 2.8, pts: [[0,300],[1,300],[2,301.2],[3,310.8],[4,352.6],[5,409.1],[6,456.8],[7,488.4],[8,529.7],[9,584.2],[10,618.9],[11,615.3],[12,558.1],[12.5,511.3]] },
+          { name: '384×384×768 · Re_D=16.8k (113M)', color: '#fb7185', width: 2.3, pts: [[0,300],[1,300],[2,301.4],[3,322.5],[4,376.4],[5,429.0],[6,472.2],[7,502.8],[8,526.3],[9,574.1],[10,636.8],[11,695.0],[12,764.2],[12.5,818.6]] },
+          { name: '384×384×768 · Re_D=11.2k (113M)', color: '#38bdf8', width: 2.3, pts: [[0,300],[1,300],[2,300.8],[3,346.4],[4,415.0],[5,468.4],[6,525.6],[7,572.8],[8,687.6],[9,763.0],[10,754.9],[11,652.1],[12,684.0],[12.5,738.5]] },
+          { name: '256×256×512 · Re_D=11.2k (33.5M)', color: '#94a3b8', width: 1.9, dashed: true, pts: [[0,300],[1,300],[2,301.9],[3,321.2],[4,393.4],[5,476.4],[6,519.8],[7,578.6],[8,617.4],[9,734.2],[10,822.6],[11,985.5],[12,1356.0],[12.5,1476.7]] },
+        ],
+      },
+    };
+
+    let activeMpDataMode = 'envelope';
+    let activeMpCurveKey = 'fsi';
+
+    function renderMpEnvelope() {
+      mpDataStage.innerHTML = `<div class="mp-env-grid">${MP_ENVELOPE.map((r) => `
+        <div class="mp-env-row">
+          <div class="mp-env-name">${r.name}<span class="mp-env-sub">${r.sub}</span></div>
+          <div class="mp-env-track"><div class="mp-env-fill" style="width:${r.pct}%;background:${r.grad};">${r.tag}</div></div>
+          <div class="mp-env-val">${r.val}</div>
+        </div>`).join('')}</div>`;
+      if (mpDataFootnote) {
+        mpDataFootnote.textContent = 'Log-scaled dimensionless envelope verified directly in 3D GPU CoolLBM simulations (bar width maps log10 span across 1–6 orders of magnitude).';
+      }
+    }
+
+    function renderMpCurves(key) {
+      activeMpCurveKey = key;
+      const cfg = MP_CURVES[key] || MP_CURVES.fsi;
+      const subTabsHtml = `<div class="mp-subtabs">${Object.entries(MP_CURVES).map(([k, v]) =>
+        `<button type="button" class="mp-subtab-btn ${k === key ? 'active' : ''}" data-ckey="${k}">${v.label}</button>`
+      ).join('')}</div>`;
+
+      const legendHtml = `<div class="mp-val-legend">${cfg.series.map((s) =>
+        `<span class="mp-val-legend-item"><span class="mp-val-swatch ${s.dashed ? 'dashed' : ''}" style="background:${s.dashed ? 'transparent' : s.color};color:${s.color};"></span>${s.name}</span>`
+      ).join('')}</div>`;
+
+      const vw = 880, vh = 320;
+      const pad = { l: 84, r: 24, t: 32, b: 48 };
+      const pw = vw - pad.l - pad.r, ph = vh - pad.t - pad.b;
+      const sx = (x) => pad.l + ((x - cfg.xMin) / (cfg.xMax - cfg.xMin)) * pw;
+      const sy = (y) => pad.t + ph - ((y - cfg.yMin) / (cfg.yMax - cfg.yMin)) * ph;
+
+      const gridLines = [
+        ...cfg.yTicks.map((yt) => {
+          const y = sy(yt).toFixed(1);
+          const lbl = cfg.yFmt ? cfg.yFmt(yt) : `${yt}`;
+          return `<line x1="${pad.l}" y1="${y}" x2="${vw - pad.r}" y2="${y}" stroke="rgba(148,163,184,0.14)" stroke-width="1"/><text x="${pad.l - 10}" y="${Number(y) + 4}" text-anchor="end" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11">${lbl}</text>`;
+        }),
+        ...cfg.xTicks.map((xt) => {
+          const x = sx(xt).toFixed(1);
+          const lbl = cfg.xFmt ? cfg.xFmt(xt) : `${xt}`;
+          return `<line x1="${x}" y1="${pad.t}" x2="${x}" y2="${vh - pad.b}" stroke="rgba(148,163,184,0.1)" stroke-width="1"/><text x="${x}" y="${vh - pad.b + 18}" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11">${lbl}</text>`;
+        }),
+      ].join('');
+
+      const paths = cfg.series.map((s) => {
+        const d = s.pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${sx(p[0]).toFixed(1)},${sy(p[1]).toFixed(1)}`).join(' ');
+        const circles = s.pts.map((p) => `<circle cx="${sx(p[0]).toFixed(1)}" cy="${sy(p[1]).toFixed(1)}" r="3.4" fill="${s.color}" stroke="#0b1224" stroke-width="1.2"/>`).join('');
+        return `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.width}" ${s.dashed ? 'stroke-dasharray="7 5"' : ''} stroke-linecap="round" stroke-linejoin="round"/>${circles}`;
+      }).join('');
+
+      mpDataStage.innerHTML = `${subTabsHtml}${legendHtml}
+        <div class="mp-val-svg-wrap">
+          <svg viewBox="0 0 ${vw} ${vh}" role="img" aria-label="${cfg.title}">
+            <text x="${pad.l}" y="18" fill="#f1f5f9" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="13.5">${cfg.title}</text>
+            ${gridLines}
+            <rect x="${pad.l}" y="${pad.t}" width="${pw}" height="${ph}" fill="none" stroke="rgba(148,163,184,0.28)" stroke-width="1"/>
+            ${paths}
+            <text x="${pad.l + pw / 2}" y="${vh - 8}" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="12" font-weight="600">${cfg.xLabel}</text>
+            <text x="16" y="${pad.t + ph / 2}" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="12" font-weight="600" transform="rotate(-90 16 ${pad.t + ph / 2})">${cfg.yLabel}</text>
+          </svg>
+        </div>`;
+
+      if (mpDataFootnote) mpDataFootnote.textContent = cfg.footnote;
+      mpDataStage.querySelectorAll('.mp-subtab-btn').forEach((b) => {
+        b.addEventListener('click', () => renderMpCurves(b.dataset.ckey));
+      });
+    }
+
+    function renderMpMatrix() {
+      mpDataStage.innerHTML = `<div class="mp-matrix-wrap"><table class="mp-matrix-table">
+        <thead><tr><th>Module</th><th>Core Numerical Method</th><th>Verified Frontier</th><th>Key Conservation &amp; Benchmarks</th></tr></thead>
+        <tbody>${LBM_MP_MODULES.map((m) => `<tr>
+          <td>${m.code} · ${m.name}</td>
+          <td>${m.method}</td>
+          <td><code>${m.metric}</code></td>
+          <td>${m.guarantee}</td>
+        </tr>`).join('')}</tbody>
+      </table></div>`;
+      if (mpDataFootnote) {
+        mpDataFootnote.textContent = 'Summary of all 14 GPU-resident CoolLBM multiphysics and advanced numerical engines verified across analytical solutions and nonlinear 3D benchmarks.';
+      }
+    }
+
+    function setMpDataMode(mode) {
+      activeMpDataMode = mode;
+      mpDataTabs.forEach((b) => {
+        const isAct = b.dataset.mode === mode;
+        b.classList.toggle('active', isAct);
+        b.setAttribute('aria-selected', String(isAct));
+      });
+      if (mode === 'envelope') renderMpEnvelope();
+      else if (mode === 'curves') renderMpCurves(activeMpCurveKey);
+      else renderMpMatrix();
+    }
+
+    mpDataTabs.forEach((btn) => {
+      btn.addEventListener('click', () => setMpDataMode(btn.dataset.mode));
+    });
+    setMpDataMode('envelope');
+  }
 })();

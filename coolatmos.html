@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CoolAtmos — COOL-Series Fluids Software by Huanxia Wei</title>
+  <meta name="description" content="CoolAtmos: GPU-native compressible atmospheric dynamics and full mixed-phase cloud-physics engine coupling 4D weather radar, Morrison-2M microphysics, and 75-degree sharp-interface terrain with a native desktop workstation." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=20261229b" />
+</head>
+<body data-page="coolatmos">
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Floating Frosted-Glass Navigation -->
+  <header class="navbar" id="navbar">
+    <a href="index.html" class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round">
+          <path d="M3 8c4-3 7 3 11 0s5-2 7-1" />
+          <path d="M3 13c4-3 7 3 11 0s5-2 7-1" opacity="0.82" />
+          <path d="M3 18c4-3 7 3 11 0s5-2 7-1" opacity="0.58" />
+        </svg>
+      </span>
+      <span class="brand-name">COOL-Series Fluids Software by Huanxia Wei</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary navigation">
+      <div class="nav-dropdown" id="softwareDropdown">
+        <button type="button" class="nav-dropdown-trigger active" id="softwareDropdownTrigger" aria-haspopup="true" aria-expanded="false">
+          <span>Software</span>
+          <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </button>
+        <div class="nav-dropdown-menu" id="softwareDropdownMenu" role="menu">
+          <a href="coollbm.html" class="nav-drop-item" data-section="coollbm" style="--item-accent:#6366f1;" role="menuitem">
+            <span class="nav-drop-dot"></span>
+            <span>
+              <span class="nav-drop-title">CoolLBM</span>
+              <span class="nav-drop-sub">General GPU LBM Solver</span>
+            </span>
+          </a>
+          <a href="latticeurbanwind.html" class="nav-drop-item" data-section="latticeurbanwind" style="--item-accent:#10b981;" role="menuitem">
+            <span class="nav-drop-dot"></span>
+            <span>
+              <span class="nav-drop-title">LatticeUrbanWind</span>
+              <span class="nav-drop-sub">Multi-Scale Urban Wind</span>
+            </span>
+          </a>
+          <a href="streamcenter.html" class="nav-drop-item" data-section="streamcenter" style="--item-accent:#38bdf8;" role="menuitem">
+            <span class="nav-drop-dot"></span>
+            <span>
+              <span class="nav-drop-title">StreamCenter+</span>
+              <span class="nav-drop-sub">ROM &amp; Flow Diagnostics</span>
+            </span>
+          </a>
+          <a href="coolbox.html" class="nav-drop-item" data-section="coolbox" style="--item-accent:#e11d48;" role="menuitem">
+            <span class="nav-drop-dot"></span>
+            <span>
+              <span class="nav-drop-title">CoolBox</span>
+              <span class="nav-drop-sub">Cartesian Spectral DNS</span>
+            </span>
+          </a>
+          <a href="coolpipe.html" class="nav-drop-item" data-section="coolpipe" style="--item-accent:#fb923c;" role="menuitem">
+            <span class="nav-drop-dot"></span>
+            <span>
+              <span class="nav-drop-title">CoolPipe</span>
+              <span class="nav-drop-sub">Cylindrical Pipe DNS</span>
+            </span>
+          </a>
+          <a href="coolatmos.html" class="nav-drop-item active" data-section="coolatmos" style="--item-accent:#8b5cf6;" role="menuitem" aria-current="page">
+            <span class="nav-drop-dot"></span>
+            <span>
+              <span class="nav-drop-title">CoolAtmos</span>
+              <span class="nav-drop-sub">Atmosphere &amp; Cloud Physics</span>
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <a href="index.html#compare" data-section="compare">Compare</a>
+      <a href="index.html#access" data-section="access">Publications</a>
+    </nav>
+
+    <a href="index.html?product=CoolAtmos#access" class="nav-cta">Request Access</a>
+
+    <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle menu" aria-expanded="false">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <line x1="4" y1="7" x2="20" y2="7" />
+        <line x1="4" y1="12" x2="20" y2="12" />
+        <line x1="4" y1="17" x2="20" y2="17" />
+      </svg>
+    </button>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer">
+    <div class="mobile-drawer-label">Software</div>
+    <a href="coollbm.html">01 · CoolLBM</a>
+    <a href="latticeurbanwind.html">02 · LatticeUrbanWind</a>
+    <a href="streamcenter.html">03 · StreamCenter+</a>
+    <a href="coolbox.html">04 · CoolBox</a>
+    <a href="coolpipe.html">05 · CoolPipe</a>
+    <a href="coolatmos.html" aria-current="page" style="color: #c4b5fd; font-weight: 700;">06 · CoolAtmos</a>
+    <div class="mobile-drawer-label" style="margin-top:6px;">Overview</div>
+    <a href="index.html">Main Showcase</a>
+    <a href="index.html#compare">Compare All Six</a>
+    <a href="index.html#access">Publications</a>
+    <a href="index.html?product=CoolAtmos#access" style="color: #a78bfa; font-weight: 700;">Request Trial / Code Access →</a>
+  </div>
+
+  <!-- ======================================================================
+       DEDICATED SOLVER PAGE 06: CoolAtmos (Storm-Night Violet-Obsidian)
+       ====================================================================== -->
+  <main>
+    <section class="chapter chapter-atmos-dark solver-page-main" id="coolatmos">
+      <div class="ambient-orb" style="width:540px;height:540px;top:-120px;right:-140px;background:#7c3aed;"></div>
+      <div class="ambient-orb" style="width:460px;height:460px;bottom:-120px;left:-120px;background:#0284c7;"></div>
+
+      <div class="container">
+        <nav class="solver-subnav" aria-label="Solver navigation">
+          <a href="index.html" class="subnav-back">← Overview</a>
+          <div class="subnav-pills">
+            <a href="coollbm.html" class="subnav-pill" style="--pill-accent:#6366f1;">01 · CoolLBM</a>
+            <a href="latticeurbanwind.html" class="subnav-pill" style="--pill-accent:#10b981;">02 · LatticeUrbanWind</a>
+            <a href="streamcenter.html" class="subnav-pill" style="--pill-accent:#38bdf8;">03 · StreamCenter+</a>
+            <a href="coolbox.html" class="subnav-pill" style="--pill-accent:#e11d48;">04 · CoolBox</a>
+            <a href="coolpipe.html" class="subnav-pill" style="--pill-accent:#fb923c;">05 · CoolPipe</a>
+            <a href="coolatmos.html" class="subnav-pill active" style="--pill-accent:#8b5cf6;" aria-current="page">06 · CoolAtmos</a>
+          </div>
+        </nav>
+
+        <div class="section-header-center" data-reveal>
+          <div class="chapter-kicker" style="color: #c4b5fd;">06 · GPU-Native Compressible Atmosphere &amp; Cloud-Physics Engine</div>
+          <h1 class="chapter-title">CoolAtmos</h1>
+          <p class="chapter-lead">
+            From thunderstorms to skyscrapers. A zero-dependency GPU atmospheric solver coupling <strong>full mixed-phase cloud microphysics</strong>, <strong>4D weather radar</strong>, and <strong>75° sharp-interface terrain</strong> with a native desktop workstation.
+          </p>
+        </div>
+
+        <!-- Silicon-Style Telemetry Cards -->
+        <div class="silicon-strip" data-reveal>
+          <div class="silicon-card">
+            <div class="s-val" id="atmosKpiSpeed">1,084 MLUPS</div>
+            <div class="s-lbl" id="atmosKpiSpeedLbl">Single-GPU compressible KBC-LBM (1× GH200)</div>
+            <div class="s-sub" id="atmosKpiSpeedSub">268M dry · 151M 2M cloud · 0 H2D/D2H transfers</div>
+          </div>
+          <div class="silicon-card">
+            <div class="s-val">r = 0.925</div>
+            <div class="s-lbl">Zero-shift 1-min airport storm gust match</div>
+            <div class="s-sub">4D NEXRAD radar aloft → KSLC runway gusts</div>
+          </div>
+          <div class="silicon-card">
+            <div class="s-val">75° Cliffs</div>
+            <div class="s-lbl">Sharp-interface SDF terrain · zero faults</div>
+            <div class="s-sub">988 MLUPS on GH200 · 2.24× vs shifted coords</div>
+          </div>
+          <div class="silicon-card">
+            <div class="s-val">10-Species 2M</div>
+            <div class="s-lbl">Full mixed-phase ice, snow, graupel &amp; rain</div>
+            <div class="s-sub">255 MLUPS on GH200 · unified desktop studio</div>
+          </div>
+        </div>
+
+        <!-- Visual Abstract + Engine Architecture Split -->
+        <div class="lbm-main-split" data-reveal>
+          <div class="gallery-stage" data-gallery="coolatmos">
+            <div class="gallery-viewport">
+              <span class="zoom-hint">Expand ⤢</span>
+
+              <div class="gallery-slide active"
+                   data-title="CoolAtmos — 3D Mixed-Phase Urban Microburst over Beijing CBD (25 m)"
+                   data-caption="<strong>Beijing CBD 3D Microburst (25 m Sharp-Interface):</strong> Mixed-phase cloud &amp; graupel shaft plunging into 157 m skyscrapers, erupting into radial starburst wind shear across eVTOL flight corridors.">
+                <video class="gallery-video" src="assets/videos/coolatmos-beijing-microburst-3d.mp4?v=20261229c" poster="assets/images/coolatmos-beijing-microburst-3d.webp?v=20261229c" autoplay loop muted playsinline preload="auto" aria-label="3D mixed-phase microburst descending into Beijing CBD skyscrapers with glowing starburst vortex ring"></video>
+              </div>
+
+              <div class="gallery-slide"
+                   data-title="CoolAtmos — 3D Mixed-Phase Microburst Vortex Ring (25 m)"
+                   data-caption="<strong>3D Dry-Subcloud Microburst (25 m):</strong> Melting graupel and finite-rate rain evaporation accelerate a −15.9 m/s downdraft into an axisymmetric Fujita wall-jet ring vortex (20.3 m/s).">
+                <video class="gallery-video" src="assets/videos/coolatmos-jaws-microburst-3d.mp4?v=20261229c" poster="assets/images/coolatmos-jaws-microburst-3d.webp?v=20261229c" autoplay loop muted playsinline preload="metadata" aria-label="3D mixed-phase microburst descending core and glowing axisymmetric Fujita ground outflow vortex ring"></video>
+              </div>
+
+              <div class="gallery-slide"
+                   data-title="CoolAtmos — 75° Sharp-Interface Cliff Escarpment, Cap Cloud &amp; Mountain Waves"
+                   data-caption="<strong>75° Steep Cliff Escarpment (100 m Sharp-Interface):</strong> Metric-free signed-distance vertical escarpment resolving windward cap clouds and 3D mountain gravity waves with zero pressure inversions.">
+                <video class="gallery-video" src="assets/videos/coolatmos-alpine-cliff-3d.mp4?v=20261229c" poster="assets/images/coolatmos-alpine-cliff-3d.webp?v=20261229c" autoplay loop muted playsinline preload="metadata" aria-label="3D 75-degree sharp-interface cliff escarpment with glowing windward cap cloud and mountain gravity waves"></video>
+              </div>
+            </div>
+
+            <div class="gallery-caption-bar">
+              <div class="gallery-caption-text"></div>
+              <div class="gallery-tabs" role="tablist" aria-label="CoolAtmos visual abstracts">
+                <button type="button" class="gallery-tab active" role="tab">Beijing CBD Burst</button>
+                <button type="button" class="gallery-tab" role="tab">Fujita Ring Vortex</button>
+                <button type="button" class="gallery-tab" role="tab">75° Cliff &amp; Waves</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Engine Architecture Teardown -->
+          <div class="arch-stack">
+            <div class="arch-item">
+              <h3>Perturbation Compressible KBC-LBM <span class="arch-tag">Well-Balanced</span></h3>
+              <p>
+                Double-distribution D3Q27 entropic KBC solver in hydrostatic perturbation space with Esoteric AA in-place streaming — exact bitwise rest over steep mountains and cities.
+              </p>
+            </div>
+            <div class="arch-item">
+              <h3>Full Mixed-Phase Cloud Microphysics <span class="arch-tag">Morrison-2M</span></h3>
+              <p>
+                Explicit two-moment vapor, cloud, rain, ice, snow, and graupel transport with ice melting, riming, breakup, finite-rate evaporation, and exact moist internal-energy closure.
+              </p>
+            </div>
+            <div class="arch-item">
+              <h3>Sharp-Interface 75° Terrain &amp; Cities <span class="arch-tag">&lt;2% Overhead</span></h3>
+              <p>
+                Signed-distance curved boundaries with immersed Monin–Obukhov wall modeling handle vertical cliffs, DEM ridges, and 3D urban building clusters without terrain-following NaN crashes.
+              </p>
+            </div>
+            <div class="arch-item">
+              <h3>Device-Resident Graph &amp; Multi-GPU Core <span class="arch-tag">Zero-Copy</span></h3>
+              <p>
+                Entire single-GPU time loop runs device-resident with zero host transfers, paired with bitwise-exact multi-GPU Y-slab MPI scaling and two-stream radiative transfer.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dedicated Killer Showcase Subsection: Extreme Convective Winds & 4D Weather Radar -->
+        <div class="rotor-showcase-block" id="coolatmos-storm-twin">
+          <div class="block-top" data-reveal>
+            <div>
+              <div class="chapter-kicker" style="color: #c4b5fd; margin-bottom: 6px;">Extreme Weather · 4D Weather Radar to Urban Skyscrapers</div>
+              <h2 class="block-title">See the Convective Wind Hazards Dry CFD Misses</h2>
+              <p class="ui-showcase-sub">
+                When thunderstorm microbursts strike airports and low-altitude urban corridors, dry and partial-moist CFD fail in opposite directions. CoolAtmos closes the full storm-to-street chain on a single GPU.
+              </p>
+            </div>
+          </div>
+
+          <div class="gallery-stage rotor-gallery-stage" data-gallery="coolatmos-storms" data-reveal>
+            <div class="gallery-viewport rotor-viewport">
+              <span class="zoom-hint">Expand ⤢</span>
+
+              <div class="gallery-slide active"
+                   data-title="CoolAtmos — Dry Thermal CFD vs. Mixed-Phase Microburst over Beijing CBD"
+                   data-caption="<strong>Side-by-Side Beijing CBD (25 m):</strong> Under the exact same real weather sounding and 157 m skyline, Dry Thermal CFD stays locked at 8.1 m/s (0% hazard), while CoolAtmos Mixed-Phase captures the full 17.0 m/s starburst outflow across eVTOL airspace.">
+                <video class="gallery-video" src="assets/videos/coolatmos-beijing-split-3d.mp4?v=20261229c" poster="assets/images/coolatmos-beijing-split-3d.webp?v=20261229c" autoplay loop muted playsinline preload="metadata" aria-label="Split-screen comparison of Beijing CBD under Dry Thermal CFD versus CoolAtmos Mixed-Phase cloud microphysics"></video>
+              </div>
+
+              <div class="gallery-slide"
+                   data-title="CoolAtmos — 4D NEXRAD Weather Radar to Salt Lake City Airport (KSLC) Gust Front"
+                   data-caption="<strong>4D Weather Radar Assimilation (KSLC, 3 July 2023):</strong> Driven solely by real WSR-88D radar reflectivity aloft (3.44–5.84 km, zero subcloud forcing), CoolAtmos resolves the entire 70-minute bow-echo cold pool sweeping KSLC runway at exact UTC time.">
+                <video class="gallery-video" src="assets/videos/coolatmos-kslc-radar4d.mp4?v=20261229c" poster="assets/images/coolatmos-kslc-radar4d.webp?v=20261229c" autoplay loop muted playsinline preload="metadata" aria-label="Real-time 4D NEXRAD weather radar cloud sweep and surface bow-echo gust front hitting Salt Lake City International Airport"></video>
+              </div>
+            </div>
+
+            <div class="gallery-caption-bar">
+              <div class="gallery-caption-text"></div>
+              <div class="gallery-tabs" role="tablist" aria-label="CoolAtmos extreme weather animations">
+                <button type="button" class="gallery-tab active" role="tab">Dry vs. Cloud Split</button>
+                <button type="button" class="gallery-tab" role="tab">4D Radar Airport Twin</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="rotor-method-grid" data-reveal>
+            <div class="arch-item rotor-method-card">
+              <h3>Zero Subcloud Forcing <span class="arch-tag rotor-tag">4D Radar</span></h3>
+              <p>
+                Assimilates operational Doppler radar volumes strictly inside the elevated cloud layer while letting downdrafts, cold pools, and runway gusts evolve freely down to ground level.
+              </p>
+            </div>
+            <div class="arch-item rotor-method-card">
+              <h3>Non-Monotonic Physics Fidelity <span class="arch-tag rotor-tag">5-Tier Proven</span></h3>
+              <p>
+                Eliminates both dry-CFD blindness (0% hazard) and reversible-moist false alarms (−15.7 K runaway crash, 2.5× inflated risk zones) in a single self-consistent mixed-phase model.
+              </p>
+            </div>
+            <div class="arch-item rotor-method-card">
+              <h3>Low-Altitude Aviation Safety <span class="arch-tag rotor-tag">UAM / Airports</span></h3>
+              <p>
+                Resolves skyscraper-lifted Fujita jet noses at 60–150 m eVTOL cruise altitudes, 180° wake wind reversals, and minute-scale airport wind-shear alerts.
+              </p>
+            </div>
+          </div>
+
+          <!-- Native Interactive Storm Validation Web Control (Synchronized SVG Curves + 5-Tier Table) -->
+          <div class="panel-dark rotor-val-panel" id="coolatmos-storm-validation" data-reveal>
+            <div class="block-top" style="margin-bottom: 12px;">
+              <div>
+                <div class="chapter-kicker" style="color: #c4b5fd; margin-bottom: 4px;">Real-World 1-Min Airport Validation &amp; Urban Impact</div>
+                <h3 class="block-title">Interactive Five-Tier Physics Explorer</h3>
+              </div>
+              <div class="seg-group" id="atmosValTabs" role="tablist" aria-label="CoolAtmos validation views">
+                <button type="button" class="seg-btn active" data-mode="kslc" role="tab" aria-selected="true" style="--seg-accent:#8b5cf6;--seg-accent-2:#38bdf8;">KSLC 1-Min Radar</button>
+                <button type="button" class="seg-btn" data-mode="beijing" role="tab" aria-selected="false" style="--seg-accent:#8b5cf6;--seg-accent-2:#38bdf8;">Beijing CBD Impact</button>
+                <button type="button" class="seg-btn" data-mode="table" role="tab" aria-selected="false" style="--seg-accent:#8b5cf6;--seg-accent-2:#34d399;">5-Tier Matrix</button>
+              </div>
+            </div>
+
+            <div class="rotor-val-legend" id="atmosValLegend" aria-label="Toggle physics closure curves"></div>
+            <div class="rotor-val-stage" id="atmosValStage"></div>
+            <div class="chart-footnote" id="atmosValFootnote"></div>
+          </div>
+        </div>
+
+        <!-- CoolAtmos Studio Interactive Desktop Workbench Showcase -->
+        <div class="ui-showcase-block" id="coolatmos-desktop">
+          <div class="block-top" data-reveal>
+            <div>
+              <div class="chapter-kicker" style="color: #c4b5fd; margin-bottom: 6px;">CoolAtmos Studio · Native Desktop Workstation</div>
+              <h2 class="block-title">One Integrated GUI — From Terrain &amp; Soundings to Live 3D Clouds</h2>
+              <p class="ui-showcase-sub">
+                Self-contained native desktop interface with zero scripting dependencies — configure soundings, toggle mixed-phase cloud physics, inspect live 3D slices, and monitor live GPU residuals in one window.
+              </p>
+            </div>
+            <div class="seg-group" id="atmosUiTabs" role="tablist" aria-label="CoolAtmos Studio views">
+              <button type="button" class="seg-btn active" style="--seg-accent:#8b5cf6;--seg-accent-2:#38bdf8;">75° Cliff Escarpment</button>
+              <button type="button" class="seg-btn" style="--seg-accent:#8b5cf6;--seg-accent-2:#38bdf8;">37° Alpine Massif</button>
+            </div>
+          </div>
+
+          <div class="ui-showcase-stage" data-reveal>
+            <div class="ui-stage-viewport" id="atmosUiViewport" role="button" tabindex="0" aria-label="Expand CoolAtmos Studio screenshot">
+              <span class="zoom-hint">Expand ⤢</span>
+              <img id="atmosUiHeroImg" src="assets/images/coolatmos-ui-01-cliff.webp?v=20261229a" alt="CoolAtmos Studio native desktop workstation running 75-degree steep escarpment with Morrison-2M cloud physics" />
+            </div>
+            <div class="ui-stage-bar">
+              <div class="ui-stage-copy">
+                <div class="ui-stage-meta" id="atmosUiHeroMeta">01 / 02 · Sharp-Interface Terrain</div>
+                <h3 class="ui-stage-title" id="atmosUiHeroTitle">75° Steep Escarpment &amp; IBM-MOST Workbench</h3>
+                <p class="ui-stage-desc" id="atmosUiHeroDesc">Unified four-zone native workstation running a 1.5 km 75° vertical cliff escarpment with Morrison-2M mixed-phase physics, buoyant LES, IBM-MOST wall modeling, and live 39.6 MLUPS zero-inversion telemetry.</p>
+              </div>
+              <div class="ui-stage-nav">
+                <button type="button" class="ui-nav-btn" id="atmosUiPrevBtn" aria-label="Previous view">← Prev</button>
+                <button type="button" class="ui-nav-btn" id="atmosUiNextBtn" aria-label="Next view">Next →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Hardware Throughput, Steep Terrain & MPI Scaling Chart -->
+        <div class="panel-dark" data-reveal style="border-color: rgba(139, 92, 246, 0.28);">
+          <div class="block-top" style="margin-bottom: 8px;">
+            <div>
+              <div class="chapter-kicker" style="color: #c4b5fd; margin-bottom: 4px;">GPU Performance, Steep Terrain &amp; Multi-GPU Scaling</div>
+              <h2 class="block-title">Zero-Transfer GPU Speed Over Extreme Topography</h2>
+            </div>
+            <div class="seg-group" id="atmosBenchTabs">
+              <button type="button" class="seg-btn active" data-mode="throughput" style="--seg-accent:#8b5cf6;--seg-accent-2:#38bdf8;">NVIDIA GH200 Speed</button>
+              <button type="button" class="seg-btn" data-mode="terrain" style="--seg-accent:#8b5cf6;--seg-accent-2:#34d399;">75° Cliff Stress Test</button>
+              <button type="button" class="seg-btn" data-mode="scaling" style="--seg-accent:#8b5cf6;--seg-accent-2:#fbbf24;">Single-GPU Capacity &amp; MPI</button>
+            </div>
+          </div>
+          <div class="chart-host" id="atmosBenchChart"></div>
+          <div class="chart-footnote" id="atmosBenchFootnote"></div>
+        </div>
+
+        <div style="text-align:center; margin-top: 30px;" data-reveal>
+          <a href="index.html?product=CoolAtmos#access" class="btn btn-primary" style="background:linear-gradient(135deg,#7c3aed,#38bdf8);">
+            Request CoolAtmos Trial or Code Access →
+          </a>
+        </div>
+
+        <!-- Dedicated Solver Page Footer Navigation -->
+        <nav class="solver-pager" aria-label="Adjacent solvers" data-reveal>
+          <a href="coolpipe.html" class="pager-card">
+            <span class="pager-dir">← Previous Solver</span>
+            <span class="pager-name">05 · CoolPipe</span>
+          </a>
+          <a href="index.html#compare" class="pager-card pager-center">
+            <span class="pager-dir">Side-by-Side Matrix</span>
+            <span class="pager-name">Compare All Six</span>
+          </a>
+          <a href="index.html" class="pager-card pager-right">
+            <span class="pager-dir">Back to Hub →</span>
+            <span class="pager-name">All Six Solvers</span>
+          </a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 <strong>COOL-Series Fluids Software by Huanxia Wei</strong> · The University of Manchester.</div>
+      <div class="footer-links">
+        <a href="index.html">Overview</a>
+        <span>·</span>
+        <a href="coollbm.html">CoolLBM</a>
+        <span>·</span>
+        <a href="latticeurbanwind.html">LatticeUrbanWind</a>
+        <span>·</span>
+        <a href="streamcenter.html">StreamCenter+</a>
+        <span>·</span>
+        <a href="coolbox.html">CoolBox</a>
+        <span>·</span>
+        <a href="coolpipe.html">CoolPipe</a>
+        <span>·</span>
+        <a href="coolatmos.html" aria-current="page">CoolAtmos</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Fullscreen Scientific Visual Abstract Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Expanded visual abstract">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
+    <div class="lightbox-card">
+      <img id="lightboxImg" src="" alt="" />
+      <video id="lightboxVideo" autoplay loop muted playsinline controls hidden></video>
+      <div class="lightbox-meta">
+        <div>
+          <strong id="lightboxTitle" style="display:block;color:#fff;font-family:var(--font-display);"></strong>
+          <span id="lightboxCaption" style="color:#94a3b8;font-size:0.84rem;"></span>
+        </div>
+        <span style="font-family:var(--font-mono);font-size:0.74rem;color:#64748b;white-space:nowrap;">Press ESC to close</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/main.js?v=20261229c"></script>
+</body>
+</html>
