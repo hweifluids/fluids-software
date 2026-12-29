@@ -4251,8 +4251,8 @@ button {
 }
 
 .mp-val-swatch.dashed {
-  background: repeating-linear-gradient(90deg, currentColor 0 5px, transparent 5px 9px);
-  height: 2px;
+  background: repeating-linear-gradient(90deg, currentColor 0 5px, transparent 5px 8px);
+  height: 3px;
 }
 
 .mp-matrix-wrap {
@@ -4368,5 +4368,61 @@ button {
   .mp-ribbon-pill {
     font-size: 0.7rem;
     padding: 5px 10px;
+  }
+}
+
+/* ==========================================================================
+   CoolLBM Desktop Engineering Telemetry KPI Ribbon (Wave 3)
+   ========================================================================== */
+
+.desktop-kpi-ribbon {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 18px;
+}
+
+.desktop-kpi-pill {
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(11, 18, 36, 0.78);
+  border: 1px solid rgba(129, 140, 248, 0.24);
+  font-size: 0.76rem;
+  color: #cbd5e1;
+  line-height: 1.38;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.desktop-kpi-pill strong {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #a5b4fc;
+}
+
+.mp-dual-svg-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.rotor-plot-card .rotor-svg-wrap {
+  margin-top: auto;
+}
+
+@media (max-width: 960px) {
+  .desktop-kpi-ribbon {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mp-dual-svg-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .desktop-kpi-ribbon {
+    grid-template-columns: 1fr;
   }
 }

@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=20261229a" />
+  <link rel="stylesheet" href="css/styles.css?v=20261229c" />
 </head>
 <body data-page="latticeurbanwind">
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -169,6 +169,12 @@
                  data-caption="<strong>Complex Terrain Wind Tunneling:</strong> UTM terrain-resolved 3D streamlines capturing valley channeling and ridge acceleration.">
               <video class="gallery-video" src="assets/videos/luw-terrain-streamlines.mp4?v=20261210a" poster="assets/images/luw-terrain-streamlines.jpg" autoplay loop muted playsinline preload="metadata" aria-label="3D wind streamlines flowing through mountainous valley terrain"></video>
             </div>
+
+            <div class="gallery-slide cover-fit"
+                 data-title="AIJ Case E — Volumetric 2:1 Population Coupling vs Macroscopic Bridge"
+                 data-caption="<strong>Volumetric 2:1 Population Coupling (AIJ Case E):</strong> Exact Rohde population coupling eliminates macroscopic 1.4–1.8 Hz acoustic resonance (&gt;10⁷× reduction) and lowers cross-interface TKE jump from 17–20% to &lt;3% in 16 min on 1× GH200 (#1 of 12 solvers at z<sub>I</sub> = 20 m, RMSE = 0.1914).">
+              <video class="gallery-video" src="assets/videos/coollbm-nested-split-3d.mp4?v=20261229c" poster="assets/images/coollbm-nested-split-poster.webp?v=20261229c" autoplay loop muted playsinline preload="metadata" aria-label="Split-screen 3D AIJ Case E urban wind comparison contrasting macroscopic 2-to-1 bridge rolls against artifact-free volumetric population coupling"></video>
+            </div>
           </div>
 
           <div class="gallery-caption-bar">
@@ -178,6 +184,7 @@
               <button type="button" class="gallery-tab" role="tab">Guangzhou LiDAR</button>
               <button type="button" class="gallery-tab" role="tab">Hong Kong Twin</button>
               <button type="button" class="gallery-tab" role="tab">Complex Terrain</button>
+              <button type="button" class="gallery-tab" role="tab">Volumetric 2:1</button>
             </div>
           </div>
         </div>
@@ -221,7 +228,7 @@
             <div class="pipe-tags">
               <span class="pipe-tag">CoolLBM Core</span>
               <span class="pipe-tag">SurfaceIBM</span>
-              <span class="pipe-tag">Vertical Nesting</span>
+              <span class="pipe-tag">Volumetric 2:1 Nesting</span>
               <span class="pipe-tag">LUW Studio</span>
             </div>
           </div>
@@ -272,10 +279,13 @@
         <div class="panel-light luw-bench-panel" data-reveal>
           <div class="block-top" style="margin-bottom: 6px;">
             <div>
-              <div class="chapter-kicker" style="color: #059669; margin-bottom: 4px;">Arrhenius HPC · 1× NVIDIA GH200 96 GB</div>
-              <h2 class="block-title" style="font-size: 1.42rem;">Urban LES Speedup vs Peer CFD Solvers</h2>
+              <div class="chapter-kicker" style="color: #059669; margin-bottom: 4px;">AIJ Case E · 12-Solver Benchmark · 1× NVIDIA GH200 96 GB</div>
+              <h2 class="block-title" style="font-size: 1.42rem;">Urban LES Speedup &amp; Pedestrian Wind Accuracy</h2>
             </div>
-            <span class="mode-badge">AIJ Case E · 2.5 m · 1,000 s Physical</span>
+            <div class="seg-group" id="luwBenchTabs" role="tablist" aria-label="LatticeUrbanWind benchmark views">
+              <button type="button" class="seg-btn active" data-mode="speed" role="tab" aria-selected="true" style="--seg-accent:#059669;--seg-accent-2:#0ea5e9;">Speed (Wall / 1000 s)</button>
+              <button type="button" class="seg-btn" data-mode="accuracy" role="tab" aria-selected="false" style="--seg-accent:#059669;--seg-accent-2:#0284c7;">Common-77 Accuracy</button>
+            </div>
           </div>
           <div class="chart-host" id="luwBenchChart"></div>
           <div class="chart-footnote" id="luwBenchFootnote"></div>
@@ -345,6 +355,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/main.js?v=20261229a"></script>
+  <script src="js/main.js?v=20261229c"></script>
 </body>
 </html>

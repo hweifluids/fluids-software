@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CoolLBM — COOL-Series Fluids Software by Huanxia Wei</title>
-  <meta name="description" content="CoolLBM: GPU-resident D3Q19/D3Q27 lattice Boltzmann multiphysics solver delivering up to 37,800 MLUPS on NVIDIA GH200 with SurfaceIBM, Sliding-LRF rotors, combustion, 1000:1 multiphase, FSI, MHD, extreme rheology, and multi-GPU MPI." />
+  <meta name="description" content="CoolLBM: GPU-resident D3Q19/D3Q27 lattice Boltzmann multiphysics solver scaling to 1.023 TLUPS on 64× NVIDIA GH200 with linearized cumulant-separated CM-MRT, volumetric 2:1 nesting, matched D3Q19 thermal ABL, RK6 nested particles, full-envelope Sliding-LRF rotors, combustion, 1000:1 multiphase, FSI, MHD, and extreme rheology." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=20261229b" />
+  <link rel="stylesheet" href="css/styles.css?v=20261229c" />
 </head>
 <body data-page="coollbm">
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -135,31 +135,31 @@
           <div class="chapter-kicker" style="color: #a5b4fc;">01 · General-Purpose GPU Lattice Boltzmann Solver</div>
           <h1 class="chapter-title">CoolLBM</h1>
           <p class="chapter-lead">
-            GPU-resident lattice multiphysics paired with the <strong>CoolLBM Desktop</strong> engineering workbench — spanning <strong>37.8 billion updates per second</strong> single-GPU aerodynamics, Sliding-LRF rotors, combustion, 1000:1 multiphase, extreme-Wi rheology, hyperelastic FSI, and 3D MHD.
+            GPU-resident lattice multiphysics paired with the <strong>CoolLBM Desktop</strong> engineering workbench — scaling from <strong>37.8 GLUPS</strong> single-GPU aerodynamics to <strong>1.023 TLUPS</strong> on 64× GH200 across volumetric 2:1 nesting, matched D3Q19 thermal ABL, RK6 nested particles, full-envelope rotors, combustion, 1000:1 multiphase, extreme-Wi rheology, FSI, and 3D MHD.
           </p>
         </div>
 
         <!-- Silicon-Style Telemetry Cards -->
         <div class="silicon-strip" data-reveal>
           <div class="silicon-card">
-            <div class="s-val">37,800 MLUPS</div>
-            <div class="s-lbl">Single-GPU peak (NVIDIA GH200 96 GB, FP16C)</div>
-            <div class="s-sub">34,800 MLUPS sustained · 129M cells</div>
+            <div class="s-val">1.023 TLUPS</div>
+            <div class="s-lbl">64× GH200 multi-node · 37.8 GLUPS 1-GPU peak</div>
+            <div class="s-sub">2.15B–2.79B cells · 998.5 GLUPS FP16C</div>
           </div>
           <div class="silicon-card">
-            <div class="s-val">12,800 MLUPS</div>
-            <div class="s-lbl">3-level nested SurfaceIBM LES (1× GH200)</div>
-            <div class="s-sub">85.5M cells · 7.7 GiB VRAM · 1.88× RT</div>
+            <div class="s-val">16 min LES</div>
+            <div class="s-lbl">85.5M 3-level volumetric nested urban LES</div>
+            <div class="s-sub">12.8 GLUPS · &lt;3% TKE jump · &gt;10⁷× acoustic cure</div>
           </div>
           <div class="silicon-card">
-            <div class="s-val">2.25× Speed</div>
-            <div class="s-lbl">Compact FP16C vs FP32 + 32% VRAM savings</div>
-            <div class="s-sub">0.02% drag deviation vs FP32</div>
+            <div class="s-val">3.72B p-sub/s</div>
+            <div class="s-lbl">10M nested RK4–RK6 GPU particles (2× H100)</div>
+            <div class="s-sub">0/0/0 lost-dup-inv · bitwise RK6 parity</div>
           </div>
           <div class="silicon-card">
             <div class="s-val">0.10–0.69%</div>
             <div class="s-lbl">Drag &amp; LES pressure match vs NekRS SEM</div>
-            <div class="s-sub">Re = 50–3,000 sphere benchmarks</div>
+            <div class="s-sub">2.25× FP16C speedup · 32% VRAM savings</div>
           </div>
         </div>
 
@@ -186,9 +186,9 @@
               </div>
 
               <div class="gallery-slide"
-                   data-title="CoolLBM — 3D Rising Thermal Buoyancy Plume (D3Q19 + D3Q7)"
-                   data-caption="<strong>3D Thermal Buoyancy Plume:</strong> Coupled D3Q19 momentum and D3Q7 scalar Boussinesq LBM resolving 3D toroidal mushroom roll-up, cutaway core convection, and entrainment streamlines.">
-                <video class="gallery-video" src="assets/videos/coollbm-thermal-plume-3d.mp4?v=20261210a" poster="assets/images/coollbm-thermal-plume-3d.png?v=20261209a" autoplay loop muted playsinline preload="metadata" aria-label="CoolLBM 3D rising thermal buoyancy mushroom plume cutaway with molten thermal shells and entrainment streamlines"></video>
+                   data-title="CoolLBM — 3D Rotating Atmospheric Convective Boundary Layer (Matched D3Q19+D3Q19)"
+                   data-caption="<strong>Matched D3Q19+D3Q19 Rotating CBL:</strong> Coupled dual-D3Q19 thermal LBM resolving 3D polygonal convective updraft plumes beneath a sharp capping inversion — extending oblique thermal stability 21×–30× over D3Q7 without eroding entrainment.">
+                <video class="gallery-video" src="assets/videos/coollbm-abl-cbl-3d.mp4?v=20261229c" poster="assets/images/coollbm-abl-cbl-poster.webp?v=20261229c" autoplay loop muted playsinline preload="metadata" aria-label="CoolLBM 3D rotating atmospheric convective boundary layer rising thermal updraft plumes beneath a capping inversion"></video>
               </div>
 
               <div class="gallery-slide"
@@ -196,14 +196,28 @@
                    data-caption="<strong>3D Sphere Wake LES (Re = 3,000):</strong> SurfaceIBM + Smagorinsky–Lilly LES in compact FP16C capturing 3D separated shear-layer roll-up, vortex rings, and turbulent wake streamlines.">
                 <video class="gallery-video" src="assets/videos/coollbm-sphere-les-3d.mp4?v=20261210a" poster="assets/images/coollbm-sphere-les-3d.png?v=20261209a" autoplay loop muted playsinline preload="metadata" aria-label="CoolLBM 3D turbulent sphere wake LES with metallic sphere, glowing Q-criterion vortices, and wake streamlines"></video>
               </div>
+
+              <div class="gallery-slide"
+                   data-title="CoolLBM — 2:1 Nested-Grid GPU Lagrangian Particle Transport (RK4–RK6)"
+                   data-caption="<strong>Nested-Grid GPU Lagrangian Particles:</strong> High-order RK4–RK6 advection weaving seamlessly across the z = 24 m 2:1 grid interface with zero lost/duplicated particles (0/0/0), bitwise multi-GPU RK6 parity, and 3.72B particle-substeps/s on 2× H100.">
+                <video class="gallery-video" src="assets/videos/coollbm-nested-particles-3d.mp4?v=20261229c" poster="assets/images/coollbm-nested-particles-poster.webp?v=20261229c" autoplay loop muted playsinline preload="metadata" aria-label="CoolLBM 3D 2-to-1 nested-grid GPU Lagrangian aerosol particle cloud weaving through urban towers across the z=24m nesting interface"></video>
+              </div>
+
+              <div class="gallery-slide"
+                   data-title="CoolLBM — Volumetric 2:1 Population Coupling vs Macroscopic Bridge (AIJ Case E)"
+                   data-caption="<strong>Volumetric 2:1 Population Coupling:</strong> Direct AIJ Case E split comparison showing how exact Rohde population coupling eliminates macroscopic interface acoustic resonance (&gt;10⁷× reduction at 1.4–1.8 Hz) and lowers cross-interface TKE jump from 17–20% to under 3%.">
+                <video class="gallery-video" src="assets/videos/coollbm-nested-split-3d.mp4?v=20261229c" poster="assets/images/coollbm-nested-split-poster.webp?v=20261229c" autoplay loop muted playsinline preload="metadata" aria-label="CoolLBM split-screen 3D urban comparison contrasting spurious macroscopic 2-to-1 interface rolls against clean volumetric population coupling"></video>
+              </div>
             </div>
 
             <div class="gallery-caption-bar">
               <div class="gallery-caption-text"></div>
               <div class="gallery-tabs" role="tablist" aria-label="CoolLBM visual abstracts">
                 <button type="button" class="gallery-tab active" role="tab">Re=300 Hairpins</button>
-                <button type="button" class="gallery-tab" role="tab">3D Thermal Plume</button>
+                <button type="button" class="gallery-tab" role="tab">3D Rotating CBL</button>
                 <button type="button" class="gallery-tab" role="tab">Re=3000 3D LES</button>
+                <button type="button" class="gallery-tab" role="tab">Nested Particles</button>
+                <button type="button" class="gallery-tab" role="tab">Volumetric 2:1</button>
               </div>
             </div>
           </div>
@@ -211,27 +225,27 @@
           <!-- Hardware / Engine Architecture Teardown -->
           <div class="arch-stack">
             <div class="arch-item">
-              <h3>D3Q27 Central-Moment MRT &amp; FP16C <span class="arch-tag">GPU-Native</span></h3>
+              <h3>Linearized Cumulant-Separated CM-MRT <span class="arch-tag">GPU-Native</span></h3>
               <p>
-                Exact 6th-order separable equilibrium with algebraically reduced CM-MRT collision, in-place Esoteric-Pull streaming, and compact FP16C storage (~99 B/cell for D3Q27).
+                Exact 6th-order separable equilibrium with linearized cumulant-separated central-moment collision — suppressing wall short-wave oscillations and coarse-grid instability with zero extra VRAM in Esoteric-Pull FP16C (~71–83 B/cell).
               </p>
             </div>
             <div class="arch-item">
               <h3>Curved-Wall WMLES &amp; SurfaceIBM <span class="arch-tag">&gt;200× Voxel</span></h3>
               <p>
-                GPU-voxelized exact-STL SurfaceIBM paired with 2nd-order sub-cell Bouzidi curved-wall reflection and Reichardt smooth/rough wall models.
+                GPU-voxelized exact-STL SurfaceIBM paired with 2nd-order sub-cell Bouzidi curved-wall reflection and C<sup>∞</sup> Reichardt smooth/rough wall models.
               </p>
             </div>
             <div class="arch-item">
-              <h3>WALE &amp; Smagorinsky LES + Thermal <span class="arch-tag">D3Q27 / D3Q7</span></h3>
+              <h3>WALE &amp; Smagorinsky LES + Matched Thermal <span class="arch-tag">D3Q19 / D3Q27</span></h3>
               <p>
-                Nicoud–Ducros WALE SGS (proper near-wall y³ eddy-viscosity scaling), Smagorinsky–Lilly LES, and on-demand D3Q7 Boussinesq buoyancy with zero isothermal overhead.
+                Nicoud–Ducros WALE SGS (proper near-wall y³ scaling), Smagorinsky–Lilly LES, and matched D3Q19 / D3Q7 DDF thermal LBM — extending oblique stability 21×–30× for rotating CBL and Ekman SBL flows.
               </p>
             </div>
             <div class="arch-item">
-              <h3>2:1 Acoustic Box Nesting &amp; Multi-GPU <span class="arch-tag">Multi-Node</span></h3>
+              <h3>Volumetric 2:1 Nesting, RK6 &amp; Multi-Node <span class="arch-tag">1.023 TLUPS</span></h3>
               <p>
-                Conservative multi-level Cartesian Box Nesting with stress rescaling, 3D P2P and MPI multi-GPU scaling, and Euler–RK6 passive particle tracking.
+                Artifact-free Rohde 2:1 volumetric nesting (&gt;7-order resonance cure), Euler–RK6 nested Lagrangian particles (3.72B p-sub/s, 0/0/0 parity), and multi-node MPI scaling to 1.023 TLUPS on 64× GH200.
               </p>
             </div>
           </div>
@@ -242,9 +256,9 @@
           <div class="block-top" data-reveal>
             <div>
               <div class="chapter-kicker" style="color: #38bdf8; margin-bottom: 6px;">Rotating Machinery · Cylindrical Sliding-LRF</div>
-              <h2 class="block-title">Rotor Aerodynamics &amp; Helical Wake Resolution</h2>
+              <h2 class="block-title">Full-Envelope Rotor Aerodynamics — Hover, IGE &amp; Forward Flight</h2>
               <p class="ui-showcase-sub">
-                Dedicated body-fixed rotating-zone architecture for hovering rotors, eVTOL propulsion, and turbomachinery — exact-STL blades voxelized once with zero per-step re-voxelization.
+                Body-fixed rotating-zone architecture for hovering, ground-effect, and forward-flight eVTOL propulsion — exact-STL blades voxelized once with zero per-step re-voxelization across OGE, IGE (h/R = 0.50–2.00), and advance ratios up to μ = 0.20.
               </p>
             </div>
           </div>
@@ -264,6 +278,18 @@
                    data-caption="<strong>Mid-Span Vorticity Slice (y = 0, 10 Revolutions):</strong> Spanwise vorticity ω_y across the cylindrical Sliding-LRF interface (dashed box) showing clean tip-vortex passage without staircase artifacts.">
                 <video class="gallery-video" src="assets/videos/coollbm-rotor-vorticity-2d.mp4?v=20261210j" poster="assets/images/coollbm-rotor-vorticity-poster.webp?v=20261210j" autoplay loop muted playsinline preload="metadata" aria-label="Dark-obsidian 2D mid-span vorticity slice animation across the NS62 cylindrical Sliding-LRF interface over 10 revolutions"></video>
               </div>
+
+              <div class="gallery-slide"
+                   data-title="CoolLBM Sliding-LRF — Severe In-Ground-Effect Hover (h/R = 0.50, 1500 RPM)"
+                   data-caption="<strong>In-Ground-Effect Hover (h/R = 0.50):</strong> 3D Q-isosurface colored by vertical velocity u<sub>z</sub>/v<sub>h</sub> resolving downwash impingement, outward radial wall-jet vortex rings, and central fountain recirculation (T/T<sub>0</sub> = 1.169, FM = 0.858–0.924).">
+                <video class="gallery-video" src="assets/videos/coollbm-rotor-ige-3d.mp4?v=20261229c" poster="assets/images/coollbm-rotor-ige-poster.webp?v=20261229c" autoplay loop muted playsinline preload="metadata" aria-label="Dark-obsidian 3D in-ground-effect hover rotor wake at h/R=0.50 showing radial wall-jet rings and central fountain flow"></video>
+              </div>
+
+              <div class="gallery-slide"
+                   data-title="CoolLBM Sliding-LRF — Coupled Ground-Effect Forward Flight (h/R = 0.75, μ = 0.10)"
+                   data-caption="<strong>Coupled IGE + Forward Flight (h/R = 0.75, μ = 0.10):</strong> 3D Q-isosurface resolving upstream ground-vortex roll-up, skewed advancing/retreating wake impingement, and non-monotonic pitching-moment transition (T = 448.8 N, M<sub>y</sub> = +33.0 N·m).">
+                <video class="gallery-video" src="assets/videos/coollbm-rotor-ff-ige-3d.mp4?v=20261229c" poster="assets/images/coollbm-rotor-ff-ige-poster.webp?v=20261229c" autoplay loop muted playsinline preload="metadata" aria-label="Dark-obsidian 3D coupled ground-effect forward-flight rotor wake at h/R=0.75 and advance ratio 0.10 showing ground vortex roll-up"></video>
+              </div>
             </div>
 
             <div class="gallery-caption-bar">
@@ -271,6 +297,8 @@
               <div class="gallery-tabs" role="tablist" aria-label="CoolLBM rotating machinery animations">
                 <button type="button" class="gallery-tab active" role="tab">3D Helical Wake</button>
                 <button type="button" class="gallery-tab" role="tab">Mid-Span Vorticity</button>
+                <button type="button" class="gallery-tab" role="tab">IGE h/R=0.50</button>
+                <button type="button" class="gallery-tab" role="tab">Coupled IGE+FF</button>
               </div>
             </div>
           </div>
@@ -296,16 +324,17 @@
             </div>
           </div>
 
-          <!-- Native Interactive Rotor Validation Web Control (Synchronized SVG Curves + Data Table) -->
+          <!-- Native Interactive Rotor Validation Web Control (Synchronized SVG Curves + IGE/FF Envelope + Data Table) -->
           <div class="panel-dark rotor-val-panel" id="coollbm-rotor-validation" data-reveal>
             <div class="block-top" style="margin-bottom: 12px;">
               <div>
-                <div class="chapter-kicker" style="color: #38bdf8; margin-bottom: 4px;">NS62 Hover Validation · 1000–2200 RPM</div>
-                <h3 class="block-title">Six-Speed Hover Validation</h3>
+                <div class="chapter-kicker" style="color: #38bdf8; margin-bottom: 4px;">NS62 Full-Envelope Validation · 1000–2200 RPM, IGE &amp; Forward Flight</div>
+                <h3 class="block-title">Hover, Ground-Effect &amp; Forward-Flight Validation</h3>
               </div>
               <div class="seg-group" id="rotorValTabs" role="tablist" aria-label="NS62 rotor validation views">
                 <button type="button" class="seg-btn active" data-mode="curves" role="tab" aria-selected="true" style="--seg-accent:#38bdf8;--seg-accent-2:#818cf8;">Thrust &amp; Torque</button>
                 <button type="button" class="seg-btn" data-mode="diagnostics" role="tab" aria-selected="false" style="--seg-accent:#38bdf8;--seg-accent-2:#818cf8;">Deviation &amp; FM</button>
+                <button type="button" class="seg-btn" data-mode="ige_ff" role="tab" aria-selected="false" style="--seg-accent:#38bdf8;--seg-accent-2:#f59e0b;">IGE &amp; Forward Flight</button>
                 <button type="button" class="seg-btn" data-mode="table" role="tab" aria-selected="false" style="--seg-accent:#38bdf8;--seg-accent-2:#34d399;">Data Table</button>
               </div>
             </div>
@@ -490,6 +519,13 @@
             </div>
           </div>
 
+          <div class="desktop-kpi-ribbon" data-reveal>
+            <div class="desktop-kpi-pill"><strong>0.34–0.89%</strong> Async telemetry overhead (0.5 s GH200)</div>
+            <div class="desktop-kpi-pill"><strong>52–60 ms</strong> Live 3D field pull (1.1–3.1% loss)</div>
+            <div class="desktop-kpi-pill"><strong>258 ms</strong> Launch-to-ready · 0.35–0.52 ms GPU orbit</div>
+            <div class="desktop-kpi-pill"><strong>Up to 752×</strong> 3D Wake ROI compression · 0.00% cell parity</div>
+          </div>
+
           <div class="ui-showcase-stage" data-reveal>
             <div class="ui-stage-viewport" id="lbmUiViewport" role="button" tabindex="0" aria-label="Expand CoolLBM Desktop screenshot">
               <span class="zoom-hint">Expand ⤢</span>
@@ -528,6 +564,7 @@
             </div>
             <div class="seg-group" id="lbmBenchTabs">
               <button type="button" class="seg-btn active" data-mode="throughput" style="--seg-accent:#818cf8;--seg-accent-2:#fbbf24;">GH200 Throughput</button>
+              <button type="button" class="seg-btn" data-mode="multinode" style="--seg-accent:#f59e0b;--seg-accent-2:#38bdf8;">Multi-Node TeraLUPS</button>
               <button type="button" class="seg-btn" data-mode="steprate" style="--seg-accent:#818cf8;--seg-accent-2:#fbbf24;">Step Rate by Grid</button>
               <button type="button" class="seg-btn" data-mode="rotor" style="--seg-accent:#38bdf8;--seg-accent-2:#818cf8;">NS62 Rotor Scaling</button>
               <button type="button" class="seg-btn" data-mode="multiphysics" style="--seg-accent:#a78bfa;--seg-accent-2:#38bdf8;">Multiphysics GPU</button>
@@ -602,6 +639,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/main.js?v=20261229b"></script>
+  <script src="js/main.js?v=20261229c"></script>
 </body>
 </html>

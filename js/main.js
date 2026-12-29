@@ -1663,53 +1663,131 @@
     });
   }
 
-  // LatticeUrbanWind Peer Urban LES Benchmark (Moved from CoolLBM)
-  const LUW_PEER_LES = {
-    footnote:
-      'Building-resolving urban LES (AIJ Case E, 2.5 m, 1,000 s physical time) on 1× NVIDIA GH200 96 GB (OpenFOAM on 64 AMD EPYC cores). Displayed by relative speed (higher is faster).',
-    rows: [
-      {
-        label: 'LatticeUrbanWind (1× GH200)',
-        pct: 100,
-        valueText: '0.69 h',
-        inside: '14.3× STAR',
-        gradient: 'linear-gradient(90deg, #059669, #10b981, #0ea5e9)',
-        valColor: '#047857',
-      },
-      {
-        label: 'STAR-CCM+ LES (1× GH200)',
-        pct: 22,
-        valueText: '9.90 h',
-        muted: true,
-      },
-      {
-        label: 'FastEddy LES (1× GH200)',
-        pct: 14,
-        valueText: '18.13 h',
-        muted: true,
-      },
-      {
-        label: 'OpenFOAM LES (64 EPYC)',
-        pct: 6,
-        valueText: '266.7 h',
-        muted: true,
-      },
-      {
-        label: 'Neko SEM LES (1× GH200)',
-        pct: 4,
-        valueText: '372.3 h',
-        muted: true,
-      },
-    ],
+  // LatticeUrbanWind Peer Urban LES Benchmark (AIJ Case E 12-Solver Speed & Common-77 Accuracy)
+  const LUW_BENCH = {
+    speed: {
+      footnote:
+        'AIJ Case E (1,000 s physical time, 12-solver benchmark) on 1× NVIDIA GH200 96 GB (OpenFOAM on 64 AMD EPYC cores). CoolLBM 3-level volumetric nesting completes a full 1,800 s run in 16.0 min (0.15 h per 1,000 s; 0.35 h on 2× RTX 2080 Ti) — 67× faster than STAR-CCM+ LES and 254× faster than Neko SEM.',
+      rows: [
+        {
+          label: 'LUW / CoolLBM Vol-WM (85.5M · 1× GH200)',
+          pct: 100,
+          valueText: '0.15 h',
+          inside: '67× STAR · 16m/1800s',
+          gradient: 'linear-gradient(90deg, #059669, #10b981, #0ea5e9)',
+          valColor: '#047857',
+        },
+        {
+          label: 'LUW / CoolLBM Vol-WM (2× RTX 2080 Ti)',
+          pct: 74,
+          valueText: '0.35 h',
+          inside: '28× STAR',
+          gradient: 'linear-gradient(90deg, #0d9488, #14b8a6)',
+          valColor: '#0f766e',
+        },
+        {
+          label: 'Uniform 2.5 m LBM (37.5M · 1× GH200)',
+          pct: 52,
+          valueText: '0.70 h',
+          muted: true,
+        },
+        {
+          label: 'STAR-CCM+ WALE LES (1× GH200)',
+          pct: 22,
+          valueText: '9.90 h',
+          muted: true,
+        },
+        {
+          label: 'FastEddy Smag. LES (1× GH200)',
+          pct: 15,
+          valueText: '18.13 h',
+          muted: true,
+        },
+        {
+          label: 'OpenFOAM WALE LES (64 EPYC)',
+          pct: 11,
+          valueText: '23.60 h',
+          muted: true,
+        },
+        {
+          label: 'Neko p=7 SEM LES (1× GH200)',
+          pct: 7,
+          valueText: '37.60 h',
+          muted: true,
+        },
+      ],
+    },
+    accuracy: {
+      footnote:
+        'COST 732 Common-77 pedestrian-level (z = 2 m) vector wind-speed RMSE across the 12-configuration AIJ Case E benchmark (higher bar = lower error). Raising the primary 2:1 volumetric ceiling above mid-rise roofs (z_I = 20 m, 55.3M, 18.2 min on 1× GH200) ranks #1 overall (RMSE = 0.1914, AIJ-79 FAC2 = 71/79).',
+      rows: [
+        {
+          label: '#1 CoolLBM Vol-WM 2-Lvl zI=20 m (55.3M)',
+          pct: 100,
+          valueText: 'RMSE 0.1914',
+          inside: 'FAC2 71/79 · 18.2m',
+          gradient: 'linear-gradient(90deg, #059669, #10b981, #0ea5e9)',
+          valColor: '#047857',
+        },
+        {
+          label: '#2 CoolLBM Vol-WM 3-Lvl zI=10 m (85.5M)',
+          pct: 94,
+          valueText: 'RMSE 0.2005',
+          inside: 'r = 0.759 · 16.0m',
+          gradient: 'linear-gradient(90deg, #0d9488, #14b8a6)',
+          valColor: '#0f766e',
+        },
+        {
+          label: 'OpenFOAM v2506 WALE LES (64 EPYC)',
+          pct: 92,
+          valueText: 'RMSE 0.2028',
+          muted: true,
+        },
+        {
+          label: 'STAR-CCM+ 2606 RANS (Real. k-ε)',
+          pct: 84,
+          valueText: 'RMSE 0.2114',
+          muted: true,
+        },
+        {
+          label: 'STAR-CCM+ 2606 WALE LES (1× GH200)',
+          pct: 72,
+          valueText: 'RMSE 0.2257',
+          muted: true,
+        },
+        {
+          label: 'FastEddy Smag. LES (1× GH200)',
+          pct: 52,
+          valueText: 'RMSE 0.2524',
+          muted: true,
+        },
+        {
+          label: 'Neko p=7 SEM WALE LES (1× GH200)',
+          pct: 34,
+          valueText: 'RMSE 0.2767',
+          muted: true,
+        },
+      ],
+    },
   };
 
-  renderBarChart(
-    document.getElementById('luwBenchChart'),
-    LUW_PEER_LES.rows,
-    document.getElementById('luwBenchFootnote'),
-    LUW_PEER_LES.footnote,
-    true
-  );
+  if (document.querySelector('#luwBenchTabs .seg-btn')) {
+    wireBenchChart(
+      '#luwBenchTabs .seg-btn',
+      document.getElementById('luwBenchChart'),
+      document.getElementById('luwBenchFootnote'),
+      LUW_BENCH,
+      'speed'
+    );
+  } else {
+    renderBarChart(
+      document.getElementById('luwBenchChart'),
+      LUW_BENCH.speed.rows,
+      document.getElementById('luwBenchFootnote'),
+      LUW_BENCH.speed.footnote,
+      true
+    );
+  }
 
   /* ------------------------------------------------------------------------
      11. CoolLBM Benchmarks (GH200 96 GB Throughput, Grid Step/s & Accuracy)
@@ -1761,6 +1839,63 @@
           inside: '1.88× RT',
           gradient: 'linear-gradient(90deg, #d97706, #fbbf24)',
           valColor: '#fcd34d',
+        },
+      ],
+    },
+    multinode: {
+      footnote:
+        'Measured multi-node MPI scaling up to 64× NVIDIA GH200 96 GB GPUs (16 InfiniBand nodes) reaching 1.023 TLUPS (1,023.14 GLUPS, 78.8 TB/s effective bandwidth) on 2.15B cells and 998.54 GLUPS FP16C on 2.79B cells (1408³), vs published 64-GPU OpenLB (H100) and waLBerla (A100) scaling.',
+      rows: [
+        {
+          label: '64× GH200 (2.15B · FP16S)',
+          pct: 100,
+          valueText: '1,023.1 GLUPS',
+          inside: '1.023 TLUPS',
+          gradient: 'linear-gradient(90deg, #d97706, #f59e0b, #fde047)',
+          valColor: '#fde047',
+        },
+        {
+          label: '64× GH200 (2.79B · FP16C)',
+          pct: 98,
+          valueText: '998.5 GLUPS',
+          inside: '59.2% eff.',
+          gradient: 'linear-gradient(90deg, #4f46e5, #6366f1, #38bdf8)',
+          valColor: '#c7d2fe',
+        },
+        {
+          label: '32× GH200 (2.15B · FP16S)',
+          pct: 58,
+          valueText: '592.7 GLUPS',
+          inside: '8 Nodes MPI',
+          gradient: 'linear-gradient(90deg, #0284c7, #38bdf8)',
+          valColor: '#7dd3fc',
+        },
+        {
+          label: '64× GH200 (2.15B · FP32)',
+          pct: 44,
+          valueText: '445.1 GLUPS',
+          inside: '68.1 TB/s',
+          gradient: 'linear-gradient(90deg, #059669, #34d399)',
+          valColor: '#6ee7b7',
+        },
+        {
+          label: 'OpenLB 64× H100 (3.04B)',
+          pct: 34,
+          valueText: '347.0 GLUPS',
+          muted: true,
+        },
+        {
+          label: 'waLBerla 64× A100 (1.07B)',
+          pct: 18,
+          valueText: '181.3 GLUPS',
+          muted: true,
+        },
+        {
+          label: '4× GH200 NVLink (91% eff.)',
+          pct: 11,
+          valueText: '108.9 GLUPS',
+          gradient: 'linear-gradient(90deg, #6366f1, #a5b4fc)',
+          valColor: '#c7d2fe',
         },
       ],
     },
@@ -2210,7 +2345,7 @@
 
     function renderLegend() {
       if (!rotorValLegend) return;
-      rotorValLegend.hidden = activeRotorMode === 'table';
+      rotorValLegend.hidden = activeRotorMode === 'table' || activeRotorMode === 'ige_ff';
       rotorValLegend.textContent = '';
 
       ROTOR_SERIES.forEach((s) => {
@@ -2684,10 +2819,131 @@
       return wrap;
     }
 
+    function buildIgeFfView() {
+      const grid = document.createElement('div');
+      grid.className = 'rotor-plot-grid';
+
+      const IGE_PTS = [
+        { hR: 0.50, om: 1.169, pwr: 1.140, fine: 1.159, cb23: 1.211, cb1: 1.333, fm: 0.858, T: 449.6 },
+        { hR: 0.75, om: 1.055, pwr: 1.080, cb23: 1.082, cb1: 1.125, fm: 0.790, T: 406.0 },
+        { hR: 1.00, om: 1.075, pwr: 1.053, cb23: 1.044, cb1: 1.067, fm: 0.761, T: 413.6 },
+        { hR: 1.50, om: 1.016, pwr: 1.022, cb23: 1.019, cb1: 1.029, fm: 0.728, T: 391.0 },
+        { hR: 2.00, om: 1.003, pwr: 1.013, cb23: 1.011, cb1: 1.016, fm: 0.718, T: 386.0 },
+      ];
+      const FF_PTS = [
+        { mu: 0.00, ogeT: 384.74, mx: 0.00, my: 0.00 },
+        { mu: 0.05, ogeT: 405.28, cplT: 402.75, mx: 13.96, my: 25.08, cplMy: 7.66 },
+        { mu: 0.10, ogeT: 443.28, cplT: 448.79, mx: 35.66, my: 36.45, cplMy: 32.95 },
+        { mu: 0.15, ogeT: 482.43, mx: 52.13, my: 35.11 },
+        { mu: 0.20, ogeT: 525.96, mx: 69.84, my: 33.06 },
+      ];
+
+      // Plot A: IGE Hover Thrust Ratio vs h/R
+      const makeCard = (title, metric, legendItems, svgMarkup) => {
+        const card = document.createElement('div');
+        card.className = 'rotor-plot-card';
+        card.innerHTML = `
+          <div class="rotor-plot-head">
+            <h4 class="rotor-plot-title">${title}</h4>
+            <span class="rotor-plot-metric">${metric}</span>
+          </div>
+          <div class="mp-val-legend" style="margin-bottom:6px;">${legendItems.map((it) =>
+            `<span class="mp-val-legend-item"><span class="mp-val-swatch ${it.dash ? 'dashed' : ''}" style="${it.dash ? '' : `background:${it.c};`}color:${it.c};"></span>${it.n}</span>`
+          ).join('')}</div>
+          <div class="rotor-svg-wrap">${svgMarkup}</div>`;
+        return card;
+      };
+
+      const W = 540, H = 296, pL = 56, pR = 20, pT = 16, pB = 42, pw = W - pL - pR, ph = H - pT - pB;
+      // SVG 1: IGE
+      const sx1 = (v) => pL + ((v - 0.40) / 1.70) * pw;
+      const sy1 = (v) => pT + (1 - (v - 0.98) / 0.38) * ph;
+      const yT1 = [1.00, 1.08, 1.16, 1.24, 1.32];
+      const xT1 = [0.50, 0.75, 1.00, 1.50, 2.00];
+      const pathOf = (arr, fx, fy) => arr.map((d, i) => `${i ? 'L' : 'M'} ${fx(d).toFixed(1)},${fy(d).toFixed(1)}`).join(' ');
+
+      const svg1 = `<svg class="rotor-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="IGE Hover Thrust Ratio vs height-to-radius ratio">
+        ${yT1.map((y) => `<line x1="${pL}" y1="${sy1(y).toFixed(1)}" x2="${W - pR}" y2="${sy1(y).toFixed(1)}" stroke="${y === 1 ? 'rgba(148,163,184,0.36)' : 'rgba(148,163,184,0.13)'}" stroke-width="1"/><text x="${pL - 9}" y="${(sy1(y) + 3.5).toFixed(1)}" text-anchor="end" class="rotor-tick">${y.toFixed(2)}</text>`).join('')}
+        ${xT1.map((x) => `<line x1="${sx1(x).toFixed(1)}" y1="${pT + ph}" x2="${sx1(x).toFixed(1)}" y2="${pT + ph + 4}" stroke="rgba(148,163,184,0.3)"/><text x="${sx1(x).toFixed(1)}" y="${pT + ph + 17}" text-anchor="middle" class="rotor-tick">${x.toFixed(2)}</text>`).join('')}
+        <line x1="${pL}" y1="${pT + ph}" x2="${W - pR}" y2="${pT + ph}" stroke="rgba(148,163,184,0.28)"/>
+        <path d="${pathOf(IGE_PTS, (d) => sx1(d.hR), (d) => sy1(d.cb1))}" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5 4"/>
+        <path d="${pathOf(IGE_PTS, (d) => sx1(d.hR), (d) => sy1(d.cb23))}" fill="none" stroke="#f59e0b" stroke-width="2.1" stroke-dasharray="6 3"/>
+        <path d="${pathOf(IGE_PTS, (d) => sx1(d.hR), (d) => sy1(d.pwr))}" fill="none" stroke="#34d399" stroke-width="2.4"/>
+        <path d="${pathOf(IGE_PTS, (d) => sx1(d.hR), (d) => sy1(d.om))}" fill="none" stroke="#38bdf8" stroke-width="2.6"/>
+        ${IGE_PTS.map((d) => `<circle cx="${sx1(d.hR).toFixed(1)}" cy="${sy1(d.om).toFixed(1)}" r="4.5" fill="#38bdf8" stroke="${SURFACE}" stroke-width="1.8"/><circle cx="${sx1(d.hR).toFixed(1)}" cy="${sy1(d.pwr).toFixed(1)}" r="4.1" fill="#34d399" stroke="${SURFACE}" stroke-width="1.6"/>`).join('')}
+        <polygon points="${sx1(0.50).toFixed(1)},${(sy1(1.159) - 6).toFixed(1)} ${(sx1(0.50) + 6).toFixed(1)},${sy1(1.159).toFixed(1)} ${sx1(0.50).toFixed(1)},${(sy1(1.159) + 6).toFixed(1)} ${(sx1(0.50) - 6).toFixed(1)},${sy1(1.159).toFixed(1)}" fill="#fde047" stroke="${SURFACE}" stroke-width="1.6"/>
+        <text x="${(sx1(0.50) + 10).toFixed(1)}" y="${(sy1(1.169) - 10).toFixed(1)}" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">1.169 (FM 0.86 / 0.92)</text>
+        <text x="${pL + pw / 2}" y="${H - 6}" text-anchor="middle" class="rotor-axis-title">Normalized Ground Height h / R</text>
+      </svg>`;
+
+      // SVG 2: Forward Flight Thrust & Moments vs Advance Ratio mu
+      const sx2 = (v) => pL + ((v + 0.01) / 0.22) * pw;
+      const sy2T = (v) => pT + (1 - (v - 360) / 190) * ph; // 360..550 N
+      const sy2M = (v) => pT + (1 - (v - 0) / 80) * ph;    // 0..80 Nm (right axis)
+      const yT2 = [380, 420, 460, 500, 540];
+      const xT2 = [0.00, 0.05, 0.10, 0.15, 0.20];
+      const cplPts = FF_PTS.filter((d) => d.cplT !== undefined);
+
+      const svg2 = `<svg class="rotor-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Forward Flight Thrust and Hub Moments vs Advance Ratio">
+        ${yT2.map((y) => `<line x1="${pL}" y1="${sy2T(y).toFixed(1)}" x2="${W - 44}" y2="${sy2T(y).toFixed(1)}" stroke="rgba(148,163,184,0.13)" stroke-width="1"/><text x="${pL - 9}" y="${(sy2T(y) + 3.5).toFixed(1)}" text-anchor="end" class="rotor-tick">${y}</text>`).join('')}
+        ${[0, 20, 40, 60, 80].map((m) => `<text x="${W - 38}" y="${(sy2M(m) + 3.5).toFixed(1)}" text-anchor="start" fill="#f59e0b" font-family="JetBrains Mono, monospace" font-size="10">${m}</text>`).join('')}
+        ${xT2.map((x) => `<line x1="${sx2(x).toFixed(1)}" y1="${pT + ph}" x2="${sx2(x).toFixed(1)}" y2="${pT + ph + 4}" stroke="rgba(148,163,184,0.3)"/><text x="${sx2(x).toFixed(1)}" y="${pT + ph + 17}" text-anchor="middle" class="rotor-tick">${x.toFixed(2)}</text>`).join('')}
+        <line x1="${pL}" y1="${pT + ph}" x2="${W - 44}" y2="${pT + ph}" stroke="rgba(148,163,184,0.28)"/>
+        <path d="${pathOf(FF_PTS, (d) => sx2(d.mu), (d) => sy2T(d.ogeT))}" fill="none" stroke="#38bdf8" stroke-width="2.6"/>
+        <path d="${pathOf(FF_PTS, (d) => sx2(d.mu), (d) => sy2M(d.mx))}" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-dasharray="6 3"/>
+        <path d="${pathOf(FF_PTS, (d) => sx2(d.mu), (d) => sy2M(d.my))}" fill="none" stroke="#ec4899" stroke-width="2.2"/>
+        ${FF_PTS.map((d) => `<circle cx="${sx2(d.mu).toFixed(1)}" cy="${sy2T(d.ogeT).toFixed(1)}" r="4.5" fill="#38bdf8" stroke="${SURFACE}" stroke-width="1.8"/><rect x="${(sx2(d.mu) - 3.5).toFixed(1)}" y="${(sy2M(d.mx) - 3.5).toFixed(1)}" width="7" height="7" rx="1" fill="#f59e0b" stroke="${SURFACE}" stroke-width="1.4"/><circle cx="${sx2(d.mu).toFixed(1)}" cy="${sy2M(d.my).toFixed(1)}" r="3.8" fill="#ec4899" stroke="${SURFACE}" stroke-width="1.5"/>`).join('')}
+        ${cplPts.map((d) => `<polygon points="${sx2(d.mu).toFixed(1)},${(sy2T(d.cplT) - 6).toFixed(1)} ${(sx2(d.mu) + 6).toFixed(1)},${sy2T(d.cplT).toFixed(1)} ${sx2(d.mu).toFixed(1)},${(sy2T(d.cplT) + 6).toFixed(1)} ${(sx2(d.mu) - 6).toFixed(1)},${sy2T(d.cplT).toFixed(1)}" fill="#34d399" stroke="${SURFACE}" stroke-width="1.5"/><circle cx="${sx2(d.mu).toFixed(1)}" cy="${sy2M(d.cplMy).toFixed(1)}" r="4.8" fill="none" stroke="#34d399" stroke-width="2"/>`).join('')}
+        <text x="${(sx2(0.05) + 8).toFixed(1)}" y="${(sy2M(7.66) - 6).toFixed(1)}" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="9.8">Cpl M_y=+7.7 N·m</text>
+        <text x="${(sx2(0.20) - 94).toFixed(1)}" y="${(sy2T(525.96) - 8).toFixed(1)}" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="10.2" font-weight="700">526.0 N (+36.7%)</text>
+        <text x="${pL + pw / 2}" y="${H - 6}" text-anchor="middle" class="rotor-axis-title">Forward-Flight Advance Ratio μ  (Left: T [N] · Right: |M_x|, M_y [N·m])</text>
+      </svg>`;
+
+      grid.appendChild(
+        makeCard(
+          'IGE Hover Thrust Ratio T / T₀',
+          'h/R=0.50: +16.9% · FM 0.86–0.92',
+          [
+            { n: 'CoolLBM (Const Ω)', c: '#38bdf8' },
+            { n: 'CoolLBM (Const P)', c: '#34d399' },
+            { n: '2 mm Fine', c: '#fde047' },
+            { n: 'Cheeseman–Bennett (−2/3)', c: '#f59e0b', dash: true },
+            { n: 'CB (−1)', c: '#94a3b8', dash: true },
+          ],
+          svg1
+        )
+      );
+      grid.appendChild(
+        makeCard(
+          'Forward Flight & Coupled IGE',
+          'μ=0.20: 526 N (+36.7%)',
+          [
+            { n: 'OGE Thrust T (N)', c: '#38bdf8' },
+            { n: 'Cpl IGE+FF (h/R=0.75)', c: '#34d399' },
+            { n: 'Roll |M_x| (N·m)', c: '#f59e0b', dash: true },
+            { n: 'Pitch M_y (N·m)', c: '#ec4899' },
+          ],
+          svg2
+        )
+      );
+      return grid;
+    }
+
     function renderRotorStage(animate = true) {
       rotorValStage.textContent = '';
       activePlots = [];
       activeHoverIdx = null;
+
+      if (activeRotorMode === 'ige_ff') {
+        const igeGrid = buildIgeFfView();
+        if (!animate) igeGrid.style.animation = 'none';
+        rotorValStage.appendChild(igeGrid);
+        if (rotorValFootnote) {
+          rotorValFootnote.textContent =
+            '19-case NS62 full-envelope campaign (1500 RPM, H100 + GH200): IGE constant-power thrust augmentation tracks Cheeseman–Bennett closely while resolving fountain recirculation at h/R = 0.50 (2 mm fine: FM = 0.924); in coupled IGE+FF (h/R = 0.75), horseshoe-vortex impingement suppresses nose-up pitch M_y to +7.66 N·m at μ = 0.05 before recovering to +32.95 N·m at μ = 0.10.';
+        }
+        return;
+      }
 
       if (activeRotorMode === 'table') {
         const tableWrap = buildTableView();
@@ -4237,6 +4493,118 @@
           { name: '256×256×512 · Re_D=11.2k (33.5M)', color: '#94a3b8', width: 1.9, dashed: true, pts: [[0,300],[1,300],[2,301.9],[3,321.2],[4,393.4],[5,476.4],[6,519.8],[7,578.6],[8,617.4],[9,734.2],[10,822.6],[11,985.5],[12,1356.0],[12.5,1476.7]] },
         ],
       },
+      thermal_abl: {
+        label: 'Thermal D3Q19 vs D3Q7',
+        dual: true,
+        footnote: 'Matched D3Q19+D3Q19 DDF thermal LBM lowers critical diffusivity α_crit by 21× (30.5× stratified) in coupled Von Neumann analysis and captures true negative entrainment (A_R = 0.148, z_i = 1,155 m) in 54.5M 10 m rotating CBL LES, where D3Q7 spuriously reverses flux to +0.626.',
+        panels: [
+          {
+            title: 'Coupled Von Neumann Growth Rate vs Thermal Diffusivity α',
+            xLabel: 'Thermal Diffusivity α (lu)',
+            yLabel: 'Max Growth Rate g',
+            xMin: -4.05, xMax: -1.45, yMin: -0.95, yMax: 1.85,
+            xTicks: [-4, -3, -2], xFmt: fmtPow10,
+            yTicks: [-0.8, 0, 0.8, 1.6],
+            zeroY: 0,
+            series: [
+              { name: 'Matched D3Q19 (T̄=1)', color: '#38bdf8', width: 2.8, pts: [[-4.0,0.255],[-3.901,0.108],[-3.802,-0.005],[-3.703,-0.006],[-3.505,-0.010],[-3.207,-0.019],[-2.910,-0.039],[-2.613,-0.077],[-2.316,-0.152],[-2.018,-0.301],[-1.721,-0.597],[-1.523,-0.941]] },
+              { name: 'D3Q7 (T̄=0.4)', color: '#f59e0b', width: 2.2, dashed: true, pts: [[-4.0,0.909],[-3.802,0.842],[-3.604,0.736],[-3.406,0.579],[-3.207,0.393],[-3.009,0.190],[-2.811,0.021],[-2.712,-0.046],[-2.514,-0.096],[-2.216,-0.191],[-1.820,-0.475],[-1.523,-0.941]] },
+              { name: 'D3Q7 (T̄=1.0)', color: '#f43f5e', width: 2.3, dashed: true, pts: [[-4.0,1.730],[-3.802,1.640],[-3.604,1.497],[-3.406,1.299],[-3.207,1.040],[-3.009,0.682],[-2.811,0.314],[-2.613,0.036],[-2.514,-0.071],[-2.216,-0.191],[-1.820,-0.475],[-1.523,-0.941]] },
+            ],
+          },
+          {
+            title: '54.5M 10 m Rotating CBL Buoyancy Flux ⟨w′θ′⟩ / Q*',
+            xLabel: 'Normalized Height z / z_i',
+            yLabel: 'Normalized Flux ⟨w′θ′⟩ / Q*',
+            xMin: 0.0, xMax: 1.35, yMin: -0.25, yMax: 1.0,
+            xTicks: [0, 0.3, 0.6, 0.9, 1.2],
+            yTicks: [-0.2, 0.0, 0.3, 0.6, 0.9],
+            zeroY: 0,
+            series: [
+              { name: 'Matched D3Q19 (A_R = +0.148)', color: '#38bdf8', width: 2.8, pts: [[0.048,0.897],[0.134,0.833],[0.221,0.698],[0.299,0.605],[0.385,0.496],[0.463,0.387],[0.550,0.268],[0.636,0.153],[0.714,0.038],[0.801,-0.070],[0.887,-0.139],[0.965,-0.099],[1.052,-0.005],[1.130,-0.005],[1.216,-0.001],[1.303,-0.001]] },
+              { name: 'Mismatched D3Q7 (Eroded Inv.)', color: '#f43f5e', width: 2.3, dashed: true, pts: [[0.052,0.929],[0.133,0.855],[0.213,0.788],[0.301,0.695],[0.382,0.612],[0.470,0.524],[0.550,0.439],[0.631,0.364],[0.719,0.279],[0.799,0.220],[0.880,0.173],[0.968,0.226],[1.048,0.358],[1.137,0.482],[1.217,0.565],[1.297,0.626]] },
+            ],
+          },
+        ],
+      },
+      particles_rk6: {
+        label: 'Nested Particles RK6',
+        dual: true,
+        footnote: 'H100 10⁶-particle helical vortex convergence confirms exact formal order through 7-stage RK6 (p = 5.995, fastest time-to-accuracy 0.847 ms vs 1.368 ms RK4), bitwise 1- vs 2-GPU nested parity (0/0/0 lost/dup/inv), 3.72B p-sub/s on 2× H100, and continuous urban aerosol settling from PM2.5 to 200 μm.',
+        panels: [
+          {
+            title: 'Helical Vortex Temporal Convergence (N_p = 10⁶, H100)',
+            xLabel: 'Substeps per Quarter-Turn N',
+            yLabel: 'Position L₂ Error (lu)',
+            xMin: 0.55, xMax: 1.55, yMin: -7.2, yMax: 0.8,
+            xTicks: [0.602, 0.903, 1.204, 1.505],
+            xFmt: (v) => String(Math.round(Math.pow(10, v))),
+            yTicks: [0, -2, -4, -6], yFmt: fmtPow10,
+            series: [
+              { name: 'RK6 (p = 6.00 · 0.85 ms)', color: '#38bdf8', width: 2.9, pts: [[0.602,-4.518],[0.903,-6.322],[1.079,-7.02]] },
+              { name: 'RK4 (p = 4.00 · 1.37 ms)', color: '#34d399', width: 2.4, pts: [[0.602,-2.605],[0.903,-3.809],[1.204,-5.013],[1.505,-6.216]] },
+              { name: 'Heun-RK2 (p = 2.00)', color: '#f59e0b', width: 2.1, dashed: true, pts: [[0.602,-0.490],[0.903,-1.092],[1.204,-1.694],[1.505,-2.296]] },
+              { name: 'Euler (p = 1.02)', color: '#94a3b8', width: 1.9, dashed: true, pts: [[0.602,0.438],[0.903,0.133],[1.204,-0.172],[1.505,-0.478]] },
+            ],
+          },
+          {
+            title: '3D Nested Urban Aerosol Fate vs Diameter (No-Slip CCD)',
+            xLabel: 'Aerosol Diameter d_p (μm)',
+            yLabel: 'Particle Fate Fraction (%)',
+            xMin: 0, xMax: 4, yMin: 0, yMax: 100,
+            xTicks: [0, 1, 2, 3, 4],
+            xFmt: (v) => ['2.5', '25', '60', '120', '200'][v] || '',
+            yTicks: [0, 25, 50, 75, 100],
+            yFmt: (v) => `${v}%`,
+            series: [
+              { name: 'Airborne / Exit (%)', color: '#38bdf8', width: 2.8, pts: [[0,91.78],[1,90.83],[2,79.83],[3,46.77],[4,18.86]] },
+              { name: 'Ground Settling (%)', color: '#fbbf24', width: 2.6, pts: [[0,0.74],[1,1.29],[2,8.97],[3,31.53],[4,50.34]] },
+              { name: 'Building Facade (%)', color: '#f43f5e', width: 2.2, pts: [[0,7.10],[1,7.19],[2,7.29],[3,10.02],[4,15.45]] },
+              { name: 'Rooftop Deposition (%)', color: '#34d399', width: 2.0, dashed: true, pts: [[0,0.38],[1,0.70],[2,3.91],[3,11.69],[4,15.35]] },
+            ],
+          },
+        ],
+      },
+      nested_vol: {
+        label: 'Volumetric 2:1 Interface',
+        dual: true,
+        footnote: 'Exact volumetric Rohde population coupling eliminates the macroscopic 1.4–1.8 Hz cavity-resonance spike by >7 orders of magnitude (2.04×10⁻³ → 8.68×10⁻¹¹), collapses cross-interface TKE jump from 17–20% to <3%, and places CoolLBM #1 overall on AIJ Case E Common-77 accuracy (RMSE = 0.1914 at z_I = 20 m in 18.2 min on 1× GH200).',
+        panels: [
+          {
+            title: '2:1 Interface Acoustic Power P_ρ vs Variance Drift ΔVar(v)',
+            xLabel: 'Collocated 1.4–1.8 Hz Density Power P_ρ',
+            yLabel: 'Cross-Interface ΔVar(v) (m²/s²)',
+            xMin: -11.2, xMax: -2.2, yMin: -1.2, yMax: 9.8,
+            xTicks: [-11, -9, -7, -5, -3], xFmt: fmtPow10,
+            yTicks: [0, 3, 6, 9],
+            zeroY: 0,
+            scatterOnly: true,
+            series: [
+              { name: 'Vol-Rohde (Case E: 8.7×10⁻¹¹)', color: '#38bdf8', width: 2.8, pts: [[-10.06,-0.26]] },
+              { name: 'Uniform 2.5 m Reference', color: '#34d399', width: 2.4, pts: [[-10.55,-0.17]] },
+              { name: '5-Comp Stress Patch', color: '#fbbf24', width: 2.2, pts: [[-8.18,2.71]] },
+              { name: '6-Comp Stress Recon.', color: '#a78bfa', width: 2.2, pts: [[-5.34,9.03]] },
+              { name: 'Macro 2:1 Bridge (Case E)', color: '#f43f5e', width: 2.6, pts: [[-2.69,5.38]] },
+            ],
+          },
+          {
+            title: 'AIJ Case E 12-Solver Pareto: Speed vs Common-77 RMSE',
+            xLabel: 'Wall-Clock Hours per 1,000 s Physical Time',
+            yLabel: 'Common-77 Vector RMSE (Lower = Better)',
+            xMin: -1.0, xMax: 1.75, yMin: 0.18, yMax: 0.325,
+            xTicks: [-1, 0, 1], xFmt: (v) => `${Math.pow(10, v)} h`,
+            yTicks: [0.19, 0.22, 0.25, 0.28, 0.31],
+            scatterOnly: true,
+            series: [
+              { name: '#1 CoolLBM Vol 2L zI=20m (0.1914)', color: '#34d399', width: 2.8, pts: [[-0.77,0.1914]] },
+              { name: '#2 CoolLBM Vol 3L 85.5M (0.15 h)', color: '#38bdf8', width: 2.8, pts: [[-0.83,0.2005]] },
+              { name: 'OpenFOAM WALE LES (23.6 h)', color: '#fbbf24', width: 2.2, pts: [[1.373,0.2028]] },
+              { name: 'STAR-CCM+ WALE LES (9.9 h)', color: '#fb923c', width: 2.2, pts: [[0.996,0.2257]] },
+              { name: 'FastEddy / Neko / Unif. LBM', color: '#94a3b8', width: 2.0, pts: [[1.258,0.2524],[1.575,0.2767],[-0.155,0.3128]] },
+            ],
+          },
+        ],
+      },
     };
 
     let activeMpDataMode = 'envelope';
@@ -4254,6 +4622,53 @@
       }
     }
 
+    function renderSingleCurvePanel(panel, compact = false) {
+      const legendHtml = `<div class="mp-val-legend">${panel.series.map((s) =>
+        `<span class="mp-val-legend-item"><span class="mp-val-swatch ${s.dashed ? 'dashed' : ''}" style="${s.dashed ? '' : `background:${s.color};`}color:${s.color};"></span>${s.name}</span>`
+      ).join('')}</div>`;
+
+      const vw = compact ? 520 : 880;
+      const vh = compact ? 305 : 320;
+      const pad = compact ? { l: 64, r: 18, t: 30, b: 44 } : { l: 84, r: 24, t: 32, b: 48 };
+      const pw = vw - pad.l - pad.r, ph = vh - pad.t - pad.b;
+      const sx = (x) => pad.l + ((x - panel.xMin) / (panel.xMax - panel.xMin)) * pw;
+      const sy = (y) => pad.t + ph - ((y - panel.yMin) / (panel.yMax - panel.yMin)) * ph;
+
+      const gridLines = [
+        ...panel.yTicks.map((yt) => {
+          const y = sy(yt).toFixed(1);
+          const lbl = panel.yFmt ? panel.yFmt(yt) : `${yt}`;
+          const isZero = panel.zeroY !== undefined && yt === panel.zeroY;
+          return `<line x1="${pad.l}" y1="${y}" x2="${vw - pad.r}" y2="${y}" stroke="${isZero ? 'rgba(148,163,184,0.38)' : 'rgba(148,163,184,0.14)'}" stroke-width="1"/><text x="${pad.l - 9}" y="${Number(y) + 4}" text-anchor="end" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="${compact ? 10 : 11}">${lbl}</text>`;
+        }),
+        ...panel.xTicks.map((xt) => {
+          const x = sx(xt).toFixed(1);
+          const lbl = panel.xFmt ? panel.xFmt(xt) : `${xt}`;
+          return `<line x1="${x}" y1="${pad.t}" x2="${x}" y2="${vh - pad.b}" stroke="rgba(148,163,184,0.1)" stroke-width="1"/><text x="${x}" y="${vh - pad.b + 17}" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="${compact ? 10 : 11}">${lbl}</text>`;
+        }),
+      ].join('');
+
+      const paths = panel.series.map((s) => {
+        const line = (!panel.scatterOnly && s.pts.length > 1)
+          ? `<path d="${s.pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${sx(p[0]).toFixed(1)},${sy(p[1]).toFixed(1)}`).join(' ')}" fill="none" stroke="${s.color}" stroke-width="${s.width}" ${s.dashed ? 'stroke-dasharray="7 5"' : ''} stroke-linecap="round" stroke-linejoin="round"/>`
+          : '';
+        const rad = panel.scatterOnly ? '5.4' : '3.4';
+        const circles = s.pts.map((p) => `<circle cx="${sx(p[0]).toFixed(1)}" cy="${sy(p[1]).toFixed(1)}" r="${rad}" fill="${s.color}" stroke="#0b1224" stroke-width="1.4"/>`).join('');
+        return `${line}${circles}`;
+      }).join('');
+
+      return `<div class="mp-val-svg-wrap">${legendHtml}
+        <svg viewBox="0 0 ${vw} ${vh}" role="img" aria-label="${panel.title}">
+          <text x="${pad.l}" y="18" fill="#f1f5f9" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="${compact ? 12.2 : 13.5}">${panel.title}</text>
+          ${gridLines}
+          <rect x="${pad.l}" y="${pad.t}" width="${pw}" height="${ph}" fill="none" stroke="rgba(148,163,184,0.28)" stroke-width="1"/>
+          ${paths}
+          <text x="${pad.l + pw / 2}" y="${vh - 7}" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="${compact ? 11 : 12}" font-weight="600">${panel.xLabel}</text>
+          <text x="15" y="${pad.t + ph / 2}" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="${compact ? 11 : 12}" font-weight="600" transform="rotate(-90 15 ${pad.t + ph / 2})">${panel.yLabel}</text>
+        </svg>
+      </div>`;
+    }
+
     function renderMpCurves(key) {
       activeMpCurveKey = key;
       const cfg = MP_CURVES[key] || MP_CURVES.fsi;
@@ -4261,46 +4676,11 @@
         `<button type="button" class="mp-subtab-btn ${k === key ? 'active' : ''}" data-ckey="${k}">${v.label}</button>`
       ).join('')}</div>`;
 
-      const legendHtml = `<div class="mp-val-legend">${cfg.series.map((s) =>
-        `<span class="mp-val-legend-item"><span class="mp-val-swatch ${s.dashed ? 'dashed' : ''}" style="background:${s.dashed ? 'transparent' : s.color};color:${s.color};"></span>${s.name}</span>`
-      ).join('')}</div>`;
+      const bodyHtml = cfg.dual
+        ? `<div class="mp-dual-svg-grid">${cfg.panels.map((p) => renderSingleCurvePanel(p, true)).join('')}</div>`
+        : renderSingleCurvePanel(cfg, false);
 
-      const vw = 880, vh = 320;
-      const pad = { l: 84, r: 24, t: 32, b: 48 };
-      const pw = vw - pad.l - pad.r, ph = vh - pad.t - pad.b;
-      const sx = (x) => pad.l + ((x - cfg.xMin) / (cfg.xMax - cfg.xMin)) * pw;
-      const sy = (y) => pad.t + ph - ((y - cfg.yMin) / (cfg.yMax - cfg.yMin)) * ph;
-
-      const gridLines = [
-        ...cfg.yTicks.map((yt) => {
-          const y = sy(yt).toFixed(1);
-          const lbl = cfg.yFmt ? cfg.yFmt(yt) : `${yt}`;
-          return `<line x1="${pad.l}" y1="${y}" x2="${vw - pad.r}" y2="${y}" stroke="rgba(148,163,184,0.14)" stroke-width="1"/><text x="${pad.l - 10}" y="${Number(y) + 4}" text-anchor="end" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11">${lbl}</text>`;
-        }),
-        ...cfg.xTicks.map((xt) => {
-          const x = sx(xt).toFixed(1);
-          const lbl = cfg.xFmt ? cfg.xFmt(xt) : `${xt}`;
-          return `<line x1="${x}" y1="${pad.t}" x2="${x}" y2="${vh - pad.b}" stroke="rgba(148,163,184,0.1)" stroke-width="1"/><text x="${x}" y="${vh - pad.b + 18}" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11">${lbl}</text>`;
-        }),
-      ].join('');
-
-      const paths = cfg.series.map((s) => {
-        const d = s.pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${sx(p[0]).toFixed(1)},${sy(p[1]).toFixed(1)}`).join(' ');
-        const circles = s.pts.map((p) => `<circle cx="${sx(p[0]).toFixed(1)}" cy="${sy(p[1]).toFixed(1)}" r="3.4" fill="${s.color}" stroke="#0b1224" stroke-width="1.2"/>`).join('');
-        return `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.width}" ${s.dashed ? 'stroke-dasharray="7 5"' : ''} stroke-linecap="round" stroke-linejoin="round"/>${circles}`;
-      }).join('');
-
-      mpDataStage.innerHTML = `${subTabsHtml}${legendHtml}
-        <div class="mp-val-svg-wrap">
-          <svg viewBox="0 0 ${vw} ${vh}" role="img" aria-label="${cfg.title}">
-            <text x="${pad.l}" y="18" fill="#f1f5f9" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="13.5">${cfg.title}</text>
-            ${gridLines}
-            <rect x="${pad.l}" y="${pad.t}" width="${pw}" height="${ph}" fill="none" stroke="rgba(148,163,184,0.28)" stroke-width="1"/>
-            ${paths}
-            <text x="${pad.l + pw / 2}" y="${vh - 8}" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="12" font-weight="600">${cfg.xLabel}</text>
-            <text x="16" y="${pad.t + ph / 2}" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="12" font-weight="600" transform="rotate(-90 16 ${pad.t + ph / 2})">${cfg.yLabel}</text>
-          </svg>
-        </div>`;
+      mpDataStage.innerHTML = `${subTabsHtml}${bodyHtml}`;
 
       if (mpDataFootnote) mpDataFootnote.textContent = cfg.footnote;
       mpDataStage.querySelectorAll('.mp-subtab-btn').forEach((b) => {
