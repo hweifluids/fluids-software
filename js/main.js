@@ -355,13 +355,30 @@
     { threshold: 0.1 }
   );
 
+  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ARROW_PREV_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>';
+  const ARROW_NEXT_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>';
+
   document.querySelectorAll('.gallery-stage').forEach((stage) => {
+    const viewport = stage.querySelector('.gallery-viewport');
     const slides = Array.from(stage.querySelectorAll('.gallery-slide'));
     const tabs = Array.from(stage.querySelectorAll('.gallery-tab'));
     const captionBar = stage.querySelector('.gallery-caption-bar');
     const captionEl = stage.querySelector('.gallery-caption-text');
+    const autoplayMs = Number(stage.dataset.autoplay || 0);
     let currentIdx = 0;
+    let isHovered = false;
+    let autoplayTimer = null;
     stageVisibility.set(stage, true);
+
+    function getEligibleIndices() {
+      const idxs = [];
+      slides.forEach((s, i) => {
+        const tabHidden = tabs[i] && (tabs[i].hidden || tabs[i].classList.contains('is-filtered-out'));
+        if (!s.hidden && !s.classList.contains('is-filtered-out') && !tabHidden) idxs.push(i);
+      });
+      return idxs.length ? idxs : slides.map((_, i) => i);
+    }
 
     function activate(idx) {
       currentIdx = idx;
@@ -384,9 +401,70 @@
       }
     }
 
+    function stepSlide(delta) {
+      const eligible = getEligibleIndices();
+      if (eligible.length <= 1) return;
+      const pos = Math.max(0, eligible.indexOf(currentIdx));
+      const nextPos = (pos + delta + eligible.length) % eligible.length;
+      activate(eligible[nextPos]);
+    }
+
+    function resetAutoplay() {
+      if (!(autoplayMs >= 1000) || slides.length <= 1 || prefersReducedMotion) return;
+      clearInterval(autoplayTimer);
+      autoplayTimer = setInterval(() => {
+        if (isHovered || document.hidden) return;
+        if (lightbox && lightbox.classList.contains('open')) return;
+        if (stageVisibility.get(stage) === false) return;
+        stepSlide(1);
+      }, autoplayMs);
+    }
+
+    if (viewport && slides.length > 1) {
+      const isLightViewport = viewport.classList.contains('light-canvas');
+      const prevBtn = document.createElement('button');
+      prevBtn.type = 'button';
+      prevBtn.className = `gallery-arrow gallery-arrow-prev${isLightViewport ? ' light-overlay' : ''}`;
+      prevBtn.setAttribute('aria-label', 'Previous slide');
+      prevBtn.innerHTML = ARROW_PREV_SVG;
+      prevBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        stepSlide(-1);
+        resetAutoplay();
+      });
+
+      const nextBtn = document.createElement('button');
+      nextBtn.type = 'button';
+      nextBtn.className = `gallery-arrow gallery-arrow-next${isLightViewport ? ' light-overlay' : ''}`;
+      nextBtn.setAttribute('aria-label', 'Next slide');
+      nextBtn.innerHTML = ARROW_NEXT_SVG;
+      nextBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        stepSlide(1);
+        resetAutoplay();
+      });
+
+      viewport.appendChild(prevBtn);
+      viewport.appendChild(nextBtn);
+    }
+
     tabs.forEach((tab, idx) => {
-      tab.addEventListener('click', () => activate(idx));
+      tab.addEventListener('click', () => {
+        activate(idx);
+        resetAutoplay();
+      });
     });
+
+    if (autoplayMs >= 1000 && slides.length > 1) {
+      stage.addEventListener('mouseenter', () => { isHovered = true; });
+      stage.addEventListener('mouseleave', () => { isHovered = false; });
+      stage.addEventListener('focusin', () => { isHovered = true; });
+      stage.addEventListener('focusout', () => { isHovered = false; });
+      mediaObserver.observe(stage);
+      resetAutoplay();
+    } else if (stage.querySelector('video')) {
+      mediaObserver.observe(stage);
+    }
 
     slides.forEach((slide) => {
       const vid = slide.querySelector('video');
@@ -408,10 +486,6 @@
         });
       }
     });
-
-    if (stage.querySelector('video')) {
-      mediaObserver.observe(stage);
-    }
 
     activate(0);
     if (captionBar && captionEl) {
@@ -3326,6 +3400,7 @@
       lbmUiGrid.querySelectorAll('.ui-thumb-card').forEach((card) => {
         card.addEventListener('click', () => {
           selectLbmUiView(card.dataset.viewId, true);
+          resetUiAutoplay();
         });
       });
 
@@ -3349,12 +3424,30 @@
       }
     }
 
+    let isUiHovered = false;
+    let isUiVisible = true;
+    let uiAutoplayTimer = null;
+    const lbmUiShowcaseEl = document.querySelector('#coollbm-desktop .ui-showcase-stage');
+
+    function resetUiAutoplay() {
+      if (prefersReducedMotion) return;
+      clearInterval(uiAutoplayTimer);
+      uiAutoplayTimer = setInterval(() => {
+        if (isUiHovered || !isUiVisible || document.hidden) return;
+        if (lightbox && lightbox.classList.contains('open')) return;
+        const items = getFilteredUiItems(activeUiCat);
+        if (items.length <= 1) return;
+        stepLbmUi(1);
+      }, 5000);
+    }
+
     lbmUiFilters.forEach((btn) => {
       btn.addEventListener('click', () => {
         if (btn.dataset.cat === activeUiCat) return;
         lbmUiFilters.forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
         renderLbmUiGrid(btn.dataset.cat, true);
+        resetUiAutoplay();
       });
     });
 
@@ -3370,10 +3463,35 @@
       selectLbmUiView(items[nextIdx].id, true);
     }
 
-    if (lbmUiPrevBtn) lbmUiPrevBtn.addEventListener('click', () => stepLbmUi(-1));
-    if (lbmUiNextBtn) lbmUiNextBtn.addEventListener('click', () => stepLbmUi(1));
+    if (lbmUiPrevBtn) lbmUiPrevBtn.addEventListener('click', () => { stepLbmUi(-1); resetUiAutoplay(); });
+    if (lbmUiNextBtn) lbmUiNextBtn.addEventListener('click', () => { stepLbmUi(1); resetUiAutoplay(); });
 
     if (lbmUiViewport) {
+      const uiPrevOverlay = document.createElement('button');
+      uiPrevOverlay.type = 'button';
+      uiPrevOverlay.className = 'gallery-arrow gallery-arrow-prev light-overlay';
+      uiPrevOverlay.setAttribute('aria-label', 'Previous Desktop view');
+      uiPrevOverlay.innerHTML = ARROW_PREV_SVG;
+      uiPrevOverlay.addEventListener('click', (e) => {
+        e.stopPropagation();
+        stepLbmUi(-1);
+        resetUiAutoplay();
+      });
+
+      const uiNextOverlay = document.createElement('button');
+      uiNextOverlay.type = 'button';
+      uiNextOverlay.className = 'gallery-arrow gallery-arrow-next light-overlay';
+      uiNextOverlay.setAttribute('aria-label', 'Next Desktop view');
+      uiNextOverlay.innerHTML = ARROW_NEXT_SVG;
+      uiNextOverlay.addEventListener('click', (e) => {
+        e.stopPropagation();
+        stepLbmUi(1);
+        resetUiAutoplay();
+      });
+
+      lbmUiViewport.appendChild(uiPrevOverlay);
+      lbmUiViewport.appendChild(uiNextOverlay);
+
       const openActiveUiLightbox = () => {
         const view = LBM_UI_VIEWS.find((v) => v.id === activeUiId) || LBM_UI_VIEWS[0];
         openLightbox(view.src, `CoolLBM Desktop — ${view.title}`, view.desc);
@@ -3387,7 +3505,22 @@
       });
     }
 
+    if (lbmUiShowcaseEl) {
+      lbmUiShowcaseEl.addEventListener('mouseenter', () => { isUiHovered = true; });
+      lbmUiShowcaseEl.addEventListener('mouseleave', () => { isUiHovered = false; });
+      lbmUiShowcaseEl.addEventListener('focusin', () => { isUiHovered = true; });
+      lbmUiShowcaseEl.addEventListener('focusout', () => { isUiHovered = false; });
+      const uiVisObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => { isUiVisible = entry.isIntersecting; });
+        },
+        { threshold: 0.1 }
+      );
+      uiVisObserver.observe(lbmUiShowcaseEl);
+    }
+
     renderLbmUiGrid('all', false);
+    resetUiAutoplay();
 
     if (lbmUiStageBar) {
       registerHeightLock(() => {
@@ -3396,7 +3529,7 @@
           lbmUiStageBar,
           LBM_UI_VIEWS,
           (v) => {
-            if (lbmUiHeroMeta) lbmUiHeroMeta.textContent = `${v.id} / 12 · ${v.catLabel}`;
+            if (lbmUiHeroMeta) lbmUiHeroMeta.textContent = `${v.id} / ${LBM_UI_VIEWS.length} · ${v.catLabel}`;
             if (lbmUiHeroTitle) lbmUiHeroTitle.textContent = v.title;
             if (lbmUiHeroDesc) lbmUiHeroDesc.textContent = v.desc;
           },

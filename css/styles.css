@@ -1084,6 +1084,83 @@ button {
   object-fit: cover;
 }
 
+.gallery-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 6;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(148, 163, 184, 0.34);
+  background: rgba(7, 13, 28, 0.62);
+  color: #f8fafc;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  opacity: 0.78;
+  transition: opacity 0.22s ease, transform 0.22s var(--ease-out-expo), background 0.22s ease, border-color 0.22s ease;
+  box-shadow: 0 8px 22px -8px rgba(0, 0, 0, 0.65);
+}
+
+.gallery-arrow-prev {
+  left: 14px;
+}
+
+.gallery-arrow-next {
+  right: 14px;
+}
+
+.gallery-arrow:hover,
+.gallery-arrow:focus-visible {
+  opacity: 1;
+  transform: translateY(-50%) scale(1.06);
+  background: rgba(15, 23, 42, 0.88);
+  border-color: rgba(129, 140, 248, 0.72);
+  outline: none;
+}
+
+.gallery-arrow svg {
+  width: 19px;
+  height: 19px;
+  display: block;
+}
+
+.gallery-arrow.light-overlay {
+  background: rgba(255, 255, 255, 0.82);
+  color: #0f172a;
+  border-color: rgba(15, 23, 42, 0.18);
+  box-shadow: 0 8px 20px -8px rgba(15, 23, 42, 0.32);
+}
+
+.gallery-arrow.light-overlay:hover,
+.gallery-arrow.light-overlay:focus-visible {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: rgba(99, 102, 241, 0.62);
+  color: #312e81;
+}
+
+@media (max-width: 720px) {
+  .gallery-arrow {
+    width: 34px;
+    height: 34px;
+    opacity: 0.86;
+  }
+  .gallery-arrow-prev {
+    left: 8px;
+  }
+  .gallery-arrow-next {
+    right: 8px;
+  }
+  .gallery-arrow svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
 .zoom-hint {
   position: absolute;
   top: 16px;
@@ -3412,7 +3489,7 @@ button {
    ========================================================================== */
 
 .solver-page-main {
-  padding-top: 104px;
+  padding-top: 112px;
   padding-bottom: 58px;
   min-height: calc(100vh - 108px);
 }
