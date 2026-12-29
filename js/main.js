@@ -431,6 +431,15 @@
     }
   });
 
+  /* Observe hero dock-card cover videos so they play in view and pause offscreen */
+  document.querySelectorAll('.dock-thumb').forEach((thumb) => {
+    const vid = thumb.querySelector('video');
+    if (vid) {
+      safePlay(vid);
+      mediaObserver.observe(thumb);
+    }
+  });
+
   /* Click-to-zoom lightbox support for standalone side-by-side visual cards */
   document.querySelectorAll('[data-lightbox-card]').forEach((card) => {
     const vid = card.querySelector('video');
