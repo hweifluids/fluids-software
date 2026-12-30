@@ -142,8 +142,8 @@
     }
 
     if (navbar) {
-      const navTopY = scrollTop + 18;
-      const navBotY = scrollTop + 62;
+      const navTopY = 18;
+      const navBotY = 62;
       const isOnLight = lightSections.some((sec) => {
         const top = sec.offsetTop;
         const bottom = top + sec.offsetHeight;

@@ -123,7 +123,7 @@ button {
 }
 
 .navbar {
-  position: fixed;
+  position: absolute;
   top: 16px;
   left: 50%;
   transform: translateX(-50%);
@@ -397,7 +397,7 @@ button {
 
 .mobile-drawer {
   display: none;
-  position: fixed;
+  position: absolute;
   top: 76px;
   left: 50%;
   transform: translateX(-50%) translateY(-12px);
