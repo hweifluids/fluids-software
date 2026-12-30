@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CoolPipe — COOL-Series Fluids Software by Huanxia Wei</title>
-  <meta name="description" content="CoolPipe: Pole-regular cylindrical circular-pipe pseudo-spectral DNS solver uniting Gauss–Radau radial quadrature, seven constitutive laws, and direct Virk Maximum Drag Reduction attainment." />
+  <meta name="description" content="CoolPipe: Pole-regular cylindrical circular-pipe pseudo-spectral DNS solver uniting Gauss–Radau radial quadrature, seven constitutive laws, zero-diffusivity Wi = 10,000 viscoelasticity, and direct Virk Maximum Drag Reduction attainment." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -132,7 +132,7 @@
               </div>
               <div class="cb-callout">
                 <div class="num">69.7% MDR</div>
-                <div class="lbl">Direct Virk MDR asymptote attainment with zero artificial diffusivity</div>
+                <div class="lbl">Direct Virk MDR asymptote &amp; Wi = 10,000 transport with zero artificial diffusivity</div>
               </div>
             </div>
 
@@ -214,9 +214,9 @@
 
           <div class="bento-card-light">
             <div class="bento-eyebrow" style="color: var(--cp-secondary);">Constitutive Laws &amp; Adaptivity</div>
-            <h3>Full Rheology &amp; High-Wi Control</h3>
+            <h3>Full Rheology &amp; Wi = 10,000 Control</h3>
             <p>
-              Exact M-matrix SPD cylindrical diffusion and zero-artificial-diffusion TVD transport preserve polymer positivity across demanding elastic flows, paired with dynamic CFL timesteps and adaptive grids.
+              Exact M-matrix SPD cylindrical diffusion and zero-artificial-diffusion TVD transport preserve polymer positivity up to Wi = 10,000, paired with dynamic CFL timesteps and adaptive grids.
             </p>
             <div class="rheo-chips">
               <span class="rheo-chip">Newtonian</span>

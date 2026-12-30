@@ -1077,7 +1077,7 @@
       title: 'Fourier-Chebyshev-Fourier Channel-Family Flows',
       axes: { x: 'F', y: 'C', z: 'F' },
       method: 'Orr–Sommerfeld / Squire velocity–vorticity formulation — pressure-free advancement',
-      accel: 'GPU-resident multi-GPU wavenumber partitioning with high-Wi log-conformation stability',
+      accel: 'GPU-resident multi-GPU wavenumber partitioning with log-conformation stability up to Wi = 10,000',
       integrators: 'CNAB2, ARK3, SBDF2, SBDF3, IFRK4, ETDRK4 + dynamic CFL timestepping',
       rheology: 'Newtonian, Carreau, Herschel–Bulkley, Oldroyd-B, LPTT, EPTT & FENE-P',
       desc: 'Unified channel, Couette, and oscillatory Stokes-layer engine with arbitrary wall orientation, frame rotation, and adaptive grids.',
@@ -1365,7 +1365,7 @@
       desc: 'Resolves transitional puffs, slugs, and fully turbulent circular pipe flow with <1.0% full-profile L₂ match to published DNS benchmarks.',
     },
     mdr: {
-      badge: 'High-Wi Viscoelastic · Zero-Diffusion TVD',
+      badge: 'Wi = 10,000 Viscoelastic · Zero-Diffusion TVD',
       title: 'Viscoelastic Drag Reduction & Virk MDR',
       mode: 'mdr',
       basis: 'Spin-weighted tensor harmonics + exact SO(2) azimuthal parallel transport across r = 0',
